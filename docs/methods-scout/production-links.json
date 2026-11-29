@@ -19,10 +19,11 @@
       "ticket": "https://github.com/jgridifier/research-lab/issues/89"
     },
     "ebnm": {
-      "repo_note": "repo not yet created (ebnmfast ticket #94 filed)",
       "source": "https://github.com/jgridifier/research-lab/tree/main/docs/methods-scout/runs/2026-11-23-build/ebnm",
-      "package_note": "not on PyPI yet",
-      "ticket": "https://github.com/jgridifier/research-lab/issues/94"
+      "package_note": "PyPI: not released (metadata ready; waits on Jared)",
+      "ticket": "https://github.com/jgridifier/research-lab/issues/94",
+      "repo": "https://github.com/jgridifier/ebnmfast",
+      "docs": "https://jgridifier.github.io/ebnmfast/"
     },
     "denselines": {
       "repo_note": "repo not yet created (denselines ticket #95 filed)",

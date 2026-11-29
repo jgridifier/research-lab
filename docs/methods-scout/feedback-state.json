@@ -497,11 +497,11 @@
         }
       ],
       "build_plan": {
-        "library": "ebnmfast (working name)",
-        "repo": "not created yet",
+        "library": "ebnmfast",
+        "repo": "https://github.com/jgridifier/ebnmfast",
         "ticket": 94,
         "finish": "Agent-ready library (finish-line spec in FEEDBACK.md)",
-        "updated_at": "2026-11-29T22:15:00Z",
+        "updated_at": "2026-11-29T23:30:00Z",
         "steps": [
           {
             "n": 1,
@@ -551,14 +551,16 @@
             "title": "Judging layer",
             "status": "doing",
             "do": "Add diagnostics(): σ̂ estimated from < 3 points (warn), n below the power-study minimum, π0 near 1 (nothing to find), and the log-likelihood gap between normal and ash (heavy tails). Add null_test() (sign-flip of x) and HOW_TO_JUDGE.md.",
-            "accept": "Every check is driven to pass, warn and fail in tests. The minimum number of programs for 80% power is published."
+            "accept": "Every check is driven to pass, warn and fail in tests. The minimum number of programs for 80% power is published.",
+            "result": "2026-11-29 (ebnmfast 7159930, CI green 3.10-3.13; pre-registered research/PREREG-E4.md, pushed before the run; SYNTHETIC, effect 1.5 sigma in 10% of units, 400 reps): diagnostics() (n vs minimum, constant s, pi0 >= 0.98, normal-vs-ash log-lik gap, and the standing lfsr-calibration WARN from step 3) and null_test() (sign-flip of the flagged posterior-mean sum) are in the library with 43 tests. MISS: flag power 10.7% / 10.2% / 17.0% / 24.5% / 36.5% at n = 50 / 100 / 200 / 500 / 1,000, so the 80%-power minimum is not reached on the tested grid; the library warns below n = 1,000 as a stop-gap, not a power-based minimum. The sign-flip null test has essentially no power (0.0-0.7%) because the symmetric prior is invariant to sign flips; it needs a redesign (pre-registered) before step 4 can pass. Several checks have only pass/warn levels, so the pass/warn/fail-for-every-check bar is also not fully met."
           },
           {
             "n": 5,
             "title": "Docs, packaging and skill card: agent-ready",
-            "status": "todo",
+            "status": "done",
             "do": "Build the library's own repo + human Pages site in the Google Research style built from the template (docs/methods-scout/library-site-template/). Also write AGENTS.md, llms.txt, API docs, CHANGELOG, CITATION (Stephens 2017; Willwerscheid et al. for ebnm), NOTICE (independent implementation; R run only as an oracle), quickstart and SKILL.md.",
-            "accept": "The quickstart and README blocks run in CI, the build passes and every page of the template-built Pages site returns 200 with no unfilled {{tokens}}. Nothing is published or promoted. Real budgets are optional, once Jared provides them."
+            "accept": "The quickstart and README blocks run in CI, the build passes and every page of the template-built Pages site returns 200 with no unfilled {{tokens}}. Nothing is published or promoted. Real budgets are optional, once Jared provides them.",
+            "result": "2026-11-29: repo https://github.com/jgridifier/ebnmfast with AGENTS.md, llms.txt, docs/api.md, CHANGELOG, CITATION.cff, NOTICE, SKILL.md, quickstart; README blocks run in CI; build + twine check pass; 9-page template site at https://jgridifier.github.io/ebnmfast/ (all 200). Parity on ebnm grid: log-lik 3.8e-12, posterior means 4.5e-8, lfsr 4.6e-9. Nothing published or promoted."
           }
         ],
         "decisions": [
