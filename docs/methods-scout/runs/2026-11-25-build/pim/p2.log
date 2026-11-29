@@ -1,0 +1,54 @@
+{
+ "prereg": "runs/2026-11-25-build/PREREG.md P2",
+ "n": 360,
+ "pairs": 5017,
+ "nperm": 10000,
+ "cpus": "4 (taskset -c 0-3)",
+ "parity_numba_vs_numpy_max_dbeta": 7.632783294297951e-16,
+ "parity_numba_vs_scalar_fit_first50": 3.885780586188048e-16,
+ "parity_rust_vs_scalar_fit_first50": 3.5735303605122226e-16,
+ "timings": {
+  "numpy_batched": {
+   "runs_s": [
+    8.153519426996354,
+    7.421978345999378,
+    7.072719054005574
+   ],
+   "median_s": 7.421978345999378
+  },
+  "numba": {
+   "runs_s": [
+    0.3905845529952785,
+    0.3601245449972339,
+    0.3636501889995998
+   ],
+   "median_s": 0.3636501889995998
+  },
+  "rust_rayon": {
+   "runs_s": [
+    0.5463445180066628,
+    0.5492481249966659,
+    0.5868129139998928
+   ],
+   "median_s": 0.5492481249966659,
+   "inner": "pairs 5017 perms 10000 seconds 0.5770 threads 4"
+  }
+ },
+ "pim_R_s_extrap": 74.954867362976,
+ "best_python_s": 0.3636501889995998,
+ "rust_speedup_vs_best_python": 0.6620872652078826,
+ "bar_2s_pass": {
+  "numpy_batched": false,
+  "numba": true,
+  "rust_rayon": true
+ },
+ "keep_rust": false,
+ "perm_sd_beta_numba": [
+  0.03700992543691858,
+  0.051214522079919625
+ ],
+ "perm_sd_beta_numpy": [
+  0.03700992543691857,
+  0.051214522079919625
+ ]
+}

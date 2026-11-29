@@ -1,0 +1,40 @@
+{
+ "prereg": "runs/2026-11-25-build/PREREG.md L2 (addendum: fourth implementation, matrix output; v2 fold with in-kernel histogram)",
+ "cpus": "4 (taskset -c 0-3)",
+ "parity_D500_all_pairs_vs_run1_numpy": {
+  "max_abs_drho": 0.0,
+  "p_mismatches": 0,
+  "max_abs_dq_vs_proprlite_bh": 0.0,
+  "symmetric": true
+ },
+ "parity_D5000_all_pairs_vs_run1_numpy": {
+  "max_abs_drho": 0.0,
+  "p_mismatches": 0,
+  "max_abs_dq_vs_proprlite_bh": 0.0,
+  "symmetric": true
+ },
+ "D500": {
+  "pairs": 124750,
+  "runs_s": [
+   0.07888692400592845,
+   0.09991848201025277,
+   0.0907527300005313
+  ],
+  "median_s": 0.0907527300005313
+ },
+ "D5000": {
+  "pairs": 12497500,
+  "runs_s": [
+   2.2527737649943447,
+   2.456172841004445,
+   2.1006906640104717
+  ],
+  "median_s": 2.2527737649943447
+ },
+ "peak_rss_gb": 2.2015342712402344,
+ "bars": {
+  "D500_lt_0p1s": true,
+  "D5000_lt_3s": true,
+  "rss_lt_4gb": true
+ }
+}

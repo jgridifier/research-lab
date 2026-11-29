@@ -920,10 +920,36 @@ A small-sample-calibrated PSI test: delta-method variance from the complex-Wisha
 
 Band-by-regime lead-lag map of the funding stack (Q1.3): three bands, pre-registered stress and calm regimes, calibrated SEs, Holm over pairs × bands × regimes; extend to CFTC TFF and FINRA margin once refreshed. Closest prior work: LKIF (11-20) and ICCF (11-22) on the same series; none found for PSI on market data. **Test:** at least one cell survives Holm and repeats its sign in a held-out half; null cells passing ≤ 5%.
 
+## Extreme deconvolution (XD; astrostatistics)
+
+Bovy, J., Hogg, D. W. & Roweis, S. T. (2011), *Annals of Applied Statistics* 5(2B):1657-1677, arXiv:0905.2979 (abstract and body read). Aimed at Q2 (Q2.3 real change vs noise; Q2.4 structure). Home-field verdict: well established in astronomy; thin outside it. SYNTHETIC mock books only.
+
+**Found via.** Web search 2026-11-25 for the astrostatistics paper while hunting Q2 real-change-vs-noise methods in adjacent fields → [arXiv:0905.2979](https://arxiv.org/abs/0905.2979) and [jobovy/extreme-deconvolution](https://github.com/jobovy/extreme-deconvolution).
+
+**What our run showed.** XD reads the noise share of program-growth spread at 0.835 (answer key 0.894, Corning mock, seed 20261113) where a Gaussian mixture reports 0.006, and denoises each program's last-year change to RMSE 0.062 against 0.071 for ebnm and 0.203 raw (6.8 to 15.8% below ebnm on all four runs). It did not find the planted clusters (best-F1 ahead of the mixture by 0.05 in 0 of 7 groups) and it is no better than no-change or ARDL as a forecaster. Our NumPy port matches Bovy's C to 3e-12 and runs 2.8x faster at n = 1,800.
+
+### 1 · Engineering (effort S)
+
+xd-fast: batched EM with a symmetrised M-step (round-off asymmetry grew about 1.4x per iteration in our second port), restarts and BIC in one call, posterior means and intervals; Bovy's C as the oracle. Closest prior work: Ritchie & Murray (2019), scalable minibatch XD on GPUs (arXiv:1911.11663, abstract read); astroML `XDGMM` (40.4 s at n = 1,800 in our run). **Test:** parameters within 1e-10 of the C code on 20 seeds; at least 3x faster than the C code at n = 100,000, K = 6, D = 5, 200 iterations on 4 vCPU; a symmetrisation-off run must fail parity.
+
+### 2 · Math (top pick, effort M)
+
+XD with estimated noise: \(S_i=\lambda_i^{-1}S_i^0\), \(\lambda_i\sim\Gamma(k_i/2,k_i\hat\sigma_i^2/2)\) from \(k_i\) budget-actual gaps, giving a scale-mixture E-step weight \(E[\lambda_i\mid x_i,j]\). Closest prior work: Staudenmayer, Ruppert & Buonaccorsi (2008), *JASA* 103:726-736 (title in Bovy et al.'s reference list, not read); Cowan (2019), *Eur. Phys. J. C* (snippet only); no XD with a scale mixture on estimated noise found in the sources read. **Test:** with \(\hat\sigma_i\) rebuilt from k = 2 to 6 simulated gaps, 90% intervals for denoised changes cover in [0.88, 0.92] and are at least 0.03 closer to 0.90 than plain XD; null: \(\hat\sigma_i\) permuted across programs loses the advantage.
+
+**Why Math is the top pick.** Every XD result depends on the known-noise assumption, and real budget-actual gaps would give two to six values per program, not the good \(\hat\sigma_i\) the mocks supply.
+
+### 3 · New use on our data (effort M)
+
+Noise-floor ledger for Q2.3: per program, the XD posterior probability that the true change exceeds 5% in absolute value, rolled up by function and segment. Closest prior work: ebnm (our 2026-11-13 card); Soloff, Guntuboyina & Sen (arXiv:2109.03466, abstract read). **Test:** AUC for planted real movers at least 0.02 above ebnm's local false sign rate on both mock books and both seeds; null: years shuffled within program gives AUC within 0.02 of 0.5. Real budgets required before any claim on actual programs.
+
 ---
 
 ## Citations used (verified)
 
+- Bovy, J., Hogg, D. W. & Roweis, S. T. (2011). Extreme deconvolution: inferring complete distribution functions from noisy, heterogeneous and incomplete observations. *Annals of Applied Statistics*, 5(2B):1657-1677.
+- Ritchie, J. A. & Murray, I. (2019). Scalable extreme deconvolution. arXiv:1911.11663.
+- Melchior, P. & Goulding, A. D. (2018). Filling the gaps: Gaussian mixture models from noisy, truncated or incomplete samples. arXiv:1611.05806 (*Astronomy and Computing* 25:183-194).
+- Soloff, J. A., Guntuboyina, A. & Sen, B. Multivariate, heteroscedastic empirical Bayes via nonparametric maximum likelihood. arXiv:2109.03466.
 - Donges, J. F., Schleussner, C.-F., Siegmund, J. F. & Donner, R. V. (2016). Event coincidence analysis for quantifying statistical interrelationships between event time series. *European Physical Journal Special Topics*, 225(3):471–487.
 - Siegmund, J. F., Siegmund, N. & Donges, J. F. (2016, arXiv preprint). CoinCalc — A new R package for quantifying simultaneities of event series. arXiv:1603.05038.
 - Odenweller, A. & Donner, R. V. (2020). Disentangling synchrony from serial dependency in paired-event time series. *Physical Review E*, 101:052213.

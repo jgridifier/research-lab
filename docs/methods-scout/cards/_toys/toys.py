@@ -316,3 +316,20 @@ terms = [np.imag(np.conj(C[k]) * C[k + 1]) for k in range(2)]
 print("phase rises 0.30 rad per bin -> terms Im(C*(f)C(f+df)) =", [round(float(t), 4) for t in terms], " PSI =", round(float(sum(terms)), 4), "(positive: first series leads)")
 print("same magnitudes, zero phase (instantaneous mixing): PSI =", round(float(sum(np.imag(np.conj(m1) * m2) for m1, m2 in [(0.8, 0.8), (0.8, 0.7)])), 4))
 print("delay check: y2(t) = y1(t - tau), tau = 2 steps; phase = 2*pi*f*tau; bins f = 0.05, 0.10, 0.15 -> phase", [round(2 * math.pi * f * 2, 4) for f in (0.05, 0.10, 0.15)], " slope per bin", round(2 * math.pi * 0.05 * 2, 4), "rad = 2 pi df tau")
+
+print("== Extreme deconvolution (2026-11-25): one underlying Gaussian N(m, V); four programs' changes x_i with their own noise variances s_i^2")
+x = np.array([-0.20, 0.00, 0.10, 0.40]); s2 = np.array([0.01, 0.0025, 0.0025, 0.04])
+print("x =", x.tolist(), " s^2 =", s2.tolist())
+print("plain variance of x (what a Gaussian mixture would call spread):", round(float(np.var(x)), 5), " minus mean noise (moments):", round(float(np.var(x) - s2.mean()), 5))
+m, V = x.mean(), max(np.var(x) - s2.mean(), 1e-4)
+for it in range(2000):   # XD EM for K = 1, d = 1 (Bovy et al. 2011, eqs. for b_i, B_i)
+    b = m + V / (V + s2) * (x - m); B = V - V * V / (V + s2)
+    m_new = b.mean(); V_new = np.mean((b - m_new) ** 2 + B)
+    if abs(m_new - m) + abs(V_new - V) < 1e-14: break
+    m, V = m_new, V_new
+w = 1 / (V + s2)
+print("XD fixed point after", it, "iterations: m =", round(float(m), 5), " V =", round(float(V), 5), " (check: m equals the 1/(V+s^2)-weighted mean", round(float((w * x).sum() / w.sum()), 5), ")")
+print("shrinkage factors V/(V+s^2) =", (V / (V + s2)).round(3).tolist(), " deconvolved b_i =", (m + V / (V + s2) * (x - m)).round(4).tolist())
+sig, tau = 0.10, 0.10
+print("MA(1) noise in consecutive changes: level noise sd sigma =", sig, ", true changes independent with sd tau =", tau,
+      "-> noise cov [[2s2, -s2], [-s2, 2s2]], observed corr of consecutive changes =", round(-sig**2 / (tau**2 + 2 * sig**2), 4))

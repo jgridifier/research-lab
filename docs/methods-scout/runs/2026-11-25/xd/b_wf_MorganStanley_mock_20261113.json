@@ -1,0 +1,45 @@
+{
+ "prereg": "runs/2026-11-25-build/PREREG.md B",
+ "book": "MorganStanley_mock",
+ "mock_seed": "20261113",
+ "n": 1548,
+ "xd_K": 2,
+ "sarimax_fallbacks": 189,
+ "ardl_params": [
+  0.02811179535906381,
+  -0.3655077970931597,
+  0.199672564492802
+ ],
+ "rmse_vs_observed": {
+  "no change": 0.23397124874779293,
+  "OLS trend per program": 0.25907226045533915,
+  "pooled ARDL(1,1)": 0.21113980354343942,
+  "SARIMAX(1,0,0) per program": 0.27432155106138034,
+  "SARIMAX(1,0,0)+X per program": 0.44834105329946344,
+  "XD conditional (observed target)": 0.20931203144199997,
+  "XD deconvolved (true target)": 0.22950914442945816
+ },
+ "rmse_vs_true": {
+  "no change": 0.12875838926907068,
+  "OLS trend per program": 0.13751703311525945,
+  "pooled ARDL(1,1)": 0.1423674862708069,
+  "SARIMAX(1,0,0) per program": 0.20095620260420122,
+  "SARIMAX(1,0,0)+X per program": 0.38314666618330095,
+  "XD conditional (observed target)": 0.15227573444318643,
+  "XD deconvolved (true target)": 0.11177093297024218
+ },
+ "vs_best_observed": {
+  "best_other": "pooled ARDL(1,1)",
+  "xd_pct_vs_best": -0.8656691304836817,
+  "paired_t": -1.05919111615695,
+  "p_two_sided": 0.28967809813467793,
+  "promising": false
+ },
+ "vs_best_true": {
+  "best_other": "no change",
+  "xd_pct_vs_best": -13.193281148717428,
+  "paired_t": -14.720598303783715,
+  "p_two_sided": 5.277543930927301e-46,
+  "promising": true
+ }
+}

@@ -1,0 +1,10 @@
+{'r': 10, 'K': 2, 'f1': {'equity_market_activity': 0.21108580106302202, 'wealth_fee_based_growth': 0.3088967971530249, 'branch_vs_digital-': 0.06370494551550712}}
+{'r': 11, 'K': 2, 'f1': {'equity_market_activity': 0.1939615736505032, 'wealth_fee_based_growth': 0.28111769686706184, 'branch_vs_digital-': 0.06191950464396285}}
+{'r': 12, 'K': 2, 'f1': {'equity_market_activity': 0.2022279348757498, 'wealth_fee_based_growth': 0.27729083665338644, 'branch_vs_digital-': 0.05752636625119847}}
+{'r': 13, 'K': 2, 'f1': {'equity_market_activity': 0.20887372013651875, 'wealth_fee_based_growth': 0.3155183515775917, 'branch_vs_digital-': 0.058165548098434}}
+{'r': 14, 'K': 3, 'f1': {'equity_market_activity': 0.19621962196219622, 'wealth_fee_based_growth': 0.30859049207673056, 'branch_vs_digital-': 0.07092198581560284}}
+{'r': 15, 'K': 3, 'f1': {'equity_market_activity': 0.21719457013574658, 'wealth_fee_based_growth': 0.31541725601131543, 'branch_vs_digital-': 0.064891846921797}}
+{'r': 16, 'K': 2, 'f1': {'equity_market_activity': 0.20250723240115717, 'wealth_fee_based_growth': 0.28444444444444444, 'branch_vs_digital-': 0.07447973713033955}}
+{'r': 17, 'K': 1, 'f1': {'equity_market_activity': 0.208040842373963, 'wealth_fee_based_growth': 0.3033232628398792, 'branch_vs_digital-': 0.05405405405405406}}
+{'r': 18, 'K': 2, 'f1': {'equity_market_activity': 0.21594918842625263, 'wealth_fee_based_growth': 0.3136212624584717, 'branch_vs_digital-': 0.05877803557617943}}
+{'r': 19, 'K': 2, 'f1': {'equity_market_activity': 0.21000000000000002, 'wealth_fee_based_growth': 0.3118279569892473, 'branch_vs_digital-': 0.057993730407523515}}

@@ -1,0 +1,102 @@
+[
+ {
+  "r": 0,
+  "K": 1,
+  "f1": {
+   "ai_datacenter_demand": 0.2711111111111111,
+   "display_specialty_tradeoff+": 0.11850060459492141,
+   "display_specialty_tradeoff-": 0.08610086100861009,
+   "auto_ice_aftertreatment": 0.06708074534161491
+  }
+ },
+ {
+  "r": 1,
+  "K": 1,
+  "f1": {
+   "ai_datacenter_demand": 0.2711111111111111,
+   "display_specialty_tradeoff+": 0.11850060459492141,
+   "display_specialty_tradeoff-": 0.08610086100861009,
+   "auto_ice_aftertreatment": 0.06708074534161491
+  }
+ },
+ {
+  "r": 2,
+  "K": 1,
+  "f1": {
+   "ai_datacenter_demand": 0.2711111111111111,
+   "display_specialty_tradeoff+": 0.11850060459492141,
+   "display_specialty_tradeoff-": 0.08610086100861009,
+   "auto_ice_aftertreatment": 0.06708074534161491
+  }
+ },
+ {
+  "r": 3,
+  "K": 1,
+  "f1": {
+   "ai_datacenter_demand": 0.2711111111111111,
+   "display_specialty_tradeoff+": 0.11850060459492141,
+   "display_specialty_tradeoff-": 0.08610086100861009,
+   "auto_ice_aftertreatment": 0.06708074534161491
+  }
+ },
+ {
+  "r": 4,
+  "K": 1,
+  "f1": {
+   "ai_datacenter_demand": 0.2711111111111111,
+   "display_specialty_tradeoff+": 0.11850060459492141,
+   "display_specialty_tradeoff-": 0.08610086100861009,
+   "auto_ice_aftertreatment": 0.06708074534161491
+  }
+ },
+ {
+  "r": 5,
+  "K": 1,
+  "f1": {
+   "ai_datacenter_demand": 0.2711111111111111,
+   "display_specialty_tradeoff+": 0.11850060459492141,
+   "display_specialty_tradeoff-": 0.08610086100861009,
+   "auto_ice_aftertreatment": 0.06708074534161491
+  }
+ },
+ {
+  "r": 6,
+  "K": 1,
+  "f1": {
+   "ai_datacenter_demand": 0.2711111111111111,
+   "display_specialty_tradeoff+": 0.11850060459492141,
+   "display_specialty_tradeoff-": 0.08610086100861009,
+   "auto_ice_aftertreatment": 0.06708074534161491
+  }
+ },
+ {
+  "r": 7,
+  "K": 1,
+  "f1": {
+   "ai_datacenter_demand": 0.2711111111111111,
+   "display_specialty_tradeoff+": 0.11850060459492141,
+   "display_specialty_tradeoff-": 0.08610086100861009,
+   "auto_ice_aftertreatment": 0.06708074534161491
+  }
+ },
+ {
+  "r": 8,
+  "K": 1,
+  "f1": {
+   "ai_datacenter_demand": 0.2711111111111111,
+   "display_specialty_tradeoff+": 0.11850060459492141,
+   "display_specialty_tradeoff-": 0.08610086100861009,
+   "auto_ice_aftertreatment": 0.06708074534161491
+  }
+ },
+ {
+  "r": 9,
+  "K": 1,
+  "f1": {
+   "ai_datacenter_demand": 0.2711111111111111,
+   "display_specialty_tradeoff+": 0.11850060459492141,
+   "display_specialty_tradeoff-": 0.08610086100861009,
+   "auto_ice_aftertreatment": 0.06708074534161491
+  }
+ }
+]

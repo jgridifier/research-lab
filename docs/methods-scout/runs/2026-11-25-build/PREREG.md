@@ -58,3 +58,18 @@ All build-step data are SYNTHETIC unless stated. Timings are pinned to 4 vCPU wi
 **Visual.** Standard: GaussianMixture ellipses on the noisy FY2024 × FY2025 changes. Method: XD underlying ellipses with the deconvolved posterior means, same axes.
 
 No neural nets. No real budgets exist; nothing here is a real firm's data.
+
+---
+
+## Addendum, written 2026-11-29 (the text above is unchanged)
+
+The 2026-11-25 run produced all results below but ended before anything was committed or published; they are published on 2026-11-29 as they were left in the working folder (`runs/2026-11-25/xd`, `runs/2026-11-25-build/{codyn,lovell,pim}`). Deviations from the pre-registration, found on re-reading the scripts:
+
+- **A1(i) parity.** Run as two cases, not the single case written above: (a) full 2-D, 3 components, n = 2,000, the same iteration count as the C code logged (290, because the C package stopped at its own convergence rule; ours was run for that many), and (b) every point a random 1-D projection of the 2-D point (the paper's Hipparcos-style use) for 500 iterations. The "20% missing one dimension" case was not run as written. The C package's returned log-likelihood is from its previous iterate: in case (b) it differs from ours by 8.5e-8, so the written 1e-8 bar on the returned number is missed there, while the log-likelihood evaluated at the C package's parameters agrees with ours to 1e-13.
+- **A2/A3 fitting.** EM stopped at 1,500 iterations, not 2,000 (relative tolerance 1e-7 as written).
+- **A4(i) shuffles.** Compute-budget reduction: K = 1 to 6, 2 starts and at most 600 iterations per fit (written: K = 1 to 10, 5 starts); the observed fits in A2 use the full search, so the comparison is not like for like. 20 shuffles per book.
+- **A5.** Run on the Corning-like book; both windows chose K = 1, so the ARI of 1.0 is uninformative.
+- **E speed.** n = 1,800 was run as written (median of 3). The n = 100,000 part was not in the 2026-11-25 folder; it was run on 2026-11-29 with a single repetition, not the median of 3 (it is slow), on 4 vCPU, timing only.
+- **C4 (codyn).** The pre-written trend-warning rule (median entity trend R² of at least 50%) never fires in the scenarios that break the null (median R² 0.10 to 0.24); the library's rule was changed after seeing this, to the trend of the community total, and validated on fresh seeds on 2026-11-29. This is post hoc and is labelled so in the build plan.
+- **L2 (Lovell).** Five implementation variants were timed after the first two missed the 5,000-part bar (`l2`, `l2b` to `l2e`); the final one (`l2e`) is the one reported.
+- **P2 (pim).** As written.

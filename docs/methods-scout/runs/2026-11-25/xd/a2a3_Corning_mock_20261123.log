@@ -1,0 +1,94 @@
+{
+ "prereg": "runs/2026-11-25-build/PREREG.md A2-A5",
+ "book": "Corning_mock",
+ "mock_seed": "20261123",
+ "data": "SYNTHETIC Q2 mock ZBB",
+ "n_programs_xd": 978,
+ "n_complete_cases": 788,
+ "D": 5,
+ "K_bic": {
+  "xd": 1,
+  "gmm": 2
+ },
+ "A2": {
+  "ai_datacenter_demand": {
+   "n_cc": 124,
+   "f1_xd": 0.2719298245614035,
+   "f1_gmm": 0.5730659025787965,
+   "f1_kmeans": 0.2719298245614035,
+   "xd_minus_gmm": -0.301136078017393,
+   "n_all": 172,
+   "f1_xd_all": 0.2991304347826087,
+   "f1_gmm_all": 0.5037783375314862
+  },
+  "display_specialty_tradeoff+": {
+   "n_cc": 47,
+   "f1_xd": 0.1125748502994012,
+   "f1_gmm": 0.11147540983606558,
+   "f1_kmeans": 0.1125748502994012,
+   "xd_minus_gmm": 0.001099440463335627,
+   "n_all": 55,
+   "f1_xd_all": 0.10648596321393997,
+   "f1_gmm_all": 0.11003236245954691
+  },
+  "display_specialty_tradeoff-": {
+   "n_cc": 37,
+   "f1_xd": 0.08969696969696969,
+   "f1_gmm": 0.15267175572519084,
+   "f1_kmeans": 0.08969696969696969,
+   "xd_minus_gmm": -0.06297478602822115,
+   "n_all": 41,
+   "f1_xd_all": 0.08047105004906771,
+   "f1_gmm_all": 0.15037593984962405
+  },
+  "auto_ice_aftertreatment": {
+   "n_cc": 31,
+   "f1_xd": 0.0757020757020757,
+   "f1_gmm": 0.09375,
+   "f1_kmeans": 0.0757020757020757,
+   "xd_minus_gmm": -0.018047924297924303,
+   "n_all": 46,
+   "f1_xd_all": 0.08984375,
+   "f1_gmm_all": 0.0885608856088561
+  }
+ },
+ "A2_n_groups_xd_ge_gmm_plus_0.05": 0,
+ "A3a": {
+  "noise_share_truth": 0.8857105832823089,
+  "noise_share_xd": 0.8396747222044194,
+  "noise_share_moments": 0.8561734550274911,
+  "noise_share_gmm": 0.005435006667126818,
+  "pass_xd_within_5pts": true
+ },
+ "A3b": {
+  "n": 917,
+  "rmse_raw": 0.20553120304148498,
+  "rmse_ebnm_ash": 0.0736342150400166,
+  "rmse_xd": 0.06862827544645866,
+  "xd_vs_ebnm_pct": -6.798387938049533,
+  "xd_cover90_normal_approx": 0.9225736095965104
+ },
+ "A4ii": {
+  "K_xd": 1,
+  "trace_under_xd": 0.001846526999065407,
+  "mean_trace_S": 0.2069485480979517,
+  "K_gmm": 2,
+  "trace_gmm": 0.21720293634086077,
+  "pass": true
+ },
+ "A5": {
+  "K_xd": [
+   1,
+   1
+  ],
+  "K_gmm": [
+   1,
+   1
+  ],
+  "ari_xd": 1.0,
+  "n_xd": 831,
+  "ari_gmm": 1.0,
+  "n_gmm": 788
+ },
+ "seconds": 1727.8993577957153
+}
