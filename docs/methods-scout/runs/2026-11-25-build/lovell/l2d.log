@@ -1,0 +1,40 @@
+{
+ "prereg": "runs/2026-11-25-build/PREREG.md L2 (addendum: fourth implementation, matrix output)",
+ "cpus": "4 (taskset -c 0-3)",
+ "parity_D500_all_pairs_vs_run1_numpy": {
+  "max_abs_drho": 0.0,
+  "p_mismatches": 0,
+  "max_abs_dq_vs_proprlite_bh": 0.0,
+  "symmetric": true
+ },
+ "parity_D5000_all_pairs_vs_run1_numpy": {
+  "max_abs_drho": 0.0,
+  "p_mismatches": 0,
+  "max_abs_dq_vs_proprlite_bh": 0.0,
+  "symmetric": true
+ },
+ "D500": {
+  "pairs": 124750,
+  "runs_s": [
+   0.05151356500573456,
+   0.04403642199758906,
+   0.0401960409944877
+  ],
+  "median_s": 0.04403642199758906
+ },
+ "D5000": {
+  "pairs": 12497500,
+  "runs_s": [
+   3.1109644249954727,
+   3.150984530002461,
+   2.8829867640015436
+  ],
+  "median_s": 3.1109644249954727
+ },
+ "peak_rss_gb": 2.2713470458984375,
+ "bars": {
+  "D500_lt_0p1s": true,
+  "D5000_lt_3s": false,
+  "rss_lt_4gb": true
+ }
+}

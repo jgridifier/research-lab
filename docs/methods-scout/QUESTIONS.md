@@ -159,6 +159,12 @@ On 2026-11-13 Jared approved the question, all five sub-questions, and the addit
   - Still missing: real program-level budgets, actuals, headcount and decision packages for any firm; histories longer than 6 years. Next: H-guided region search with a year-effect null (top pick); regional growth curves for year-on-year surprises.
 - **2026-11-23 (scheduled)** ([edition](2026-11-23.html)). No Q2 analysis; the pick targeted Q3 (its avenue 3 proposes a Q2.2 text-vs-numbers PID on the SYNTHETIC mocks, plans only). Status and missing data unchanged.
 
+- **2026-11-29 (scheduled)** ([edition](2026-11-29.html)). Method: extreme deconvolution (astrostatistics; interesting; [card](m/extreme-deconvolution.html), [issue #111](https://github.com/jgridifier/research-lab/issues/111)). SYNTHETIC mock ZBB books only (seeds 20261113 and 20261123); the 2026-11-25 results are primary and an independent re-implementation on 2026-11-29 is the replication.
+  - Q2.3 real change vs noise: XD reads the noise share of program growth at 0.835 against an answer key of 0.894 (Corning mock; the usual Gaussian mixture reads 0.006), and 0.466 against 0.433 on the Morgan Stanley mock. The pre-registered 5-point bar was missed once (5.9 points). XD's denoised last-year change has an RMSE 6.8-15.8% below ebnm on all four runs.
+  - Q2.4 structure: no planted cluster was recovered (XD ahead of the mixture by 0.05 in 0 of 7 groups, on both seeds). Not evidence that none exist; the mocks' clusters are weak at 5 years.
+  - Forecasting (low priority): no better than no-change or pooled ARDL.
+  - Still missing: real program-level budgets and actuals (to estimate per-program noise), headcount, decision packages.
+
 <a id="q3"></a>
 
 ## Q3 — Stress-test projections and realized Y-9C payouts (approved 2026-11-14)

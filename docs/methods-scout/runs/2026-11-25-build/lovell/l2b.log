@@ -1,0 +1,34 @@
+{
+ "prereg": "runs/2026-11-25-build/PREREG.md L2 (addendum: second implementation after the run-1 miss)",
+ "cpus": "4 (taskset -c 0-3)",
+ "parity_D500_all_pairs": {
+  "max_abs_drho": 0.0,
+  "p_mismatches": 0,
+  "max_abs_dq": 0.0
+ },
+ "parity_vs_proprlite_200_pairs_p_mismatches": 0,
+ "D500": {
+  "pairs": 124750,
+  "runs_s": [
+   0.23109351900347974,
+   0.22220110100170132,
+   0.22379903700493742
+  ],
+  "median_s": 0.22379903700493742
+ },
+ "D5000": {
+  "pairs": 12497500,
+  "runs_s": [
+   7.8310104310075985,
+   7.274111342994729,
+   7.144617218000349
+  ],
+  "median_s": 7.274111342994729
+ },
+ "peak_rss_gb": 1.7638473510742188,
+ "bars": {
+  "D500_lt_0p1s": false,
+  "D5000_lt_3s": false,
+  "rss_lt_4gb": true
+ }
+}

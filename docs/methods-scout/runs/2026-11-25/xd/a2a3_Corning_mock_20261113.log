@@ -1,0 +1,94 @@
+{
+ "prereg": "runs/2026-11-25-build/PREREG.md A2-A5",
+ "book": "Corning_mock",
+ "mock_seed": "20261113",
+ "data": "SYNTHETIC Q2 mock ZBB",
+ "n_programs_xd": 1001,
+ "n_complete_cases": 778,
+ "D": 5,
+ "K_bic": {
+  "xd": 1,
+  "gmm": 1
+ },
+ "A2": {
+  "ai_datacenter_demand": {
+   "n_cc": 122,
+   "f1_xd": 0.2711111111111111,
+   "f1_gmm": 0.2711111111111111,
+   "f1_kmeans": 0.2711111111111111,
+   "xd_minus_gmm": 0.0,
+   "n_all": 185,
+   "f1_xd_all": 0.311973018549747,
+   "f1_gmm_all": 0.2533748701973001
+  },
+  "display_specialty_tradeoff+": {
+   "n_cc": 49,
+   "f1_xd": 0.11850060459492141,
+   "f1_gmm": 0.11850060459492141,
+   "f1_kmeans": 0.11850060459492141,
+   "xd_minus_gmm": 0.0,
+   "n_all": 56,
+   "f1_xd_all": 0.10596026490066224,
+   "f1_gmm_all": 0.11750599520383692
+  },
+  "display_specialty_tradeoff-": {
+   "n_cc": 35,
+   "f1_xd": 0.08610086100861009,
+   "f1_gmm": 0.08610086100861009,
+   "f1_kmeans": 0.08610086100861009,
+   "xd_minus_gmm": 0.0,
+   "n_all": 41,
+   "f1_xd_all": 0.07869481765834932,
+   "f1_gmm_all": 0.08547008547008547
+  },
+  "auto_ice_aftertreatment": {
+   "n_cc": 27,
+   "f1_xd": 0.06708074534161491,
+   "f1_gmm": 0.06708074534161491,
+   "f1_kmeans": 0.06708074534161491,
+   "xd_minus_gmm": 0.0,
+   "n_all": 47,
+   "f1_xd_all": 0.08969465648854962,
+   "f1_gmm_all": 0.06545454545454546
+  }
+ },
+ "A2_n_groups_xd_ge_gmm_plus_0.05": 0,
+ "A3a": {
+  "noise_share_truth": 0.8940007149120299,
+  "noise_share_xd": 0.8350852780758197,
+  "noise_share_moments": 0.8387127838793126,
+  "noise_share_gmm": 0.005927746360741337,
+  "pass_xd_within_5pts": false
+ },
+ "A3b": {
+  "n": 920,
+  "rmse_raw": 0.20316802519944055,
+  "rmse_ebnm_ash": 0.07122126385786297,
+  "rmse_xd": 0.062273531603238536,
+  "xd_vs_ebnm_pct": -12.563287661507271,
+  "xd_cover90_normal_approx": 0.9478260869565217
+ },
+ "A4ii": {
+  "K_xd": 1,
+  "trace_under_xd": 0.002361743411704742,
+  "mean_trace_S": 0.19177811359716504,
+  "K_gmm": 2,
+  "trace_gmm": 0.20786544512576263,
+  "pass": true
+ },
+ "A5": {
+  "K_xd": [
+   1,
+   1
+  ],
+  "K_gmm": [
+   1,
+   1
+  ],
+  "ari_xd": 1.0,
+  "n_xd": 829,
+  "ari_gmm": 1.0,
+  "n_gmm": 778
+ },
+ "seconds": 1744.972599029541
+}

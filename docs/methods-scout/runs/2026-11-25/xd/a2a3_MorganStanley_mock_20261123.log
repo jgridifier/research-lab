@@ -1,0 +1,70 @@
+{
+ "prereg": "runs/2026-11-25-build/PREREG.md A2-A5",
+ "book": "MorganStanley_mock",
+ "mock_seed": "20261123",
+ "data": "SYNTHETIC Q2 mock ZBB",
+ "n_programs_xd": 1682,
+ "n_complete_cases": 1390,
+ "D": 4,
+ "K_bic": {
+  "xd": 2,
+  "gmm": 4
+ },
+ "A2": {
+  "equity_market_activity": {
+   "n_cc": 167,
+   "f1_xd": 0.4151624548736462,
+   "f1_gmm": 0.41867469879518077,
+   "f1_kmeans": 0.30634146341463414,
+   "xd_minus_gmm": -0.0035122439215345413,
+   "n_all": 194,
+   "f1_xd_all": 0.41421947449768165,
+   "f1_gmm_all": 0.402315484804631
+  },
+  "wealth_fee_based_growth": {
+   "n_cc": 241,
+   "f1_xd": 0.42038216560509556,
+   "f1_gmm": 0.6666666666666666,
+   "f1_kmeans": 0.38216560509554137,
+   "xd_minus_gmm": -0.24628450106157107,
+   "n_all": 288,
+   "f1_xd_all": 0.4048582995951417,
+   "f1_gmm_all": 0.61101243339254
+  },
+  "branch_vs_digital-": {
+   "n_cc": 38,
+   "f1_xd": 0.06724303554274735,
+   "f1_gmm": 0.13457943925233648,
+   "f1_kmeans": 0.08258928571428571,
+   "xd_minus_gmm": -0.06733640370958913,
+   "n_all": 61,
+   "f1_xd_all": 0.07286821705426356,
+   "f1_gmm_all": 0.12903225806451613
+  }
+ },
+ "A2_n_groups_xd_ge_gmm_plus_0.05": 0,
+ "A3a": {
+  "noise_share_truth": 0.49557459438696005,
+  "noise_share_xd": 0.4934445567919551,
+  "noise_share_moments": 0.44529557604001463,
+  "noise_share_gmm": 0.004047687083978291,
+  "pass_xd_within_5pts": true
+ },
+ "A3b": {
+  "n": 1555,
+  "rmse_raw": 0.2014776751276493,
+  "rmse_ebnm_ash": 0.0757549409288878,
+  "rmse_xd": 0.06381537219427391,
+  "xd_vs_ebnm_pct": -15.760778885461391,
+  "xd_cover90_normal_approx": 0.9292604501607717
+ },
+ "A4ii": {
+  "K_xd": 1,
+  "trace_under_xd": 0.0016092695112452787,
+  "mean_trace_S": 0.1460390915454242,
+  "K_gmm": 2,
+  "trace_gmm": 0.1570872704755279,
+  "pass": true
+ },
+ "seconds": 1340.0804653167725
+}

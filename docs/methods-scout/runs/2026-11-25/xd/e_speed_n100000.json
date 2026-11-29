@@ -1,0 +1,22 @@
+{
+ "prereg": "runs/2026-11-25-build/PREREG.md E",
+ "cpus": "4 (taskset -c 0-3)",
+ "iters": 200,
+ "n100000": {
+  "ours_numpy": {
+   "runs_s": [
+    357.77439855800185
+   ],
+   "median_s": 357.77439855800185,
+   "avgll": -4.207844235175226
+  },
+  "bovy_C_openmp4": {
+   "runs_s": [
+    766.2946928810125
+   ],
+   "median_s": 766.2946928810125,
+   "avgll_at_C_params": -4.207844235175323,
+   "max_abs_dm_vs_ours": 1.1705414415530413e-11
+  }
+ }
+}

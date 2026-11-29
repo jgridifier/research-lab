@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methods scout · 2026-11-29 · research-lab</title>
+<meta name="description" content="Methods scout 2026-11-29, aimed at Q2: extreme deconvolution (astrostatistics) fits the noise-free distribution of points that each carry their own noise, and reads how much of program growth is noise.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/brief.css">
+<link rel="stylesheet" href="feedback.css">
+<!-- Methods Scout home-screen / PWA tags. Paste into <head> of every methods-scout page.
+     Paths are root-absolute so they resolve under https://jgridifier.github.io/research-lab/. -->
+<link rel="apple-touch-icon" sizes="180x180" href="/research-lab/methods-scout/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/research-lab/methods-scout/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/research-lab/methods-scout/icons/icon-192.png">
+<link rel="manifest" href="/research-lab/methods-scout/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Methods Scout">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0F2A23">
+</head>
+<body><main>
+<header class="mast">
+  <div class="date">Sunday · November 29, 2026 · scheduled edition · aimed at Q2 · exotic · SYNTHETIC mock data</div>
+  <h1>Methods scout</h1>
+  <p class="dek">Picked methods are in build, so today scouts one new method. From astronomy: <em>extreme deconvolution</em>, a mixture model that takes each point's own noise and missing values as inputs and fits the distribution the points would have had with no noise. It reads how much of program growth is noise, which the usual Gaussian mixture cannot.</p>
+  <nav><a href="index.html">Queue</a><a href="archive.html">Archive</a><a href="board.html">Feedback board</a><a href="secret-sauce.html">Secret sauce</a><a href="https://github.com/jgridifier/research-lab/blob/main/docs/methods-scout/QUESTIONS.md">Research questions</a><a href="https://github.com/jgridifier/research-lab/tree/main/docs/methods-scout/runs/2026-11-25">Run folder</a></nav>
+</header>
+
+<div class="ticker">
+  <span><b>●</b> Q2.3: XD reads noise at 83.5% of program-growth spread (answer key 89.4%, Corning mock); the usual Gaussian mixture reads 0.6%. It denoises each last-year change 6.8–15.8% better than ebnm (4 of 4 runs).</span>
+  <span><b>●</b> Misses: no planted cluster found (ahead of the mixture by 0.05 in 0 of 7 groups), the noise-share bar missed once (5.9 points), and as a forecaster it ties ARDL and no-change.</span>
+  <span><b>●</b> Build: codyn step 4 prototype (judging layer, tests), Lovell step 2 and pim step 2 re-run independently; the pim and Lovell fast paths pass, Rust is not kept.</span>
+</div>
+
+<section class="tldr">
+<h2>The short version</h2>
+<ul>
+<li><b>Extreme deconvolution</b> · astrostatistics (stellar velocities) · Q2.3/Q2.4 · <span class="verdict interesting">interesting</span> · home field: well established in astronomy, thin outside it · exotic-transfer. Top-pick avenue: Math (XD with noise scales estimated from a few budget-actual gaps).</li>
+<li><b>Picked methods.</b> codyn step 4 has a working judging layer with tests but needs its library repo; Lovell step 2 and pim step 2 are done and independently re-run. See the <a href="index.html#production">research-to-production tracker</a> and the [Eng] tickets <a href="https://github.com/jgridifier/research-lab/issues/89">#89</a>, <a href="https://github.com/jgridifier/research-lab/issues/90">#90</a>, <a href="https://github.com/jgridifier/research-lab/issues/94">#94</a>, <a href="https://github.com/jgridifier/research-lab/issues/95">#95</a>, <a href="https://github.com/jgridifier/research-lab/issues/96">#96</a>.</li>
+</ul>
+</section>
+
+<section id="extreme-deconvolution">
+<div class="card teal"><div class="card-top"><span class="tag teal">Method · Q2</span><span class="verdict interesting">interesting</span></div>
+<h3><a href="m/extreme-deconvolution.html">Extreme deconvolution: research card →</a></h3>
+<p>On the card: the usual Gaussian mixture next to XD on the same program-change axes; the home-field reproduction (parity with Bovy's C code; the paper's claim on 20 replicates); the noise-share and denoised-change tests with the answer key; the cluster test and its nulls; the walk-forward benchmark against no-change, OLS, ARDL and SARIMAX(X); the speed test; and three secret-sauce avenues.</p>
+<figure><img src="fig/2026-11-25/xd_xd.png" alt="XD: noise-free component and denoised programs on FY2024 and FY2025 changes"></figure>
+<p class="found-via"><strong>Found via</strong> · web search 2026-11-25 → <a href="https://arxiv.org/abs/0905.2979">Bovy, Hogg &amp; Roweis (2011), arXiv:0905.2979</a> and <a href="https://github.com/jobovy/extreme-deconvolution">jobovy/extreme-deconvolution</a>. Novelty: exotic-transfer.</p>
+<p><b>Data.</b> SYNTHETIC Q2 mock ZBB books only (Corning-like, Morgan Stanley-like; seeds 20261113 and 20261123); the answer key is used for scoring only. No real budgets.</p>
+<div class="table-wrap"><table>
+<tr><th>Test (Corning mock, seed 20261113)</th><th>Answer key</th><th>XD</th><th>Usual method</th></tr>
+<tr><td>Noise share of growth spread</td><td>0.894</td><td>0.835</td><td>Gaussian mixture 0.006</td></tr>
+<tr><td>RMSE of last-year change vs true</td><td>0</td><td>0.062</td><td>ebnm 0.071 · raw 0.203</td></tr>
+<tr><td>Planted-cluster recovery (best F1)</td><td>1.00</td><td>K = 1: not found</td><td>mixture K = 1: identical</td></tr>
+<tr><td>Walk-forward RMSE vs observed</td><td>n/a</td><td>0.2329</td><td>no change 0.2296 · ARDL 0.2323</td></tr>
+</table></div>
+<p class="small">Computed on SYNTHETIC data. Pre-registration: <a href="https://github.com/jgridifier/research-lab/blob/main/docs/methods-scout/runs/2026-11-25-build/PREREG.md">runs/2026-11-25-build/PREREG.md</a> (written 2026-11-25 before the runs, first committed with this edition, so git cannot confirm its time; the addendum at the bottom lists every deviation). Code: <a href="https://github.com/jgridifier/research-lab/tree/main/docs/methods-scout/runs/2026-11-25/xd">runs/2026-11-25/xd</a>, replicated in <a href="https://github.com/jgridifier/research-lab/tree/main/docs/methods-scout/runs/2026-11-29-build/xd">runs/2026-11-29-build/xd</a>.</p>
+<aside class="scout-respond" data-issue="111" data-slug="extreme-deconvolution">
+  <span class="scout-chip status-proposed">Proposed</span>
+  <a class="scout-respond-btn" href="https://github.com/jgridifier/research-lab/issues/111">Respond on GitHub</a>
+  <p class="scout-respond-hint">👍 go ahead · 👎 drop · or just comment what you think</p>
+</aside>
+</div>
+</section>
+
+<section>
+<div class="card"><div class="card-top"><span class="tag">Build progress</span></div>
+<ul>
+<li><b>codyn (#52) step 4: judging layer, prototype done.</b> An independent re-run of the power study agrees: size 0.046–0.072 at 20 or more years, power 0.80 at 40 years, and the minimum on the tested grid stays 62. The library's diagnostics (shares, short T, common trend, ties, missing cells), a null test with verdicts and a "how to judge" draft pass 6 unit tests. The common-trend warning rule was changed after seeing the study, so it is post hoc and labelled so. Next: move it into the repo (needs ticket <a href="https://github.com/jgridifier/research-lab/issues/96">#96</a>), then step 5.</li>
+<li><b>Lovell (#53) step 2: done.</b> A fused path runs 5,000 parts in 2.25 s (bar 3 s). My plain re-run: NumPy 5.13 s, Numba 10.8 s, Rust 4.24 s; Rust is only 1.2× faster than plain NumPy, so it is not kept.</li>
+<li><b>pim (#63) step 2: done.</b> Numba 0.40 s against NumPy batched 7.50 s on the same panel; Rust 0.60 s is slower than Numba; parity to 7e-16.</li>
+<li>ebnm (#55) step 3: closed with a waiver. Under Jared's 2026-11-29 delegation ("if you have a recommendation then go with that"), the 5.4-point lfsr calibration miss (one bin, MS mock, bar ±5) ships as a WARN and is recorded as a known limitation on the card; step 4 (judging layer) is next.</li>
+<li>DenseLines (#56): nothing new in this edition; library repos for codyn, DenseLines, pim and Lovell are being created now (<a href="https://github.com/jgridifier/research-lab/issues/95">#95</a>, <a href="https://github.com/jgridifier/research-lab/issues/96">#96</a>, <a href="https://github.com/jgridifier/research-lab/issues/89">#89</a>, <a href="https://github.com/jgridifier/research-lab/issues/90">#90</a>).</li>
+</ul>
+</div>
+</section>
+
+<section>
+<div class="card"><div class="card-top"><span class="tag">Notes</span></div>
+<ul>
+<li><b>Question rotation.</b> Q2 last ran on 11-22; Q1 on 11-24 and Q3 on 11-23. XD was pre-registered on 11-25 but the run was never published; it is published now, with the 11-25 results as primary and an independent 11-29 re-implementation as replication.</li>
+<li><b>Deviations, labelled.</b> The 11-25 work is listed in the PREREG addendum (A1 run as two cases, A2/A3 at 1,500 iterations, shuffle nulls on a smaller search, n = 100,000 speed at one repetition). Today: the codyn trend-warning rule changed after the study (post hoc); five Lovell implementations were timed, the last one reported. Failed or not met: the noise-share bar (Corning, one run), cluster recovery, the walk-forward bar. My first XD port diverged until the M-step covariance was symmetrised; fixed before any result was reported.</li>
+<li><b>Watchlist</b> (not run): scalable XD (Ritchie &amp; Murray 2019), pyGMMis, nonparametric empirical Bayes in several dimensions, uncertain-error deconvolution, mashr. See <a href="https://github.com/jgridifier/research-lab/blob/main/docs/methods-scout/watchlist.md">watchlist.md</a>.</li>
+<li><b>Data Jared would need to supply.</b> For Q2: real program-level budgets and actuals for any firm with budget-versus-actual pairs (to estimate per-program noise), plus headcount and decision packages. For Q1: a refreshed CFTC TFF series (gap from 2025-12-30). Nothing private is needed today.</li>
+</ul>
+</div>
+</section>
+</main></body></html>

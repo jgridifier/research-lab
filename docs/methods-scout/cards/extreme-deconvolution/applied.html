@@ -1,0 +1,49 @@
+<h4>Who plays what</h4>
+<div class="table-wrap"><table>
+<tr><th>In astronomy</th><th>In our data</th></tr>
+<tr><td>A star</td><td>A zero-based-budget program</td></tr>
+<tr><td>Measured velocity components</td><td>Year-on-year changes in log actual spend (FY2021-25 for Corning-like, FY2022-25 for MS-like)</td></tr>
+<tr><td>Per-star measurement covariance (photon noise)</td><td>Per-program \(S_i\) from the budget-actual gap (README noise ratio 0.70, shrunk toward the segment x function median)</td></tr>
+<tr><td>A star seen in only two of three velocity dimensions</td><td>A program that started late or exited early (a year missing)</td></tr>
+<tr><td>The error-deconvolved velocity distribution</td><td>The distribution of true program changes</td></tr>
+<tr><td>Moving groups in velocity space</td><td>Planted co-moving clusters and trade-off sides in the mock generator</td></tr>
+</table></div>
+
+<h4>Inputs and preprocessing</h4>
+<ul>
+<li><b>Data.</b> SYNTHETIC Q2 mock ZBB books only: seed 20261113 (published mocks, features from the 2026-11-13 prep) and the regenerated seed 20261123 as a replicate. Nothing is a real firm's data. The answer-key files are used only for scoring.</li>
+<li><b>Transform.</b> \(x_i\) = first differences of log actual; a change is observed only if both years are. Programs need at least two observed changes (Corning 1,001 of 1,079; MS 1,673 of 1,840); complete cases are 778 and 1,404.</li>
+<li><b>Fit.</b> K = 1 to 10, 5 k-means++ starts on complete cases, EM to relative log-likelihood change below 1e-7 (at most 1,500 iterations), covariance floor w = 1e-6; K by BIC. Comparators: scikit-learn Gaussian mixture (full covariance, same starts and BIC) and k-means at XD's K.</li>
+<li>Pre-registration (merged before the runs): <a href="../runs/2026-11-25-build/PREREG.md">runs/2026-11-25-build/PREREG.md</a>. Code and outputs: <a href="../runs/2026-11-25/xd/">runs/2026-11-25/xd</a>. The analyses ran on 2026-11-25; the page was published on 2026-11-29 after the first run ended before publishing.</li>
+</ul>
+
+<h4>What we ran</h4>
+<ol>
+<li>Home-field reproduction: parity against Bovy's C package, then the paper's central claim on 20 simulated replicates.</li>
+<li>Q2.4 structure: best F1 of each planted group against the components, XD vs the Gaussian mixture vs k-means.</li>
+<li>Q2.3 real change vs noise: the noise share of growth spread against the answer key, and denoised last-year change against ebnm and the raw number.</li>
+<li>Nulls (shuffled years, pure noise), stability across windows and seeds, a walk-forward benchmark against no-change, OLS trend, ARDL and SARIMAX(X), and speed.</li>
+</ol>
+
+<h4>How to read the main chart</h4>
+<div class="callouts"><ol>
+<li>Each dot is a program: its FY2024 change on the horizontal axis and its FY2025 change on the vertical axis, both in log spend (0.1 is about 10%).</li>
+<li>Left, the usual mixture is fitted to the dots as measured. Its ellipse (1 and 2 standard deviations) is wide because it includes the noise.</li>
+<li>Right, the dots are XD's denoised values (posterior means) and the ellipse is the noise-free component. Dots pulled toward the middle are the noisy ones.</li>
+<li>One component means XD sees one kind of program here; the shrinking from left to right is the noise being taken out, not a cluster being found.</li>
+</ol></div>
+
+<h4>What it means for a decision-maker</h4>
+<div class="plain"><p>Most of the year-to-year movement we see in a program's spend is measurement noise. On the mock books XD puts that share at 83% (the answer key says 89%) for the Corning-like book and at 47% (key 43%) for the Morgan Stanley-like book, where an ordinary mixture says zero for both. It also gives a better estimate of each program's last change than the usual empirical Bayes shrinkage, 7 to 16% lower error. It did not discover the hidden groups of programs that move together; for that the simpler mixture was as good or better. The key requirement is a trustworthy noise estimate for each program: here it comes from budget-versus-actual gaps, and real data would need the same.</p></div>
+
+<h4>Where it breaks</h4>
+<ul>
+<li>Cluster discovery: BIC chose K = 1 (Corning) and K = 2 (MS); the planted clusters sit as faint year-path loadings that five noisy changes cannot separate. The usual mixture also failed on Corning and beat XD on MS.</li>
+<li>The noise-share bar was missed by 0.9 points on one run (Corning, seed 20261113: 5.9 points off).</li>
+<li>Known-noise assumption: the mocks give a good \(\hat\sigma_i\); real gaps would be rougher. Not tested yet (the Math avenue).</li>
+<li>EM is sensitive to start and to round-off: a second port diverged until the M-step covariance was symmetrised, and the C package's own tracker records likelihood decreases from round-off (issue #28).</li>
+<li>Walk-forward forecasting is no better than no-change or ARDL on the observed target.</li>
+</ul>
+
+<h4>What we'd do next</h4>
+<p>Only if Jared says go. The most useful next step is the Math avenue: let XD use noise scales estimated from a few gaps and check that its intervals stay honest. Missing for Q2: real program-level budgets and actuals with budget-actual pairs (to check the noise scale), headcount and decision packages. See <a href="../QUESTIONS.md">QUESTIONS.md</a>.</p>

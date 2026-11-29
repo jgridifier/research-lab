@@ -1,0 +1,51 @@
+{
+ "prereg": "runs/2026-11-25-build/PREREG.md L2",
+ "data": "SYNTHETIC log-normal composition, one market factor, exact proxy, seed 20261125",
+ "cpus": "4 (taskset -c 0-3)",
+ "parity": {
+  "pairs_checked": 200,
+  "max_abs_drho_numpy_vs_proprlite": 4.579669976578771e-16,
+  "p_mismatches_numpy": 0,
+  "max_abs_drho_numba_vs_numpy": 2.7755575615628914e-16,
+  "p_mismatches_numba_vs_numpy": 0
+ },
+ "D500": {
+  "pairs": 124750,
+  "numpy_blas": {
+   "runs_s": [
+    0.05142489199351985,
+    0.049113468994619325,
+    0.05473767299554311
+   ],
+   "median_s": 0.05142489199351985
+  },
+  "numba": {
+   "runs_s": [
+    0.1793672509957105,
+    0.2542077989928657,
+    0.20060662699688692
+   ],
+   "median_s": 0.20060662699688692
+  }
+ },
+ "D5000": {
+  "pairs": 12497500,
+  "numpy_blas": {
+   "runs_s": [
+    9.675064613998984,
+    8.857163619992207,
+    9.415708797998377
+   ],
+   "median_s": 9.415708797998377
+  },
+  "numba": {
+   "runs_s": [
+    19.005356202993426,
+    18.17443373799324,
+    17.86136236699531
+   ],
+   "median_s": 18.17443373799324
+  }
+ },
+ "peak_rss_gb": 1.8011550903320312
+}

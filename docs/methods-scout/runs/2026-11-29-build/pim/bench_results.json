@@ -1,0 +1,31 @@
+{
+ "n": 360,
+ "pairs": 5017,
+ "nperm": 10000,
+ "ncpu_pinned": 4,
+ "numpy_s": [
+  8.459590318001574,
+  7.503714530001162,
+  6.917503482996835
+ ],
+ "numpy_median": 7.503714530001162,
+ "numba_s": [
+  0.4008719220000785,
+  0.3641722140018828,
+  0.4250090769928647
+ ],
+ "numba_median": 0.4008719220000785,
+ "max_abs_dbeta_numba_vs_numpy": 6.557254739192331e-16,
+ "numba_vs_scalar_fit_first50_max_dbeta": 2.7755575615628914e-16,
+ "rust_wall_s_incl_io": [
+  0.8211084130016388,
+  0.5987226700090105,
+  0.602177323991782
+ ],
+ "rust_median": 0.602177323991782,
+ "rust_inner_stderr": "pairs 5017 perms 10000 seconds 0.5936 threads 4",
+ "rust_vs_scalar_fit_first50_max_dbeta": 3.5735303605122226e-16,
+ "bar_2s_numpy": false,
+ "bar_2s_numba": true,
+ "rust_speedup_vs_best_python": 0.6657041141016947
+}

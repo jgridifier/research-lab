@@ -1,0 +1,1 @@
+{"numpy_500":0.0351,"numba_500":0.1122,"numpy_5000":5.132,"numba_5000":10.788,"rust_5000_counts_only":4.24,"rust_500_counts_only":0.043,"note":"see README"}

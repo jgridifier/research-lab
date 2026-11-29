@@ -1,0 +1,45 @@
+<h4>Notation</h4>
+<div class="table-wrap"><table>
+<tr><th>Symbol</th><th>Meaning</th><th>Here</th></tr>
+<tr><td>\(x_i\)</td><td>what is measured for point \(i\)</td><td>a program's year-on-year changes in log actual spend (Corning-like: up to 5; Morgan Stanley-like: up to 4)</td></tr>
+<tr><td>\(v_i\)</td><td>the true, noise-free vector</td><td>the program's true changes (never seen; the mock answer key has them only for scoring)</td></tr>
+<tr><td>\(R_i\)</td><td>projection that keeps the observed coordinates</td><td>a missing year removes the two changes next to it</td></tr>
+<tr><td>\(S_i\)</td><td>known noise covariance of point \(i\)</td><td>level noise sd \(\hat\sigma_i\) from budget-actual gaps: variance \(2\hat\sigma_i^2\) on the diagonal, \(-\hat\sigma_i^2\) between adjacent changes (they share a year's noise)</td></tr>
+<tr><td>\(\alpha_j, m_j, V_j\)</td><td>weight, mean, covariance of underlying component \(j\)</td><td>a "type" of program growth path; \(V_j\) is the real, noise-free spread</td></tr>
+<tr><td>\(T_{ij}\)</td><td>\(R_iV_jR_i^\top+S_i\)</td><td>the spread we <em>see</em> for point \(i\) under component \(j\)</td></tr>
+<tr><td>\(q_{ij}, b_{ij}, B_{ij}\)</td><td>posterior weight of component \(j\); posterior mean and covariance of \(v_i\) given \(x_i\) and \(j\)</td><td>\(\sum_j q_{ij}b_{ij}\) is the denoised change for program \(i\)</td></tr>
+</table></div>
+
+<h4>Assumptions</h4>
+<ul>
+<li>Noise is Gaussian with a covariance \(S_i\) that is known for every point. Here \(S_i\) is itself estimated from budget-actual gaps, so it is only approximately known (the Math avenue).</li>
+<li>The noise-free distribution is well described by a few Gaussians. Fat tails or a sharp edge cost extra components.</li>
+<li>Points are independent draws. Programs in one firm share a market factor, which breaks this a little.</li>
+<li>Missing dimensions are missing at random given the model (a program that exits is not missing for a reason tied to its change).</li>
+</ul>
+
+<h4>The estimator</h4>
+$$\mathcal L(\theta)=\sum_{i=1}^{n}\log\sum_{j=1}^{K}\alpha_j\,\mathcal N\!\big(x_i\mid R_im_j,\;T_{ij}\big),\qquad T_{ij}=R_iV_jR_i^{\top}+S_i .$$
+<p>EM (the E-step is for each point and component, the M-step is a weighted average):</p>
+$$q_{ij}=\frac{\alpha_j\mathcal N(x_i\mid R_im_j,T_{ij})}{\sum_l\alpha_l\mathcal N(x_i\mid R_im_l,T_{il})},\quad
+b_{ij}=m_j+V_jR_i^{\top}T_{ij}^{-1}(x_i-R_im_j),\quad
+B_{ij}=V_j-V_jR_i^{\top}T_{ij}^{-1}R_iV_j,$$
+$$\alpha_j=\tfrac1n\sum_iq_{ij},\qquad m_j=\frac{\sum_iq_{ij}b_{ij}}{\sum_iq_{ij}},\qquad
+V_j=\frac{\sum_iq_{ij}\big[(m_j-b_{ij})(m_j-b_{ij})^{\top}+B_{ij}\big]}{\sum_iq_{ij}}\;(+\,wI).$$
+
+<h4>Why it works, step by step</h4>
+<div class="step"><b>Step 1: noise and missingness integrate out in closed form.</b> If \(v_i\mid j\sim\mathcal N(m_j,V_j)\) and \(x_i=R_iv_i+\epsilon_i\) with \(\epsilon_i\sim\mathcal N(0,S_i)\), the sum of two independent Gaussians is Gaussian: \(x_i\mid j\sim\mathcal N(R_im_j,\,R_iV_jR_i^\top+S_i)\). So each point has its own mixture density, and one set of \((\alpha,m,V)\) is shared by all of them.</div>
+<div class="step"><b>Step 2: given the component, the true value is a Gaussian regression.</b> \((v_i,x_i)\) is jointly Gaussian with \(\operatorname{Cov}(v_i,x_i)=V_jR_i^\top\). The standard conditional formulas give mean \(b_{ij}=m_j+V_jR_i^\top T_{ij}^{-1}(x_i-R_im_j)\) and covariance \(B_{ij}=V_j-V_jR_i^\top T_{ij}^{-1}R_iV_j\). With one scalar component, \(V/(V+s^2)\) is the shrinkage: noisy points are pulled toward the mean more.</div>
+<div class="step"><b>Step 3: the M-step uses the denoised second moment.</b> A plain mixture would set \(V_j\) to the weighted spread of the noisy \(x_i\), which contains the noise. EM treats \(v_i\) as missing data, so it needs \(E[(v_i-m_j)(v_i-m_j)^\top\mid x_i,j]=(m_j-b_{ij})(m_j-b_{ij})^\top+B_{ij}\): the spread of the posterior means plus the leftover uncertainty. That second term is what keeps noise out of \(V_j\). Each EM pass cannot lower \(\mathcal L\) (the usual EM argument: the E-step makes the lower bound tight).</div>
+<div class="step"><b>Step 4: what the noise-free spread means for us.</b> The total covariance of the fitted mixture is \(\sum_j\alpha_j[V_j+(m_j-\bar m)(m_j-\bar m)^\top]\). Its trace over the trace of \(\operatorname{Cov}(x)\) is the signal share, so noise share \(=1-\operatorname{tr}\hat\Sigma_{\text{under}}/\operatorname{tr}\operatorname{Cov}(x)\). A Gaussian mixture fitted to \(x\) returns \(\operatorname{Cov}(x)\) itself, so it reports a noise share of zero by construction.</div>
+
+<h4>The null and inference</h4>
+<p>No p-values: the number of components \(K\) is chosen by BIC (parameters \((K-1)+KD+KD(D+1)/2\)) over 5 starts each, and the structure is judged against two nulls: each program's years shuffled within the program (does it still "find" groups?) and pure simulated noise with each program's own \(S_i\) and missing pattern (does it report spread?). Posterior \(b_{ij},B_{ij}\) give an interval for every denoised change. There is no multiple-testing step because nothing is tested one by one.</p>
+
+<h4>A worked toy</h4>
+<div class="toy"><p>One underlying Gaussian, four programs with changes \(x=(-0.20,\,0.00,\,0.10,\,0.40)\) and noise variances \(s^2=(0.01,\,0.0025,\,0.0025,\,0.04)\) (computed, <code>cards/_toys/toys.py</code>). The plain variance of \(x\) is 0.04688; subtracting the mean noise leaves 0.03313. XD's fixed point (170 iterations) is \(m=0.0256\), \(V=0.00889\), and \(m\) equals the \(1/(V+s^2)\)-weighted mean (0.0256), so noisy points count for less. Shrinkage factors \(V/(V+s^2)\) are (0.471, 0.781, 0.781, 0.182): the noisiest program (0.40) is pulled from 0.40 to 0.094, the cleanest (0.00) barely moves (0.006). Noise in two consecutive changes of one program is negatively correlated: with level noise sd 0.10 and true changes of sd 0.10 the observed correlation is \(-0.333\).</p></div>
+
+<h4>How it differs mathematically from the usual tool</h4>
+<div class="diff"><p><b>Usual (Gaussian mixture / k-means).</b> Treats \(x_i\) as exact draws from a mixture, one covariance per component, every point equally reliable, complete rows only. Noise becomes part of each component's spread and components are widened or merged by it.</p><p><b>XD.</b> Models \(x_i=R_iv_i+\epsilon_i\) with a point-specific \(S_i\) and \(R_i\): the likelihood changes per point, the M-step uses posterior moments, and incomplete rows count with their observed coordinates. The price is that \(S_i\) must be supplied and trusted.</p></div>
+
+<p class="cite">Bovy, J., Hogg, D. W. &amp; Roweis, S. T. (2011). Extreme deconvolution: inferring complete distribution functions from noisy, heterogeneous and incomplete observations. <i>Annals of Applied Statistics</i> 5(2B):1657-1677 (arXiv:0905.2979). The E-step moments, the M-step updates (the paper's equations (13), (14) and (16), as the paper's own text numbers them) and the regularisation \(w\) were read in the arXiv HTML; I did not re-derive every constant or check every equation number against the journal typesetting.</p>

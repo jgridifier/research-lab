@@ -1,0 +1,265 @@
+{
+ "issue": 111,
+ "name": "Extreme deconvolution (XD)",
+ "title": "How much of program growth is real, and which programs moved?",
+ "field": "astrostatistics (Hipparcos/Gaia stellar velocities)",
+ "what": "Fits a Gaussian mixture to the noise-free distribution of points that each carry their own known noise and missing dimensions.",
+ "verdict": "Interesting",
+ "grade": "well established in astronomy; thin outside it",
+ "pick_eff": "M",
+ "pick_line": "Let XD use noise scales estimated from a few budget-actual gaps, so its intervals stay honest when sigma-hat is rough.",
+ "data": "SYNTHETIC Q2 mock ZBB books (Corning-like, Morgan Stanley-like; seeds 20261113 and 20261123): year-on-year changes in log actual spend with per-program noise from budget-actual gaps. No real budgets.",
+ "one": "XD puts noise at 83% of program-growth spread (truth 89%); the usual mixture says 0.6%. It missed the planted clusters.",
+ "picture": {
+  "type": "images",
+  "la": "Usual: Gaussian mixture on the noisy FY2024 x FY2025 changes",
+  "a": "../fig/2026-11-25/xd_std.png",
+  "lb": "XD: noise-free component and denoised programs, same axes",
+  "b": "../fig/2026-11-25/xd_xd.png"
+ },
+ "findings": [
+  {
+   "h": "Home-field check: our independent port matches Bovy's C code, and the paper's claim holds.",
+   "t": "SYNTHETIC. Same start, fixed iterations: parameters within 3e-12 of the C package and the average log-likelihood, evaluated at the C package's parameters, within 1e-13 of ours (2-D, 290 iterations; and a projected 1-D case with missing dimensions, 500 iterations). Paper's central claim, 20 replicates (3 components in 2-D, noise sd 0.2-1.0 of component scale): KL(truth || fit) is lower for XD than for a Gaussian mixture in 20 of 20, median 0.017 vs 0.195. The C package's own test suite on our build: 26 of 28 pass; the two failures are tolerance asserts on random data (not investigated).",
+   "note": "Pre-registered bars (parity 1e-8 / 1e-6, 18 of 20) met, with one wrinkle: the log-likelihood the C package returns is from its previous iterate and differs from ours by 8.5e-8 in the 1-D case; evaluated at the same parameters they agree to 1e-14. A second port written 2026-11-29 matched the log-likelihood to 3e-13 but parameters only to 2e-6 after 500 iterations, and its first version diverged without symmetrising the M-step (round-off asymmetry grew about 1.4x per iteration); see Robust at home.",
+   "chart": {
+    "type": "hbars",
+    "title": "KL(truth || fit), median of 20 replicates (lower is better)",
+    "max": 0.22,
+    "rows": [
+     [
+      "Gaussian mixture on the noisy points",
+      0.1954,
+      "muted",
+      "0.195"
+     ],
+     [
+      "XD",
+      0.0167,
+      "teal",
+      "0.017"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "XD reads the noise share of program growth; the usual mixture cannot.",
+   "miss": true,
+   "t": "Share of the spread in year-on-year changes that is observation noise, Corning mock, seed 20261113, complete cases (778 programs): answer key 0.894; XD 0.835; subtracting the mean noise (moments) 0.839; Gaussian mixture 0.006. Morgan Stanley mock: key 0.433, XD 0.466, mixture -0.0004. Replicate seed 20261123: Corning 0.886 vs XD 0.840; MS 0.496 vs XD 0.493.",
+   "note": "Pre-registered bar: within 5 points on both books. Met on seed 20261123 and for MS on seed 20261113; missed for Corning on seed 20261113 (5.9 points), so the bar is not met overall. The mixture's 0.006 is the point: without the noise covariances it has no way to see noise at all.",
+   "chart": {
+    "type": "hbars",
+    "title": "Noise share of growth spread, Corning mock seed 20261113",
+    "max": 1.0,
+    "rows": [
+     [
+      "Answer key (noise-free levels)",
+      0.894,
+      "muted",
+      "0.894"
+     ],
+     [
+      "XD",
+      0.835,
+      "teal",
+      "0.835"
+     ],
+     [
+      "Subtract mean noise",
+      0.839,
+      "muted",
+      "0.839"
+     ],
+     [
+      "Gaussian mixture",
+      0.006,
+      "muted",
+      "0.006"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "XD's denoised last-year change beats ebnm and the raw number on all four runs.",
+   "t": "RMSE of each program's FY2025 change against the true change (SYNTHETIC; Corning 920 programs, seed 20261113): raw 0.203, ebnm ash 0.0712, XD 0.0623 (12.6% below ebnm). MS mock (1,548): raw 0.197, ebnm 0.0808, XD 0.0682 (15.7% below). Seed 20261123: Corning 6.8% below ebnm, MS 15.8% below. Approximate 90% intervals from XD's posterior cover 0.92-0.95 of true changes.",
+   "note": "Pre-registered bar: XD at least 3% below ebnm on both books: met on both seeds. Caveat: the per-program noise scale sigma-hat is estimated well in the mocks; real gaps may be rougher (the Math avenue).",
+   "chart": {
+    "type": "hbars",
+    "title": "RMSE vs true FY2025 change, Corning mock seed 20261113",
+    "max": 0.22,
+    "rows": [
+     [
+      "Raw change",
+      0.2032,
+      "muted",
+      "0.203"
+     ],
+     [
+      "ebnm (ash, 1-D)",
+      0.0712,
+      "muted",
+      "0.071"
+     ],
+     [
+      "XD (all dimensions)",
+      0.0623,
+      "teal",
+      "0.062"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "It did not find the planted clusters: BIC picks one or two components and the usual mixture scores as well or better.",
+   "miss": true,
+   "t": "Best F1 over components for each planted group (clusters of at least 15 scored programs; each sign side of the trade-off cluster), complete cases, seed 20261113. Corning: K = 1 for both XD and the Gaussian mixture, so every group scores its share of the book (0.27, 0.12, 0.09, 0.07), identical. MS: XD K = 2, mixture K = 4: equity activity 0.23 vs 0.40, wealth fee growth 0.62 vs 0.67, branch-vs-digital (declining side) 0.07 vs 0.12. XD beats the mixture by 0.05 in 0 of 7 groups; seed 20261123: 0 of 7.",
+   "note": "Pre-registered bar (XD ahead by 0.05 on at least half the groups) failed. On all programs XD can score (incomplete ones included) it is ahead by 0.05 on 1 of 4 Corning groups (AI datacenter demand, 0.31 vs 0.25) and 0 of 3 MS groups, not enough. Honest reading: the planted structure is a shared year-path loading, too faint in 5 noisy changes for a mixture to split on.",
+   "chart": {
+    "type": "hbars",
+    "title": "Best F1, MS mock seed 20261113",
+    "max": 0.8,
+    "rows": [
+     [
+      "Equity activity: XD",
+      0.227,
+      "teal",
+      "0.23"
+     ],
+     [
+      "Equity activity: mixture",
+      0.403,
+      "muted",
+      "0.40"
+     ],
+     [
+      "Wealth fee growth: XD",
+      0.615,
+      "teal",
+      "0.62"
+     ],
+     [
+      "Wealth fee growth: mixture",
+      0.673,
+      "muted",
+      "0.67"
+     ],
+     [
+      "Branch vs digital (-): XD",
+      0.069,
+      "teal",
+      "0.07"
+     ],
+     [
+      "Branch vs digital (-): mixture",
+      0.117,
+      "muted",
+      "0.12"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Nulls: shuffled years give nothing, and pure noise is read as noise, not structure.",
+   "t": "Each program's years shuffled within program (20 shuffles): on Corning every shuffle also picks K = 1 and no group exceeds the 95th percentile of shuffle scores; on MS two of three groups do (equity 0.227 vs 95th 0.217, wealth 0.615 vs 0.316), but the mixture's scores are higher still. Pure simulated noise with each program's own covariance and missing pattern: XD reads K = 1 and underlying trace 0.0024 vs mean noise trace 0.192 on Corning (1.2%), 0.0015 vs 0.145 on MS (1.0%); the Gaussian mixture reads K = 2 and a spread of 0.208 and 0.149, all of it noise. Windows (FY2021-23 vs FY2023-25): both windows K = 1, so the ARI of 1.0 is empty.",
+   "note": "Pre-registered noise-only bar (underlying trace under 10% of noise trace, K = 1): met on both books and seeds. Stability across windows is uninformative with a one-component answer.",
+   "chart": {
+    "type": "hbars",
+    "title": "Spread read from pure noise (trace; truth = 0), Corning mock",
+    "max": 0.25,
+    "rows": [
+     [
+      "Gaussian mixture",
+      0.2079,
+      "muted",
+      "0.208"
+     ],
+     [
+      "XD",
+      0.0024,
+      "teal",
+      "0.002"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "As a forecaster it does not beat the simple models (low priority).",
+   "miss": true,
+   "t": "Walk-forward FY2025 change from data through FY2024, scored on the observed change. Corning (920 programs): no change 0.2296, pooled ARDL(1) 0.2323, XD 0.2329, OLS trend 0.2607, SARIMAX 0.2694, SARIMAX + function mean 0.3564. MS (1,548): ARDL 0.2111, XD 0.2093 (0.9% lower, p = 0.29), no change 0.2340. Against the true change XD's deconvolved prediction is 13.2% lower than the best model on MS (p < 1e-45) but 51% higher on Corning.",
+   "note": "Pre-stated bar (at least 3% lower RMSE with p < 0.10 on both books, observed target) failed. Forecasting was low priority.",
+   "chart": {
+    "type": "hbars",
+    "title": "Walk-forward RMSE vs observed FY2025 change, Corning mock",
+    "max": 0.4,
+    "rows": [
+     [
+      "No change",
+      0.2296,
+      "muted",
+      "0.2296"
+     ],
+     [
+      "Pooled ARDL(1)",
+      0.2323,
+      "muted",
+      "0.2323"
+     ],
+     [
+      "XD conditional mean",
+      0.2329,
+      "teal",
+      "0.2329"
+     ],
+     [
+      "OLS trend",
+      0.2607,
+      "muted",
+      "0.2607"
+     ],
+     [
+      "SARIMAX(1,0,0)",
+      0.2694,
+      "muted",
+      "0.2694"
+     ],
+     [
+      "SARIMAX + function mean",
+      0.3564,
+      "muted",
+      "0.3564"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Engineering: our NumPy EM is 2.8x faster than Bovy's C on a typical size.",
+   "t": "SYNTHETIC, n = 1,800, D = 5, K = 6, 200 fixed iterations, 4 vCPU, median of 3: our NumPy 4.75 s, Bovy's C (OpenMP, 4 threads) 13.48 s, astroML XDGMM 40.4 s. Final log-likelihood -4.07213 for both ours and C; largest mean difference 1.1e-13. @@E100K@@",
+   "note": "Timing only; astroML uses its own k-means start.",
+   "chart": {
+    "type": "hbars",
+    "title": "n = 1,800, D = 5, K = 6, 200 iterations (seconds)",
+    "max": 42,
+    "rows": [
+     [
+      "Our NumPy EM",
+      4.75,
+      "teal",
+      "4.75 s"
+     ],
+     [
+      "Bovy's C (OpenMP x4)",
+      13.48,
+      "muted",
+      "13.48 s"
+     ],
+     [
+      "astroML XDGMM",
+      40.43,
+      "muted",
+      "40.43 s"
+     ]
+    ]
+   }
+  }
+ ]
+}

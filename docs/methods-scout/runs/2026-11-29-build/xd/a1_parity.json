@@ -1,0 +1,24 @@
+{
+ "n": 2000,
+ "iters": 500,
+ "missing_frac": 0.19,
+ "C_avg_loglik": -3.603032801124535,
+ "C_seconds": 1.5714061260223389,
+ "numpy": {
+  "avg_loglik": -3.6030328011242054,
+  "dloglik_vs_C": 3.2951419370874646e-13,
+  "max_param_diff_vs_C": 2.0993251036438565e-06,
+  "seconds": 1.584834337234497,
+  "iters_run": 500
+ },
+ "numba": {
+  "avg_loglik": -3.6030328011242054,
+  "dloglik_vs_C": 3.2951419370874646e-13,
+  "max_param_diff_vs_C": 2.099325102311589e-06,
+  "seconds": 11.666834592819214,
+  "iters_run": 500
+ },
+ "numpy_vs_numba_max_param_diff": 2.220446049250313e-15,
+ "pass_loglik_1e-8": true,
+ "pass_params_1e-6": false
+}

@@ -1,0 +1,42 @@
+{
+ "prereg": "runs/2026-11-25-build/PREREG.md L2 (addendum: third implementation)",
+ "cpus": "4 (taskset -c 0-3)",
+ "parity_D500_all_pairs_vs_run1_numpy": {
+  "max_abs_drho": 0.0,
+  "p_mismatches": 0,
+  "max_abs_dq_vs_proprlite_bh": 0.0
+ },
+ "parity_D5000_all_pairs_vs_run1_numpy": {
+  "max_abs_drho": 0.0,
+  "p_mismatches": 0,
+  "max_abs_dq_vs_proprlite_bh": 0.0
+ },
+ "parity_vs_proprlite_200_pairs": {
+  "p_mismatches": 0,
+  "max_abs_drho": 4.579669976578771e-16
+ },
+ "D500": {
+  "pairs": 124750,
+  "runs_s": [
+   0.23879689199384302,
+   0.2989879579981789,
+   0.2147308220010018
+  ],
+  "median_s": 0.23879689199384302
+ },
+ "D5000": {
+  "pairs": 12497500,
+  "runs_s": [
+   4.645091300000786,
+   5.12259652899229,
+   5.360948064000695
+  ],
+  "median_s": 5.12259652899229
+ },
+ "peak_rss_gb": 2.303821563720703,
+ "bars": {
+  "D500_lt_0p1s": false,
+  "D5000_lt_3s": false,
+  "rss_lt_4gb": true
+ }
+}

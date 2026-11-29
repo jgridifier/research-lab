@@ -101,3 +101,9 @@ zero-synergy line b = a/c = 0.5 ; with b = 0.9 the weak source (SCB) has partial
 phase rises 0.30 rad per bin -> terms Im(C*(f)C(f+df)) = [0.1891, 0.1655]  PSI = 0.3546 (positive: first series leads)
 same magnitudes, zero phase (instantaneous mixing): PSI = 0.0
 delay check: y2(t) = y1(t - tau), tau = 2 steps; phase = 2*pi*f*tau; bins f = 0.05, 0.10, 0.15 -> phase [0.6283, 1.2566, 1.885]  slope per bin 0.6283 rad = 2 pi df tau
+== Extreme deconvolution (2026-11-25): one underlying Gaussian N(m, V); four programs' changes x_i with their own noise variances s_i^2
+x = [-0.2, 0.0, 0.1, 0.4]  s^2 = [0.01, 0.0025, 0.0025, 0.04]
+plain variance of x (what a Gaussian mixture would call spread): 0.04688  minus mean noise (moments): 0.03313
+XD fixed point after 170 iterations: m = 0.0256  V = 0.00889  (check: m equals the 1/(V+s^2)-weighted mean 0.0256 )
+shrinkage factors V/(V+s^2) = [0.471, 0.781, 0.781, 0.182]  deconvolved b_i = [-0.0806, 0.0056, 0.0837, 0.0937]
+MA(1) noise in consecutive changes: level noise sd sigma = 0.1 , true changes independent with sd tau = 0.1 -> noise cov [[2s2, -s2], [-s2, 2s2]], observed corr of consecutive changes = -0.3333

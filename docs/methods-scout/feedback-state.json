@@ -1,7 +1,7 @@
 {
   "version": 1,
   "repo": "jgridifier/research-lab",
-  "updated_at": "2026-11-24T20:05:00Z",
+  "updated_at": "2026-11-29T20:30:00Z",
   "issues": {
     "46": {
       "issue": 46,
@@ -275,7 +275,7 @@
         "repo": "not created yet",
         "ticket": 96,
         "finish": "Agent-ready library (finish-line spec in FEEDBACK.md)",
-        "updated_at": "2026-11-24T19:45:00Z",
+        "updated_at": "2026-11-29T20:30:00Z",
         "steps": [
           {
             "n": 1,
@@ -306,9 +306,10 @@
           {
             "n": 4,
             "title": "Judging layer",
-            "status": "todo",
+            "status": "doing",
             "do": "Add diagnostics(): VR asked of shares (fail), T below the minimum, trending series under a wrapping null (warn), and ties in ranks. Add null_test() and HOW_TO_JUDGE.md, with the minimum T from the step-2 power curve.",
-            "accept": "Every check is driven to pass, warn and fail in tests."
+            "accept": "Every check is driven to pass, warn and fail in tests.",
+            "result": "2026-11-25 (published 2026-11-29), power input done (pre-registered, runs/2026-11-25-build/PREREG.md C4, merged in PR #110 before the run; SYNTHETIC, 10 entities, B = 199, 500 panels per cell): raw-volume VR with the wrap null holds size at every T (either tail 0.042-0.060 for T = 10-62). Power to flag compensation in 5 planted pairs at signal = noise (a = 1): 0.51 at T = 20, 0.77 at T = 40, 0.92 at T = 62, so the minimum T for 80% power is 62 on the tested grid (40 falls just short); at half that signal power stays below 0.24 up to T = 62. Trends break the null: one shared trend makes VR read 'synchrony' 89-100% of the time at T >= 20 (random-sign trends 9-12%), and the pre-written warning rule (trend R² >= 50%) would not fire because the median trend R² is only 0.17-0.19, so the warning must test for a common trend in the total instead. Still to do: diagnostics(), null_test(), HOW_TO_JUDGE.md and the pass/warn/fail unit tests (needs the repo, ticket #96). 2026-11-29: independent re-run of the power study agrees (size 0.046-0.072 at T >= 20; power at signal = noise 0.49 / 0.63 / 0.80 / 0.92 at T = 20 / 30 / 40 / 62, so 40 reaches 0.798, inside the 0.01 Monte-Carlo error of the bar, and the minimum T on the tested grid is still 62). Judging-layer prototype written and tested in runs/2026-11-29-build/codyn: diagnostics() (shares fail; T below 62 warn, below 20 fail; common-trend warn; rank ties; missing cells) and null_test() with verdicts, 6 unit tests all pass, plus a HOW_TO_JUDGE.md draft. The warning rule was changed after seeing the study (trend of the community total, R2 >= 0.5; POST HOC, not pre-registered) and on fresh seeds flags 88-94% of shared-trend panels and 0-0.8% of null and compensation panels (3.6-9% of random-trend panels). Still to do: move diagnostics(), null_test() and HOW_TO_JUDGE.md into the library repo and its CI (the repo is not created yet; ticket #96)."
           },
           {
             "n": 5,
@@ -370,7 +371,7 @@
         "repo": "jgridifier/proprlite (not created yet)",
         "ticket": 90,
         "finish": "Agent-ready library (finish-line spec in FEEDBACK.md)",
-        "updated_at": "2026-11-23T19:38:01Z",
+        "updated_at": "2026-11-29T20:30:00Z",
         "steps": [
           {
             "n": 1,
@@ -382,9 +383,10 @@
           {
             "n": 2,
             "title": "Pick the backend by benchmark",
-            "status": "todo",
+            "status": "done",
             "do": "Time NumPy, Numba and Rust on pairwise_rho plus the cyclic-shift null at 500 × 62 and 5,000 × 62 (12.5 M pairs).",
-            "accept": "< 0.1 s at 500 × 62 (the prototype took 0.032 s) and < 3 s at 5,000 × 62, with peak RSS < 4 GB. Keep Rust only if it is ≥ 5× faster than the best Python path at 5,000 parts. Commit the timings."
+            "accept": "< 0.1 s at 500 × 62 (the prototype took 0.032 s) and < 3 s at 5,000 × 62, with peak RSS < 4 GB. Keep Rust only if it is ≥ 5× faster than the best Python path at 5,000 parts. Commit the timings.",
+            "result": "2026-11-25 (pre-registered, runs/2026-11-25-build/PREREG.md L2; SYNTHETIC, T = 62, 4 vCPU via taskset, median of 3): full default pipeline (partial increments, all-pair rho, exact cyclic-shift p, BH q). First NumPy version 0.051 s at 500 parts but 9.4 s at 5,000 (bar 3 s, miss); a pure Numba loop 0.20 s and 18.2 s. Final backend, BLAS products with one product per shift pair plus a fused Numba count and an exact counting BH, returning matrices: 0.091 s at 500 parts and 2.25 s at 5,000 (12.5 M pairs), peak RSS 2.2 GB. Pass. Parity: rho, p and q identical to the first NumPy version on all 12.5 M pairs (0 mismatches) and to proprlite on 200 pairs (rho within 4.6e-16, 0 p mismatches). Rust not built: the work is BLAS-bound and the Numba loop was 2x slower than NumPy, so the pre-registered trigger for Rust was not met. 2026-11-29 independent plain re-run (NumPy BLAS, Numba, Rust counts-only; same sizes, 4 vCPU): NumPy 0.035 s and 5.13 s, Numba 0.11 s and 10.8 s, Rust 0.043 s and 4.24 s; no plain implementation meets the 3 s bar at 5,000 parts, and Rust is only 1.2x faster than plain NumPy, so the 11-25 fused implementation (2.25 s) remains the reference and Rust is still not kept. Parity to proprlite: rho 6e-16, p identical on 200 of 200 pairs."
           },
           {
             "n": 3,
@@ -498,7 +500,7 @@
         "repo": "not created yet",
         "ticket": 94,
         "finish": "Agent-ready library (finish-line spec in FEEDBACK.md)",
-        "updated_at": "2026-11-24T00:26:00Z",
+        "updated_at": "2026-11-29T22:15:00Z",
         "steps": [
           {
             "n": 1,
@@ -531,16 +533,22 @@
           {
             "n": 3,
             "title": "The 'is this move real?' flag test (replaces 'validate on the real panel')",
-            "status": "doing",
+            "status": "done-with-waiver",
             "do": "Pre-register. Regenerate both SYNTHETIC mocks with a new seed. Set x = Δlog actual, s = √2·σ̂, a zero-centred ash prior, flag at lfsr < 0.05, and compare against BH at q = 0.05.",
             "accept": "Wrong-sign rate ≤ 5% among flags, at least 3× BH's calls and lfsr calibration within ±5 points per bin on both mocks. On an all-zero-effect mock, false flags ≤ 5%.",
             "kill": "If the wrong-sign rate is > 5% on either mock, the flag ships off by default with a warning; shrinkage still ships.",
-            "result": "2026-11-23, pre-registered (runs/2026-11-23-build/PREREG.md E3), regenerated mocks seed 20261123: wrong sign among flags 1.9% / 1.8% (pass); flags 107 vs BH 0 and 163 vs BH 42 (pass); zero-effect false flags 0% (pass); calibration off by 5.4 points in the MS lfsr 0.2–0.5 bin (miss). Not passed; kill rule not triggered."
+            "result": "2026-11-23, pre-registered (runs/2026-11-23-build/PREREG.md E3), regenerated mocks seed 20261123: wrong sign among flags 1.9% / 1.8% (pass); flags 107 vs BH 0 and 163 vs BH 42 (pass); zero-effect false flags 0% (pass); calibration off by 5.4 points in the MS lfsr 0.2–0.5 bin (miss). Not passed; kill rule not triggered. 2026-11-29: accepted under Jared's delegation (\"if you have a recommendation then go with that\"): the calibration miss ships as a WARN with a documented known limitation; the flag stays on by default (wrong-sign kill rule not triggered).",
+            "decision": {
+              "at": "2026-11-29T22:15:00Z",
+              "at_label": "2026-11-29 ET",
+              "actor": "jgridifier (delegated)",
+              "quote": "if you have a recommendation then go with that"
+            }
           },
           {
             "n": 4,
             "title": "Judging layer",
-            "status": "todo",
+            "status": "doing",
             "do": "Add diagnostics(): σ̂ estimated from < 3 points (warn), n below the power-study minimum, π0 near 1 (nothing to find), and the log-likelihood gap between normal and ash (heavy tails). Add null_test() (sign-flip of x) and HOW_TO_JUDGE.md.",
             "accept": "Every check is driven to pass, warn and fail in tests. The minimum number of programs for 80% power is published."
           },
@@ -566,9 +574,17 @@
             "actor": "jgridifier",
             "step": 2,
             "quote": "Keep NumPy at 3.17 ms"
+          },
+          {
+            "at": "2026-11-29T22:15:00Z",
+            "at_label": "2026-11-29 ET",
+            "actor": "jgridifier (delegated)",
+            "step": 3,
+            "quote": "if you have a recommendation then go with that",
+            "note": "Jared delegated open calls to Quant's recommendation on 2026-11-29. Recommendation applied: the 5.4-point lfsr calibration miss (MS mock, lfsr 0.2-0.5 bin, bar ±5) ships as a WARN, not a hard fail; it is a known limitation."
           }
         ],
-        "known_differences": "The port keeps an exact KL-bound scale grid rather than copying ebnm's interpolated precomputed table. On ebnm's own grid, log-likelihood matches to 1e-12. On the default (exact) grid, log-likelihood differs by about 3e-4, which is an accepted, intentional difference. Jared, 2026-11-23 at 7:22 PM ET: \"Keep the exact grid and accept the 3e-4 miss on the default grid.\""
+        "known_differences": "The port keeps an exact KL-bound scale grid rather than copying ebnm's interpolated precomputed table. On ebnm's own grid, log-likelihood matches to 1e-12. On the default (exact) grid, log-likelihood differs by about 3e-4, which is an accepted, intentional difference. Jared, 2026-11-23 at 7:22 PM ET: \"Keep the exact grid and accept the 3e-4 miss on the default grid.\" Known limitation (2026-11-29, accepted under Jared's delegation): lfsr calibration was off by 5.4 points in one bin (lfsr 0.2-0.5, MS mock) against a ±5 bar. It ships as a WARN in diagnostics, not a hard fail; flags at lfsr < 0.05 kept a 1.8-1.9% wrong-sign rate."
       }
     },
     "56": {
@@ -857,7 +873,7 @@
         "repo": "jgridifier/pimfast (not created yet)",
         "ticket": 89,
         "finish": "Agent-ready library (finish-line spec in FEEDBACK.md)",
-        "updated_at": "2026-11-23T20:05:00Z",
+        "updated_at": "2026-11-29T20:30:00Z",
         "steps": [
           {
             "n": 1,
@@ -869,9 +885,10 @@
           {
             "n": 2,
             "title": "Pick the backend by benchmark",
-            "status": "todo",
+            "status": "done",
             "do": "Time NumPy, Numba and a Rust (PyO3/maturin) core on 10,000 within-block permutations of the joint model (360 rows, 5,017 pairs).",
-            "accept": "≤ 2.0 s median of 3 on a 4-vCPU CI runner. Keep Rust only if it is ≥ 5× faster than the best Python path (spike: 0.29 s vs 9.1 s). Write timings beside pim's ~75 s to bench/results.json."
+            "accept": "≤ 2.0 s median of 3 on a 4-vCPU CI runner. Keep Rust only if it is ≥ 5× faster than the best Python path (spike: 0.29 s vs 9.1 s). Write timings beside pim's ~75 s to bench/results.json.",
+            "result": "2026-11-25 (pre-registered, runs/2026-11-25-build/PREREG.md P2; 10,000 within-year permutations, 360 rows, 5,017 pairs, 4 vCPU via taskset, median of 3): NumPy batched Newton 7.42 s (bar 2.0 s, miss); Numba per-permutation Newton 0.36 s (pass); Rust/rayon 0.55 s at 4 threads (pass, 0.66x of Numba). pim in R about 75 s (extrapolated, 2026-11-17). Parity: Numba vs NumPy on the same permutations max |dbeta| 7.6e-16, vs the scalar fitter 3.9e-16; Rust vs the scalar fitter 3.6e-16. Decision: Numba backend; Rust dropped (it is slower, far from the 5x keep rule). 2026-11-29 independent re-run on the same panel and 4 vCPU: NumPy batched 7.50 s, Numba 0.40 s, Rust 0.60 s (0.67x of Numba); parity max |dbeta| 6.6e-16 and 2.8e-16 (Numba), 3.6e-16 (Rust). Same decision."
           },
           {
             "n": 3,
@@ -1162,6 +1179,26 @@
       ],
       "last_processed_at": "2026-11-24T19:37:16Z",
       "notes": "",
+      "history": []
+    },
+    "111": {
+      "issue": 111,
+      "slug": "extreme-deconvolution",
+      "method": "Extreme deconvolution (XD)",
+      "scout_date": "2026-11-29",
+      "page": "2026-11-29.html",
+      "page_anchor": "#extreme-deconvolution",
+      "question": "Q2",
+      "status": "proposed",
+      "top_pick": "math",
+      "labels": [
+        "scout",
+        "scout:Q2",
+        "status:proposed",
+        "pick:math"
+      ],
+      "last_processed_at": "2026-11-29T20:04:02Z",
+      "notes": "XD research card built 2026-11-29; analyses ran 2026-11-25 (published 2026-11-29).",
       "history": []
     }
   }
