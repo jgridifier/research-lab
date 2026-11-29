@@ -271,11 +271,11 @@
         }
       ],
       "build_plan": {
-        "library": "codynfast (working name)",
-        "repo": "not created yet",
+        "library": "codynfast",
+        "repo": "https://github.com/jgridifier/codynfast",
         "ticket": 96,
         "finish": "Agent-ready library (finish-line spec in FEEDBACK.md)",
-        "updated_at": "2026-11-29T20:30:00Z",
+        "updated_at": "2026-11-29T23:30:00Z",
         "steps": [
           {
             "n": 1,
@@ -306,17 +306,18 @@
           {
             "n": 4,
             "title": "Judging layer",
-            "status": "doing",
+            "status": "done",
             "do": "Add diagnostics(): VR asked of shares (fail), T below the minimum, trending series under a wrapping null (warn), and ties in ranks. Add null_test() and HOW_TO_JUDGE.md, with the minimum T from the step-2 power curve.",
             "accept": "Every check is driven to pass, warn and fail in tests.",
-            "result": "2026-11-25 (published 2026-11-29), power input done (pre-registered, runs/2026-11-25-build/PREREG.md C4, merged in PR #110 before the run; SYNTHETIC, 10 entities, B = 199, 500 panels per cell): raw-volume VR with the wrap null holds size at every T (either tail 0.042-0.060 for T = 10-62). Power to flag compensation in 5 planted pairs at signal = noise (a = 1): 0.51 at T = 20, 0.77 at T = 40, 0.92 at T = 62, so the minimum T for 80% power is 62 on the tested grid (40 falls just short); at half that signal power stays below 0.24 up to T = 62. Trends break the null: one shared trend makes VR read 'synchrony' 89-100% of the time at T >= 20 (random-sign trends 9-12%), and the pre-written warning rule (trend R² >= 50%) would not fire because the median trend R² is only 0.17-0.19, so the warning must test for a common trend in the total instead. Still to do: diagnostics(), null_test(), HOW_TO_JUDGE.md and the pass/warn/fail unit tests (needs the repo, ticket #96). 2026-11-29: independent re-run of the power study agrees (size 0.046-0.072 at T >= 20; power at signal = noise 0.49 / 0.63 / 0.80 / 0.92 at T = 20 / 30 / 40 / 62, so 40 reaches 0.798, inside the 0.01 Monte-Carlo error of the bar, and the minimum T on the tested grid is still 62). Judging-layer prototype written and tested in runs/2026-11-29-build/codyn: diagnostics() (shares fail; T below 62 warn, below 20 fail; common-trend warn; rank ties; missing cells) and null_test() with verdicts, 6 unit tests all pass, plus a HOW_TO_JUDGE.md draft. The warning rule was changed after seeing the study (trend of the community total, R2 >= 0.5; POST HOC, not pre-registered) and on fresh seeds flags 88-94% of shared-trend panels and 0-0.8% of null and compensation panels (3.6-9% of random-trend panels). Still to do: move diagnostics(), null_test() and HOW_TO_JUDGE.md into the library repo and its CI (the repo is not created yet; ticket #96)."
+            "result": "2026-11-25 (published 2026-11-29), power input done (pre-registered, runs/2026-11-25-build/PREREG.md C4, merged in PR #110 before the run; SYNTHETIC, 10 entities, B = 199, 500 panels per cell): raw-volume VR with the wrap null holds size at every T (either tail 0.042-0.060 for T = 10-62). Power to flag compensation in 5 planted pairs at signal = noise (a = 1): 0.51 at T = 20, 0.77 at T = 40, 0.92 at T = 62, so the minimum T for 80% power is 62 on the tested grid (40 falls just short); at half that signal power stays below 0.24 up to T = 62. Trends break the null: one shared trend makes VR read 'synchrony' 89-100% of the time at T >= 20 (random-sign trends 9-12%), and the pre-written warning rule (trend R² >= 50%) would not fire because the median trend R² is only 0.17-0.19, so the warning must test for a common trend in the total instead. Still to do: diagnostics(), null_test(), HOW_TO_JUDGE.md and the pass/warn/fail unit tests (needs the repo, ticket #96). 2026-11-29: independent re-run of the power study agrees (size 0.046-0.072 at T >= 20; power at signal = noise 0.49 / 0.63 / 0.80 / 0.92 at T = 20 / 30 / 40 / 62, so 40 reaches 0.798, inside the 0.01 Monte-Carlo error of the bar, and the minimum T on the tested grid is still 62). Judging-layer prototype written and tested in runs/2026-11-29-build/codyn: diagnostics() (shares fail; T below 62 warn, below 20 fail; common-trend warn; rank ties; missing cells) and null_test() with verdicts, 6 unit tests all pass, plus a HOW_TO_JUDGE.md draft. The warning rule was changed after seeing the study (trend of the community total, R2 >= 0.5; POST HOC, not pre-registered) and on fresh seeds flags 88-94% of shared-trend panels and 0-0.8% of null and compensation panels (3.6-9% of random-trend panels). Still to do: move diagnostics(), null_test() and HOW_TO_JUDGE.md into the library repo and its CI (the repo is not created yet; ticket #96). 2026-11-29 (codynfast fed6ebd, CI green on 3.10-3.13): diagnostics() with 5 checks (shares fail; T < 20 fail, 20-61 warn, >= 62 pass; common-trend warn, POST HOC rule; rank ties; missing cells) and null_test() with verdicts; every check driven to pass, warn and fail in 22 judge tests (46 tests total); HOW_TO_JUDGE.md quotes the C4 power numbers. Pass."
           },
           {
             "n": 5,
             "title": "Docs, packaging and skill card: agent-ready",
-            "status": "todo",
+            "status": "done",
             "do": "Build the library's own repo + human Pages site in the Google Research style built from the template (docs/methods-scout/library-site-template/). Also write AGENTS.md, llms.txt, API docs, CHANGELOG, CITATION (Hallett et al. 2016), NOTICE, quickstart and SKILL.md.",
-            "accept": "The quickstart and README blocks run in CI, the build passes and every page of the template-built Pages site returns 200 with no unfilled {{tokens}}. Nothing is published or promoted."
+            "accept": "The quickstart and README blocks run in CI, the build passes and every page of the template-built Pages site returns 200 with no unfilled {{tokens}}. Nothing is published or promoted.",
+            "result": "2026-11-29: repo https://github.com/jgridifier/codynfast with AGENTS.md, llms.txt, docs/api.md, CHANGELOG, CITATION.cff, NOTICE, SKILL.md, examples/agent_quickstart.py; README blocks and quickstart run in CI; python -m build + twine check pass; 9-page template site at https://jgridifier.github.io/codynfast/ (all 200, no unfilled tokens). Speed re-timed: all metrics + 999-draw Numba null 0.14 s at 2,000 x 40 (4 vCPU). Nothing published or promoted."
           }
         ]
       }
