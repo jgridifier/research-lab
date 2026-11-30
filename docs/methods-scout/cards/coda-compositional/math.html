@@ -1,0 +1,37 @@
+<h4>Notation</h4>
+<div class="table-wrap"><table>
+<tr><th>Symbol</th><th>Meaning</th><th>Here</th></tr>
+<tr><td>\(x=(x_1,\dots,x_D)\)</td><td>a composition: positive parts whose sizes only matter relative to each other</td><td>one firm-year: \((D,B,R)\) = common dividends, gross buybacks, retained earnings = net income − dividends − buybacks</td></tr>
+<tr><td>\(\mathcal C[x]\)</td><td>closure: divide by the sum so parts add to 1</td><td>shares of net income, \(D/NI,\ B/NI,\ R/NI\)</td></tr>
+<tr><td>\(\mathrm{clr}(x)\)</td><td>centered log-ratio, \(\ln x_i-\frac1D\sum_j\ln x_j\)</td><td>used for the biplot and the variation array</td></tr>
+<tr><td>\(b_1,\ b_2\)</td><td>ilr balances (orthonormal log-ratio coordinates)</td><td>\(b_1=\sqrt{2/3}\,\ln\frac{\sqrt{DB}}{R}\) (how much is paid out), \(b_2=\frac{1}{\sqrt2}\ln\frac{D}{B}\) (which channel); regression uses the scale-free \(\ln\frac{D+B}{R}\) and \(\ln\frac DB\)</td></tr>
+<tr><td>\(\tau_{ij}\)</td><td>variation \(\mathrm{Var}[\ln(x_i/x_j)]\) (Aitchison's variation array)</td><td>\(\tau_{DB}=1.92\) in the run (R: 1.921, ddof 1)</td></tr>
+<tr><td>\(\rho_{ij}\)</td><td>log-ratio proportionality, \(1-\tau_{ij}/(\mathrm{Var}\ln x_i+\mathrm{Var}\ln x_j)\)</td><td>\(\rho_{DB}=+0.53\) on 167 firm-years</td></tr>
+<tr><td>\(z\)</td><td>stress covariates, z-scored within each test year</td><td>SA CET1 drawdown, SA pre-tax income rate, SA loan-loss rate</td></tr>
+</table></div>
+
+<h4>Assumptions</h4>
+<ul>
+<li>Only ratios between parts carry information (scale invariance), and an analysis of a subset of parts should agree with the full one (subcompositional coherence). Aitchison's geometry makes both hold.</li>
+<li>All parts are strictly positive. Zeros are either rounded zeros (replace) or essential zeros (a firm with no buyback; model the pattern, do not replace). Our zeros are essential. Retained earnings must be positive, so the 53 firm-years paying out more than they earn are outside the simplex and are modeled as a separate zero-pattern outcome.</li>
+<li>For regression inference, firms are independent clusters within a test year; test years enter as fixed effects.</li>
+</ul>
+
+<h4>The estimator</h4>
+$$\mathrm{ilr}(x)=V\,\mathrm{clr}(x),\qquad \mathrm{clr}(x)=\Big(\ln\tfrac{x_i}{g(x)}\Big)_{i},\quad VV^{\top}=I_{D-1},\ V\mathbf 1=0,$$
+$$\tau_{ij}=\mathrm{Var}\!\left[\ln\tfrac{x_i}{x_j}\right],\qquad d_A^2(x,y)=\tfrac1{2D}\sum_{i,j}\Big[\ln\tfrac{x_i}{x_j}-\ln\tfrac{y_i}{y_j}\Big]^2=\lVert\mathrm{clr}(x)-\mathrm{clr}(y)\rVert^2 .$$
+<p>Regression is ordinary least squares on balances: \(b_{k,it}=\alpha_t+\beta_k^{\top}z_{it}+\varepsilon_{it}\), with firm-clustered errors. For essential zeros, a hurdle layer: \(\Pr(\text{pattern}_{it})\) by logit, and the interior balance by OLS, combined into an expected share (below).</p>
+
+<h4>Why it works, step by step</h4>
+<div class="step"><b class="n">Step 1 · closure forces a negative correlation</b>If the shares \(S_i=X_i/\sum_jX_j\) come from independent parts, \(\mathrm{Cov}(S_1,S_2)<0\) because \(\sum_iS_i=1\) means \(\mathrm{Cov}(S_1,\sum_jS_j)=0\), so \(\mathrm{Cov}(S_1,S_2)=-\mathrm{Var}(S_1)-\mathrm{Cov}(S_1,S_3)\). With three i.i.d. parts, \(\mathrm{corr}(S_1,S_2)=-1/2\) (Pearson 1897's spurious correlation). Our simulation of 200,000 independent log-normal triples gives −0.501. So a raw correlation near 0 is not "no link"; it is far above the −0.35 that independence would give here.</div>
+<div class="step"><b class="n">Step 2 · ratios cancel the total</b>\(\ln(x_i/x_j)\) does not change when every part is multiplied by the same constant, so closure cannot create or remove log-ratio structure. The ilr coordinates are an orthonormal basis of the clr hyperplane, so ordinary least squares on \(b_1,b_2\) is the least-squares fit in Aitchison distance, and the fitted compositions do not depend on which parts are named first.</div>
+<div class="step"><b class="n">Step 3 · a balance is a plain ratio question</b>\(b_2\propto\ln(D/B)\) asks "which channel", and \(\ln\frac{D+B}{R}\) asks "how much". Two firms with the same payout/NI can sit at different \(b_2\) (toy below), which a single payout ratio cannot see. Amalgamating parts that share an essential zero (\(D+B\)) is allowed; it keeps one coordinate defined when \(B=0\).</div>
+
+<h4>The null or inference</h4>
+<p>Dependence: shuffle each part's share independently within each test year, reclose, recompute (2,000 shuffles). This is the "parts independent" baseline with closure built in; size is removed because shares, not amounts, are shuffled. Regression: firm-clustered t, plus a within-year shuffle of the covariate rows (4,999) for each covariate. No family-wise correction was applied across the three covariates and two balances (reported, not hidden); pre-stated bars were applied per balance.</p>
+
+<div class="toy"><h5>Toy example (computed by <code>cards/_toys/toys.py</code>)</h5>
+<p>Net income 100. Firm A: dividends 30, buybacks 20, retained 50. Firm B: dividends 10, buybacks 40, retained 50. Both pay out 50% of net income, so any payout-ratio model gives them the same value, \(\ln\frac{P}{R}=0.000\) for both. The channel coordinate \(\ln\frac DB\) is +0.405 for A and −1.386 for B (ilr \(b_2\) +0.287 and −0.980; \(b_1\) −0.583 and −0.748). Firm C: dividends 20, buybacks 0, retained 80: payout 20%, \(\ln\frac PR=-1.386\), and \(\ln\frac DB\) is undefined, an essential zero handled by the pattern layer, not by inventing a buyback. Closure check: three independent equal-variance parts give raw share correlation −0.501 (theory −1/2).</p></div>
+
+<div class="diff"><b>How it differs from the standard tool.</b> The usual approach regresses payout/NI (and dividends/NI, buybacks/NI separately) on the stress variables and reads correlations of the raw shares. That treats shares as free variables, so closure biases their correlations negative, a ratio explodes when net income is small (largest payout/NI here is 7.58), and one number per firm hides the mix. CoDa works on log-ratios, which are free of the total, gives a coordinate for each question (how much, which channel), and has an explicit treatment of zeros. It assumes positivity and a log-linear world; it does not remove endogeneity, and the choice of balances changes the coefficient meanings (not the fit).</div>
+<p class="cite">Followed: Aitchison (1982), <i>J. R. Stat. Soc. B</i> 44(2):139–177, doi 10.1111/j.2517-6161.1982.tb01195.x (abstract and Crossref record only; equation numbers not checked). Egozcue et al. (2003), <i>Math. Geology</i> 35:279–300, doi 10.1023/A:1023818214614 (ilr; record only). Regression with balances: van den Boogaart, Filzmoser, Hron, Templ &amp; Tolosana-Delgado (2021), <i>Math. Geosciences</i>, doi 10.1007/s11004-020-09895-w (abstract and the opening section read; equation numbers not checked). Implementation parity checked against R <code>compositions</code> 2.0-9.</p>

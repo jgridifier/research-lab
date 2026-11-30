@@ -1,0 +1,43 @@
+<h4>Who plays what</h4>
+<div class="table-wrap"><table>
+<tr><th>In geochemistry</th><th>In our data</th></tr>
+<tr><td>A rock sample's major oxides (parts of a whole)</td><td>A firm-year's net income split into dividends, gross buybacks and retained earnings</td></tr>
+<tr><td>Closure (parts sum to 100%)</td><td>Payout and retention shares of net income sum to 1</td></tr>
+<tr><td>Below-detection zero (rounded zero)</td><td>Not used; our zeros are essential (a firm that does not buy back)</td></tr>
+<tr><td>Covariates: depth, location</td><td>Within-year z-scored stress variables: CET1 drawdown, SA pre-tax income rate, SA loan-loss rate; SCB 2021–2025</td></tr>
+<tr><td>Balances along a dendrogram</td><td>"How much" (payout versus retained) and "which channel" (dividends versus buybacks)</td></tr>
+<tr><td>Samples</td><td>360 firm-years with payouts, 13 stress-test years 2013–2025 (342 with positive net income)</td></tr>
+</table></div>
+<h4>Inputs and preprocessing</h4>
+<ul>
+<li><b>Source:</b> the lab's verified Q3 panel <code>runs/2026-11-17/statis/q3_pim_panel.csv</code> (copy at <code>/workspace/scout-1130/q3_pim_panel.csv</code>, sha256 6aa2f52a…): Fed DFAST/CCAR results joined on <code>id_rssd</code> to FR Y-9C payouts (BHCK4460, BHCK4783, BHCK4340), SCB from the annual PDFs. Public data; no raw private rows are shown.</li>
+<li>Parts: D = BHCK4460, B = gross buybacks (BHCK4783), R = BHCK4340 − D − B. Kept net income &gt; 0 (342 of 360). Retained ≤ 0 in 53 firm-years (15.5%): outside the simplex, modeled as a pattern outcome. B = 0 in 128, D = 0 in 42. All three parts positive in 167.</li>
+<li>Stress variables z-scored within each test year. Balances: \(\ln\frac{D+B}{R}\) (n = 250) and \(\ln\frac DB\) (n = 211). No imputation of any zero.</li>
+</ul>
+<h4>What we ran</h4>
+<ol>
+<li>Pre-registered the bars (PREREG.md, 2:50 PM ET, before any result on our data).</li>
+<li>Home repro: ArcticLake in R <code>compositions</code> versus our NumPy ilr; closure simulation.</li>
+<li>A2 closure and proportionality against a within-year share-shuffle null (2,000), plus era split.</li>
+<li>A1 balance regressions with year effects, firm-clustered errors, within-year covariate shuffles (4,999), era split, leave-one-year-out, zero-pattern logits, SCB subsample.</li>
+<li>A3 walk-forward 2016–2024 against OLS, ARDL(1,0) and per-firm SARIMAX(1,0,0)+exog.</li>
+</ol>
+<h4>How to read the main chart</h4>
+<div class="callouts">
+<div><b>1</b> Left, the usual picture: each dot is a firm-year; across is dividends as a share of net income, up is buybacks. The cloud looks shapeless (r +0.02), and the row along the bottom is firms with no buyback.</div>
+<div><b>2</b> Right, the triangle: each corner is a part (dividends, buybacks, retained). A dot near a corner is a firm putting most of its income there. Gold dots on the left edge have no buyback; they sit on the boundary, where logs do not exist.</div>
+<div><b>3</b> The red star is the Aitchison centre (geometric mean of the parts, then closed) of the 167 firm-years with all three parts positive: 32.9% dividends, 35.4% buybacks, 31.7% retained (computed).</div>
+<div><b>4</b> The title on the right gives the closure-aware test: proportionality +0.53 against a no-link band of −0.34 to −0.09.</div>
+</div>
+<div class="plain"><h5>What it means for a decision-maker</h5>
+<p>Looking at dividends and buybacks as shares of earnings makes them look unrelated. But shares of a whole are forced to trade off, and independence would show a clear negative; they do not, so firms that pay more in dividends also tend to buy back more. The stress test results do not clearly explain which channel a firm picks. Stress results barely explain how much is paid out versus kept either. They help a bit with whether a firm pays a dividend at all (higher stressed pre-tax income, more dividend payers). A payout-mix view is a better description tool than a single payout ratio; treat the small forecasting edge as unproven.</p></div>
+<h4>Where it breaks</h4>
+<ul>
+<li>The 53 firm-years paying out more than they earn are outside the composition and drop out of the amount balance; the amount coefficient speaks only for firms that retain something.</li>
+<li>The closure null shuffles shares and so ignores any structure beyond the three parts (e.g. a size-by-pattern link). The Math avenue addresses this.</li>
+<li>ρ is computed on the 167 firm-years where all parts are positive, a selected set.</li>
+<li>Nine test years in the walk-forward; the year-bootstrap CI is optimistic. The hurdle gain over ARDL is small.</li>
+<li>No multiple-comparison correction across three covariates and two balances; the one near-miss (drawdown on the channel, p = 0.029 by shuffle, t = −1.77 clustered) is called a miss.</li>
+</ul>
+<h4>What we'd do next</h4>
+<p>Build the zero-aware hurdle with a stratified closure null (top pick) and then pull the DFAST stress-loss components to test the loss-mix to payout-mix link (third avenue).</p>

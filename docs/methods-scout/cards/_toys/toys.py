@@ -333,3 +333,21 @@ print("shrinkage factors V/(V+s^2) =", (V / (V + s2)).round(3).tolist(), " decon
 sig, tau = 0.10, 0.10
 print("MA(1) noise in consecutive changes: level noise sd sigma =", sig, ", true changes independent with sd tau =", tau,
       "-> noise cov [[2s2, -s2], [-s2, 2s2]], observed corr of consecutive changes =", round(-sig**2 / (tau**2 + 2 * sig**2), 4))
+
+print("== CoDa payout composition: NI=100, firms (D,B,R) = (30,20,50), (10,40,50), (20,0,80)")
+firms = [(30, 20, 50), (10, 40, 50), (20, 0, 80)]
+for Dv, Bv, Rv in firms:
+    P = Dv + Bv
+    ratio_pay = P / 100
+    b1_c = math.log(P / Rv)
+    if Dv > 0 and Bv > 0:
+        ilr1 = math.sqrt(2 / 3) * math.log(math.sqrt(Dv * Bv) / Rv)
+        b2_c = math.log(Dv / Bv)
+        ilr2 = b2_c / math.sqrt(2)
+        print((Dv, Bv, Rv), "payout/NI", ratio_pay, "ln(P/R)", round(b1_c, 3), "ilr1", round(ilr1, 3),
+              "ln(D/B)", round(b2_c, 3), "ilr2", round(ilr2, 3))
+    else:
+        print((Dv, Bv, Rv), "payout/NI", ratio_pay, "ln(P/R)", round(b1_c, 3), "ln(D/B) undefined: essential zero (B = 0), handled by the zero pattern, not by replacing 0")
+rng_ = np.random.default_rng(0)
+Pp = np.exp(rng_.normal(0, 1, (200000, 3))); Ss = Pp / Pp.sum(1, keepdims=True)
+print("closure: three independent equal-variance parts, raw share correlation corr(S1,S2) =", round(float(np.corrcoef(Ss[:, 0], Ss[:, 1])[0, 1]), 3), "(theory -0.5)")

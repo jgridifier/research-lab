@@ -1,6 +1,6 @@
 # Secret sauce plans
 
-*Edition 1 · 2026-11-12 · America/New_York (EST), four already-scouted methods. Edition 2 · same day, ad hoc exotic scout: codyn and Lovell proportionality, grounded in [2026-11-12-adhoc](2026-11-12-adhoc.html). Edition 3 · scheduled 2026-11-12 scout (catch-up published 2026-11-13): ecotraj and lphom, grounded in [2026-11-12](2026-11-12.html). Edition 4 · scheduled 2026-11-13 scout: ebnm and DenseLines, aimed at Q2, grounded in [2026-11-13](2026-11-13.html) (SYNTHETIC mock data). Edition 5 · scheduled 2026-11-14 scout (interrupted, completed 2026-11-15): CRQA and IDR, aimed at Q1 and Q3, grounded in [2026-11-14](2026-11-14.html) (public data). Later editions append the 11-15, 11-16 and 11-17 scouts; edition 8 · 2026-11-17: event coincidence analysis (Q1) and STATIS (Q3), grounded in [2026-11-17](2026-11-17.html) (public data); edition 9 · 2026-11-18: STEM (Q2, SYNTHETIC mocks) and the storm hysteresis index (Q1, public data), grounded in [2026-11-18](2026-11-18.html); edition 10 · 2026-11-19: partial-order ranking (Q3, public data) and phylogenetic signal (Q2, SYNTHETIC mocks), grounded in [2026-11-19](2026-11-19.html). Plans only.*
+*Edition 1 · 2026-11-12 · America/New_York (EST), four already-scouted methods. Edition 2 · same day, ad hoc exotic scout: codyn and Lovell proportionality, grounded in [2026-11-12-adhoc](2026-11-12-adhoc.html). Edition 3 · scheduled 2026-11-12 scout (catch-up published 2026-11-13): ecotraj and lphom, grounded in [2026-11-12](2026-11-12.html). Edition 4 · scheduled 2026-11-13 scout: ebnm and DenseLines, aimed at Q2, grounded in [2026-11-13](2026-11-13.html) (SYNTHETIC mock data). Edition 5 · scheduled 2026-11-14 scout (interrupted, completed 2026-11-15): CRQA and IDR, aimed at Q1 and Q3, grounded in [2026-11-14](2026-11-14.html) (public data). Later editions append the 11-15, 11-16 and 11-17 scouts; edition 8 · 2026-11-17: event coincidence analysis (Q1) and STATIS (Q3), grounded in [2026-11-17](2026-11-17.html) (public data); edition 9 · 2026-11-18: STEM (Q2, SYNTHETIC mocks) and the storm hysteresis index (Q1, public data), grounded in [2026-11-18](2026-11-18.html); edition 10 · 2026-11-19: partial-order ranking (Q3, public data) and phylogenetic signal (Q2, SYNTHETIC mocks), grounded in [2026-11-19](2026-11-19.html). Edition 18 · 2026-11-30: compositional data analysis (Q3, public data), grounded in [2026-11-30](2026-11-30.html). Plans only.*
 
 This is a running file. Each daily methods scout should append plans for that day's methods in the same form. Edition 1 covers the four methods already scouted: changeforest and partykit ([2026-11-10](2026-11-10.html); [RESULTS](https://github.com/jgridifier/analysis-skills/blob/main/methods/changeforest/RESULTS.md) and [RESULTS](https://github.com/jgridifier/analysis-skills/blob/main/methods/partykit/RESULTS.md)) and MARSS and InspectChangepoint ([2026-11-11](2026-11-11.html), aimed at [Q1](QUESTIONS.md)). No new fits were run. Every number below is from those pages, their run JSON, or the RESULTS files. Nothing is being built, nothing is promoted, and no `APPROVAL.md` is written.
 
@@ -944,6 +944,24 @@ Noise-floor ledger for Q2.3: per program, the XD posterior probability that the 
 
 ---
 
+## Compositional data analysis (CoDa; geochemistry)
+
+*2026-11-30 scheduled scout, aimed at Q3 (public data). Grounded in [2026-11-30](2026-11-30.html#coda-compositional); card [m/coda-compositional.html](m/coda-compositional.html); issue [#116](https://github.com/jgridifier/research-lab/issues/116). Home-field verdict: well established (geochemistry), contested on zeros and coordinates. Interesting.*
+
+**Found via.** Web search 2026-11-30 → [Math. Geosciences regression with compositional data](https://link.springer.com/article/10.1007/s11004-020-09895-w); zeros: [arXiv:2605.22181](https://arxiv.org/abs/2605.22181).
+
+### 1 · Engineering (effort S)
+
+**codafast: clean-room NumPy balances, variation arrays and closure nulls.** Pitch: ilr/balances, variation and proportionality arrays, zero-pattern table and batched closure-preserving permutation nulls in one call. Math: all statistics are functions of Σ = Cov(ln X); a batch of B shuffles is one gather and a batched covariance. Why: Q2 has many part-groups and every null is an R loop; the R packages are GPL ≥ 2. Prior work: compositions 2.0-9, zCompositions 1.6.2, robCompositions 2.7.0 (CRAN, checked 2026-11-30); scikit-bio composition not checked. **Test:** match compositions::ilr and variation to 1e-10 on ArcticLake and the Q3 panel; at least 10× faster than an R loop on the 4,999-shuffle null (289 rows). Null: the R loop.
+
+### 2 · Math (top pick, effort M)
+
+**A zero-aware logistic-normal hurdle model with a size-aware closure null.** Pitch: one likelihood for compositions with essential zeros; null permutes share vectors within size-and-pattern strata. Math: Pr(s|z) multinomial logit over zero patterns; ilr_s(x)|s,z ~ N(B_s z, Σ_s); E[x] = Σ_s Pr(s|z) E[x|s,z]. Why: today's hurdle beats ARDL by only 2.5% and the closure null used net-income shares only. Prior work: arXiv:2608.29954 (snippet only) and the zero-model survey arXiv:2605.22181; none found for DFAST/Y-9C. **Test:** walk-forward 2016–2024 dividend-share RMSE ≤ 0.98 × ARDL (today 0.2408 → 0.2360), year-bootstrap 90% CI of the MSE difference excludes 0, better in at least 7 of 9 years (today 6). Null: ARDL(1,0), per-firm SARIMAX(1,0,0)+exog.
+
+### 3 · New use on our data (effort M)
+
+**Stress-loss mix versus payout mix.** Pitch: composition-on-composition regression of payout balances on the DFAST loss-mix balances (PPNR, provisions, losses). Math: ilr(payout)_it = α_t + Γ ilr(loss)_it + ε, summarized by Procrustes or CCA. Why: Q3 so far used one number per side. Prior work: van den Boogaart et al. 2021 (abstract read); none found for stress tests. **Test:** leave-one-year-out R² > 0 and above the 95th percentile of a within-year shuffle of loss-mix rows (4,999). Null: shuffled rows; benchmark ARDL and SARIMAX.
+
 ## Citations used (verified)
 
 - Bovy, J., Hogg, D. W. & Roweis, S. T. (2011). Extreme deconvolution: inferring complete distribution functions from noisy, heterogeneous and incomplete observations. *Annals of Applied Statistics*, 5(2B):1657-1677.
@@ -1056,3 +1074,9 @@ Plans only. Nothing here is being built. Edition 3’s plans are grounded in the
 - Ernst, J. & Bar-Joseph, Z. (2006). STEM: a tool for the analysis of short time series gene expression data. *BMC Bioinformatics*, 7:191.
 - Lloyd, C. E. M., Freer, J. E., Johnes, P. J. & Collins, A. L. (2016). Technical Note: Testing an improved index for analysing storm discharge–concentration hysteresis. *Hydrology and Earth System Sciences*, 20:625–632.
 - Vaughan, M. C. H. et al. (2017). High-frequency dissolved organic carbon and nitrate measurements reveal differences in storm hysteresis and loading in relation to land cover and seasonality. *Water Resources Research*, 53. doi:10.1002/2017WR020491.
+- Aitchison, J. (1982). The statistical analysis of compositional data. *Journal of the Royal Statistical Society Series B*, 44(2):139–177. doi:10.1111/j.2517-6161.1982.tb01195.x (Crossref record checked 2026-11-30).
+- Egozcue, J. J., Pawlowsky-Glahn, V., Mateu-Figueras, G. & Barceló-Vidal, C. (2003). Isometric logratio transformations for compositional data analysis. *Mathematical Geology*, 35:279–300. doi:10.1023/A:1023818214614 (record checked).
+- Martín-Fernández, J. A., Barceló-Vidal, C. & Pawlowsky-Glahn, V. (2003). Dealing with zeros and missing values in compositional data sets using nonparametric imputation. *Mathematical Geology*, 35:253–278. doi:10.1023/A:1023866030544 (record checked).
+- Palarea-Albaladejo, J. & Martín-Fernández, J. A. (2015). zCompositions: R package for multivariate imputation of left-censored data under a compositional approach. *Chemometrics and Intelligent Laboratory Systems*, 143:85–96. doi:10.1016/j.chemolab.2015.02.019 (record checked).
+- van den Boogaart, K. G., Filzmoser, P., Hron, K., Templ, M. & Tolosana-Delgado, R. (2021). Classical and robust regression analysis with compositional data. *Mathematical Geosciences*. doi:10.1007/s11004-020-09895-w (abstract read).
+- Greenacre, M. (2024). The chiPower transformation: a valid alternative to logratio transformations in compositional data analysis. *Advances in Data Analysis and Classification*. doi:10.1007/s11634-024-00600-x (abstract read).

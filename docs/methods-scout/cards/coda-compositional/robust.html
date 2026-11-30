@@ -1,0 +1,23 @@
+<p><span class="grade">Well established at home; contested on zeros and coordinate choice</span> (about four decades of use in geochemistry, ecology and genomics, mature GPL/open software, active critique of the zero problem and of the interpretation of ilr coefficients)</p>
+<h4>What the home field has established</h4>
+<ul>
+<li><b>Origin.</b> Aitchison (1982), <i>J. R. Stat. Soc. B</i>, "The Statistical Analysis of Compositional Data" (Crossref record read: about 3,349 citing works as of 2026-11-30). Aitchison's log-ratio approach to parts of a whole starts here (by the title and the later literature; full text not read).</li>
+<li><b>Geometry and coordinates.</b> Egozcue et al. (2003), <i>Math. Geology</i> 35, isometric log-ratio coordinates (record read, about 1,845 citing works). Balances and regression: van den Boogaart et al. (2021), <i>Math. Geosciences</i> (abstract read): balance coordinates for composition as response, predictor or both, classical and robust MM regression, tested on a geochemical mapping data set.</li>
+<li><b>Zeros.</b> Martín-Fernández, Barceló-Vidal &amp; Pawlowsky-Glahn (2003), <i>Math. Geology</i> 35, nonparametric imputation of zeros (record read, about 608 citing works); Palarea-Albaladejo &amp; Martín-Fernández (2015), <i>Chemom. Intell. Lab. Syst.</i>, the zCompositions package (about 960 citing works).</li>
+<li><b>Outliers.</b> Filzmoser, Hron &amp; Reimann (2009), <i>Environmetrics</i>, robust PCA for compositions (record read).</li>
+</ul>
+<h4>Critiques and failure modes</h4>
+<ul>
+<li><b>Essential zeros.</b> A 2026 comparison (arXiv:2605.22181; snippet read) states that replacing essential zeros "would artificially introduce information" and recommends modeling the zero pattern or amalgamating; imputation is defensible for rounded zeros but sensitive to the detection limit. Our buyback zeros are essential, so we modeled the pattern.</li>
+<li><b>Alternatives.</b> Greenacre's chiPower (Adv. Data Anal. Classif. 2024, doi 10.1007/s11634-024-00600-x; abstract read) allows zeros without imputation and approximates log-ratio geometry as the power tends to 0, at the cost of exact subcompositional coherence.</li>
+<li><b>Interpretation and scale.</b> A 2026 review draft (Gareis, "The High-Dimensional Simplex: Open Problems"; snippet read) notes that ilr coordinates depend on the basis and can be hard to interpret, and that the transformation choice remains an open issue in high dimension.</li>
+</ul>
+<h4>Reproduction, replications and software</h4>
+<ul>
+<li><b>Our reproduction (computed).</b> The R <code>compositions</code> ArcticLake sand/silt/clay data (39 samples): our NumPy ilr gives the same Aitchison distances (max difference 7.5e−14), the depth regression Pillai statistic 0.77152 matches R's manova (0.771521 in NumPy), and the geometric-mean centre is (0.178, 0.564, 0.258). On our panel (167 rows) the NumPy and R variation array agree (D–B 1.921 with ddof 1; 1.909 with ddof 0). We did not compare against the printed tables of the 1986 book, so "reproduces the package example", not "reproduces the book".</li>
+<li><b>Closure simulation.</b> Independent equal-variance parts give a raw share correlation of −0.501 (theory −0.5).</li>
+<li><b>Software.</b> R <code>compositions</code> 2.0-9 (CRAN, 2025-08-21, GPL ≥ 2), <code>zCompositions</code> 1.6.2 (2026-06-23), <code>robCompositions</code> 2.7.0 (2026-10-31): all current as of 2026-11-30 (crandb). Installed here from conda-forge binaries.</li>
+<li><b>Finance use.</b> Payout mix has been studied as a composition: a 2025 <i>Financial Review</i> paper (doi 10.1111/fire.70025; abstract only read) relates the repurchase-versus-dividend mix to listing longevity; an economics-and-finance CoDa review exists at diposit.ub.edu (snippet only). I did not verify whether either uses log-ratio coordinates.</li>
+</ul>
+<h4>Verdict</h4>
+<p><b>Well established</b> as a framework with maintained software and wide use; <b>contested</b> exactly where our data live (zeros, and which coordinates to read). Full text not read for any item above beyond the stated sections; paywalled sources worked from abstracts and metadata. <b>Found via:</b> web search 2026-11-30 about 2:25 PM ET, hit <a href="https://link.springer.com/article/10.1007/s11004-020-09895-w">link.springer.com/article/10.1007/s11004-020-09895-w</a> (novelty: niche in finance; exotic transfer from geochemistry). See also <a href="https://arxiv.org/abs/2605.22181">arXiv:2605.22181</a> and <a href="https://arxiv.org/abs/2211.06755">arXiv:2211.06755</a>.</p>
