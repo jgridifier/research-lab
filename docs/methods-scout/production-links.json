@@ -26,10 +26,11 @@
       "docs": "https://jgridifier.github.io/ebnmfast/"
     },
     "denselines": {
-      "repo_note": "repo not yet created (denselines ticket #95 filed)",
       "source": "https://github.com/jgridifier/research-lab/tree/main/docs/methods-scout/runs/2026-11-23-build/denselines",
-      "package_note": "not on PyPI or crates.io yet",
-      "ticket": "https://github.com/jgridifier/research-lab/issues/95"
+      "package_note": "PyPI: not released (metadata ready; waits on Jared)",
+      "ticket": "https://github.com/jgridifier/research-lab/issues/95",
+      "repo": "https://github.com/jgridifier/denselines",
+      "docs": "https://jgridifier.github.io/denselines/"
     },
     "codyn": {
       "source": "https://github.com/jgridifier/research-lab/tree/main/docs/methods-scout/runs/2026-11-24-build/codyn",

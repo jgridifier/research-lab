@@ -643,11 +643,11 @@
         }
       ],
       "build_plan": {
-        "library": "denselines (working name)",
-        "repo": "not created yet",
+        "library": "denselines",
+        "repo": "https://github.com/jgridifier/denselines",
         "ticket": 95,
         "finish": "Agent-ready library (finish-line spec in FEEDBACK.md)",
-        "updated_at": "2026-11-24T20:05:00Z",
+        "updated_at": "2026-11-29T23:30:00Z",
         "steps": [
           {
             "n": 1,
@@ -677,17 +677,18 @@
           {
             "n": 4,
             "title": "Judging layer",
-            "status": "doing",
+            "status": "done",
             "do": "Add diagnostics(): share of columns with fewer than 5 live series, weight concentration (max share > 20% warns), gap fraction. Add null_test() (year-shuffle envelope plus dip test) and HOW_TO_JUDGE.md, with the minimum series count from a power study of a branch planted in 10% of series.",
             "accept": "Every check is driven to pass, warn and fail in tests. The power table is published.",
-            "result": "2026-11-24, power study done (pre-registered, runs/2026-11-24-build/PREREG.md Addendum 2, merged in PR #108 before the run; SYNTHETIC, 10% of series branching at the last column): the Hartigan dip test has size 0-0.25% and power 0 at every N up to 2,000 (it is calibrated against a uniform, so it is far too cautious on Gaussian-like clouds) and is dropped as the branch check. A two-component Gaussian-mixture likelihood-ratio test (simulation-calibrated null, size 0.05 by construction) reaches power >= 0.80 at a branch 2 SD away with 500 series (0.82), at 3 SD with 200 (0.99), at 1.5 SD only with 2,000 (0.82). Still to do: diagnostics(), null_test() in the library, HOW_TO_JUDGE.md, and the pass/warn/fail unit tests (needs the repo)."
+            "result": "2026-11-24, power study done (pre-registered, runs/2026-11-24-build/PREREG.md Addendum 2, merged in PR #108 before the run; SYNTHETIC, 10% of series branching at the last column): the Hartigan dip test has size 0-0.25% and power 0 at every N up to 2,000 (it is calibrated against a uniform, so it is far too cautious on Gaussian-like clouds) and is dropped as the branch check. A two-component Gaussian-mixture likelihood-ratio test (simulation-calibrated null, size 0.05 by construction) reaches power >= 0.80 at a branch 2 SD away with 500 series (0.82), at 3 SD with 200 (0.99), at 1.5 SD only with 2,000 (0.82). Still to do: diagnostics(), null_test() in the library, HOW_TO_JUDGE.md, and the pass/warn/fail unit tests (needs the repo). 2026-11-29 (denselines c749eee, CI green): diagnostics() (sparse columns < 5 live series, weight concentration > 20% warns, gap fraction) and null_test() (mixture-LRT branch test with the calibrated critical value, minimum-N check; year-shuffle envelope kept as informational only because the shuffle breaks autocorrelation); every check driven to pass, warn and fail (49 tests). Power table published (82% at N = 500 for a 2-SD branch, 99% at N = 200 for 3 SD; minimum N = 500). Independent size check pre-registered (research/PREREG-D4b.md, pushed before the run), 1,000 fresh null panels, seed 20261129: size 5.0% at N = 200 and 4.7% at N = 500, inside [0.03, 0.07]. Pass."
           },
           {
             "n": 5,
             "title": "Docs, packaging and skill card: agent-ready",
-            "status": "todo",
+            "status": "done",
             "do": "Build the library's own repo + human Pages site in the Google Research style built from the template (docs/methods-scout/library-site-template/). Also write AGENTS.md, llms.txt, API docs, CHANGELOG, CITATION, NOTICE, quickstart and SKILL.md. Build wheels and publish nothing.",
-            "accept": "The quickstart and README blocks run in CI, wheels build, every page of the template-built Pages site returns 200 with no unfilled {{tokens}} and nothing is published or promoted. Real budgets are an optional extra once Jared provides them."
+            "accept": "The quickstart and README blocks run in CI, wheels build, every page of the template-built Pages site returns 200 with no unfilled {{tokens}} and nothing is published or promoted. Real budgets are an optional extra once Jared provides them.",
+            "result": "2026-11-29: repo https://github.com/jgridifier/denselines (Rust core, PyO3), AGENTS.md, llms.txt, docs/api.md, CHANGELOG, CITATION.cff, NOTICE, SKILL.md, quickstart; README blocks run in CI; wheels build for Linux x86_64/aarch64 and macOS x86_64/arm64, sdist + twine check pass; 9-page template site at https://jgridifier.github.io/denselines/ (all 200). Nothing published or promoted."
           }
         ]
       }
