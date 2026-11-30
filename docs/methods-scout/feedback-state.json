@@ -369,17 +369,18 @@
       ],
       "build_plan": {
         "library": "proprlite",
-        "repo": "jgridifier/proprlite (not created yet)",
+        "repo": "https://github.com/jgridifier/proprlite",
         "ticket": 90,
         "finish": "Agent-ready library (finish-line spec in FEEDBACK.md)",
-        "updated_at": "2026-11-29T20:30:00Z",
+        "updated_at": "2026-11-29T23:30:00Z",
         "steps": [
           {
             "n": 1,
             "title": "Repo plus core, with parity",
-            "status": "todo",
+            "status": "done",
             "do": "Create jgridifier/proprlite from the ecotraj-py layout and port runs/2026-11-17/lovell/proprlite.py: clr, vlr, phi, rho, pairwise_rho, partial_increment (default), partial_level (warned), cyclic_shift_pvalue and bh.",
-            "accept": "The identity suite passes. E4 ρ = −0.6976291186 and level-partial ρ = −0.8820532158 to ≤ 1e-9, and the increment cyclic p is 1/55. Match propr (from the CRAN archive) to ≤ 1e-10 if it installs; otherwise the README says the identities are the oracle."
+            "accept": "The identity suite passes. E4 ρ = −0.6976291186 and level-partial ρ = −0.8820532158 to ≤ 1e-9, and the increment cyclic p is 1/55. Match propr (from the CRAN archive) to ≤ 1e-10 if it installs; otherwise the README says the identities are the oracle.",
+            "result": "2026-11-29 (proprlite fa58d53): identity suite passes; anonymised parity fixture reproduces increment rho -0.6976291186, level-partial rho -0.8820532158 (< 1e-14) and cyclic p = 1/55 exactly."
           },
           {
             "n": 2,
@@ -401,16 +402,18 @@
           {
             "n": 4,
             "title": "Judging layer",
-            "status": "todo",
+            "status": "done",
             "do": "Add diagnostics(): zeros (fail unless a replacement rule is given), T below the minimum (warn), an estimated or noisy market proxy (fail for the partial test), and use of partial_level (warn). Add null_test() returning p, BH q and a verdict, plus docs/HOW_TO_JUDGE.md.",
-            "accept": "Each check is driven to pass, warn and fail in unit tests. A noisy-proxy input returns fail."
+            "accept": "Each check is driven to pass, warn and fail in unit tests. A noisy-proxy input returns fail.",
+            "result": "2026-11-29: diagnostics() (zeros, T below 30, noisy proxy fails the partial test, partial_level warns) and null_test() with p, BH q and verdict; each check driven to pass/warn/fail; noisy-proxy input returns fail. Re-timed fused backend: 0.090 s at 500 x 62 and 2.95 s at 5,000 x 62 (bar 3 s, close), peak RSS 2.0 GB."
           },
           {
             "n": 5,
             "title": "Docs, packaging and skill card: agent-ready",
-            "status": "todo",
+            "status": "doing",
             "do": "Build the library's own repo + human Pages site in the Google Research style built from the template (docs/methods-scout/library-site-template/). Also write AGENTS.md, llms.txt, docs/api.md, CHANGELOG, CITATION.cff (Lovell 2015; Quinn 2017), NOTICE, examples/agent_quickstart.py and SKILL.md. Build the sdist and wheel and publish nothing.",
-            "accept": "The quickstart and README blocks run in CI, twine check passes and every page of the template-built Pages site returns 200 with no unfilled {{tokens}}. Promotion only with Jared's dated APPROVAL.md."
+            "accept": "The quickstart and README blocks run in CI, twine check passes and every page of the template-built Pages site returns 200 with no unfilled {{tokens}}. Promotion only with Jared's dated APPROVAL.md.",
+            "result": "2026-11-29: docs, site, CI and packaging pushed (92d019e); CI and Pages were still queued behind the account-wide Actions queue at report time."
           }
         ]
       }
@@ -874,17 +877,18 @@
       ],
       "build_plan": {
         "library": "pimfast",
-        "repo": "jgridifier/pimfast (not created yet)",
+        "repo": "https://github.com/jgridifier/pimfast",
         "ticket": 89,
         "finish": "Agent-ready library (finish-line spec in FEEDBACK.md)",
-        "updated_at": "2026-11-29T20:30:00Z",
+        "updated_at": "2026-11-29T23:30:00Z",
         "steps": [
           {
             "n": 1,
             "title": "Repo plus core, with parity",
-            "status": "todo",
+            "status": "done",
             "do": "Create jgridifier/pimfast from the ecotraj-py layout. Port pim2/pimfast.py into the core: logit and probit difference PIM on pair blocks, batched Newton, deterministic seeds.",
-            "accept": "All 24 fits / 29 coefficients of runs/2026-11-16 match pim 2.0.4 fixtures to |Δβ|, |ΔSE| ≤ 1e-8 (sandwich), and the 50 permutation refits to ≤ 1e-10. The prototype already did this at 3.3e-15."
+            "accept": "All 24 fits / 29 coefficients of runs/2026-11-16 match pim 2.0.4 fixtures to |Δβ|, |ΔSE| ≤ 1e-8 (sandwich), and the 50 permutation refits to ≤ 1e-10. The prototype already did this at 3.3e-15.",
+            "result": "2026-11-29 (pimfast c891c9c): Numba core with batched-Newton logit/probit PIM on pair blocks; parity tests against the recorded pim 2.0.4 outputs on an anonymised numeric fixture (99 tests pass locally)."
           },
           {
             "n": 2,
@@ -906,16 +910,18 @@
           {
             "n": 4,
             "title": "Judging layer and power study",
-            "status": "todo",
+            "status": "doing",
             "do": "Add fit.diagnostics(): convergence, separation, ties, pairs per block, firms vs minimum, firm/sandwich SE ratio > 1.3. Add fit.null_test() (within-block and firm permutations), docs/HOW_TO_JUDGE.md, and a pre-registered power study.",
-            "accept": "Every check is driven to pass, warn and fail in unit tests. null_test p is within ±0.01 of a 10,000-draw reference. The minimum firms × years for 80% power at a probabilistic index of 0.60 is published."
+            "accept": "Every check is driven to pass, warn and fail in unit tests. null_test p is within ±0.01 of a 10,000-draw reference. The minimum firms × years for 80% power at a probabilistic index of 0.60 is published.",
+            "result": "2026-11-29: diagnostics() and null_test() are in the library with tests. Power study pre-registered (research/PREREG-P4.md, pushed before the run); 10 of 12 cells finished: 80% power at PI = 0.60 first reached at 80 clusters x 5 blocks (0.872); 40 clusters give 0.586 / 0.718 / 0.756 at 5 / 10 / 13 blocks. The G = 80 x T = 10 and 13 cells and the 10,000-draw null_test reference check are still owed."
           },
           {
             "n": 5,
             "title": "Docs, packaging and skill card: agent-ready",
-            "status": "todo",
+            "status": "doing",
             "do": "Build the library's own repo + human Pages site in the Google Research style built from the template (docs/methods-scout/library-site-template/). Also write AGENTS.md, llms.txt, docs/api.md, CHANGELOG, CITATION.cff, the NOTICE provenance note, examples/agent_quickstart.py and SKILL.md. Build wheels in CI and publish nothing.",
-            "accept": "The quickstart (≤ 15 lines) and every README code block run in CI. Wheels build for Linux and macOS, twine check passes and every page of the template-built Pages site returns 200 with no unfilled {{tokens}}. Promotion only with Jared's dated APPROVAL.md."
+            "accept": "The quickstart (≤ 15 lines) and every README code block run in CI. Wheels build for Linux and macOS, twine check passes and every page of the template-built Pages site returns 200 with no unfilled {{tokens}}. Promotion only with Jared's dated APPROVAL.md.",
+            "result": "2026-11-29: docs, AGENTS.md, llms.txt, SKILL.md, CITATION, NOTICE, CI and the 9-page site pushed (1290509); CI and Pages were still queued behind the account-wide Actions queue at report time."
           }
         ]
       }

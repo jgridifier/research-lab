@@ -7,16 +7,18 @@
       "package_note": "PyPI: not yet released"
     },
     "lovell-proportionality": {
-      "repo_note": "repo not yet created (proprlite ticket #90 filed)",
       "source": "https://github.com/jgridifier/research-lab/tree/main/docs/methods-scout/runs/2026-11-17/lovell",
-      "package_note": "not on PyPI yet",
-      "ticket": "https://github.com/jgridifier/research-lab/issues/90"
+      "package_note": "PyPI: not released (metadata ready; waits on Jared)",
+      "ticket": "https://github.com/jgridifier/research-lab/issues/90",
+      "repo": "https://github.com/jgridifier/proprlite",
+      "docs": "https://jgridifier.github.io/proprlite/"
     },
     "pim": {
-      "repo_note": "repo not yet created (pimfast ticket #89 filed)",
       "source": "https://github.com/jgridifier/research-lab/tree/main/docs/methods-scout/runs/2026-11-17/pim2",
-      "package_note": "not on PyPI or crates.io yet",
-      "ticket": "https://github.com/jgridifier/research-lab/issues/89"
+      "package_note": "PyPI: not released (metadata ready; waits on Jared)",
+      "ticket": "https://github.com/jgridifier/research-lab/issues/89",
+      "repo": "https://github.com/jgridifier/pimfast",
+      "docs": "https://jgridifier.github.io/pimfast/"
     },
     "ebnm": {
       "source": "https://github.com/jgridifier/research-lab/tree/main/docs/methods-scout/runs/2026-11-23-build/ebnm",
