@@ -107,3 +107,8 @@ plain variance of x (what a Gaussian mixture would call spread): 0.04688  minus 
 XD fixed point after 170 iterations: m = 0.0256  V = 0.00889  (check: m equals the 1/(V+s^2)-weighted mean 0.0256 )
 shrinkage factors V/(V+s^2) = [0.471, 0.781, 0.781, 0.182]  deconvolved b_i = [-0.0806, 0.0056, 0.0837, 0.0937]
 MA(1) noise in consecutive changes: level noise sd sigma = 0.1 , true changes independent with sd tau = 0.1 -> noise cov [[2s2, -s2], [-s2, 2s2]], observed corr of consecutive changes = -0.3333
+== CoDa payout composition: NI=100, firms (D,B,R) = (30,20,50), (10,40,50), (20,0,80)
+(30, 20, 50) payout/NI 0.5 ln(P/R) 0.0 ilr1 -0.583 ln(D/B) 0.405 ilr2 0.287
+(10, 40, 50) payout/NI 0.5 ln(P/R) 0.0 ilr1 -0.748 ln(D/B) -1.386 ilr2 -0.98
+(20, 0, 80) payout/NI 0.2 ln(P/R) -1.386 ln(D/B) undefined: essential zero (B = 0), handled by the zero pattern, not by replacing 0
+closure: three independent equal-variance parts, raw share correlation corr(S1,S2) = -0.501 (theory -0.5)
