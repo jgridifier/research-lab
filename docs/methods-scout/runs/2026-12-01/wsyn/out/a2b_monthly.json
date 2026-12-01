@@ -1,0 +1,91 @@
+{
+  "n_months": 136,
+  "first": "2014-09",
+  "last": "2025-12",
+  "syncexpl_pct": {
+    "m3_6": {
+      "sync": 100,
+      "syncexpl": 15.445,
+      "crossterms": 5.173,
+      "resids": 79.382,
+      "pf": 13.296,
+      "tri": 1.287,
+      "interactions": 0.861,
+      "pf_tri": 0.861
+    },
+    "m6_12": {
+      "sync": 100,
+      "syncexpl": 23.009,
+      "crossterms": 4.7,
+      "resids": 72.291,
+      "pf": 20.756,
+      "tri": 2.207,
+      "interactions": 0.046,
+      "pf_tri": 0.046
+    },
+    "m12_36": {
+      "sync": 100,
+      "syncexpl": 75.975,
+      "crossterms": -1.506,
+      "resids": 25.531,
+      "pf": 63.277,
+      "tri": 6.173,
+      "interactions": 6.526,
+      "pf_tri": 6.526
+    }
+  },
+  "drop_pf": [
+    {
+      "ts_low_bd": 3,
+      "ts_hi_bd": 6,
+      "p_val": 0.376623
+    },
+    {
+      "ts_low_bd": 6,
+      "ts_hi_bd": 12,
+      "p_val": 0.258741
+    },
+    {
+      "ts_low_bd": 12,
+      "ts_hi_bd": 36,
+      "p_val": 0.116883
+    }
+  ],
+  "drop_tri": [
+    {
+      "ts_low_bd": 3,
+      "ts_hi_bd": 6,
+      "p_val": 0.190809
+    },
+    {
+      "ts_low_bd": 6,
+      "ts_hi_bd": 12,
+      "p_val": 0.565435
+    },
+    {
+      "ts_low_bd": 12,
+      "ts_hi_bd": 36,
+      "p_val": 0.004995
+    }
+  ],
+  "coh_fails_pf": [
+    {
+      "ts_low_bd": 3,
+      "ts_hi_bd": 6,
+      "p_val": 0.210789,
+      "mn_phs": 2.327574
+    },
+    {
+      "ts_low_bd": 6,
+      "ts_hi_bd": 12,
+      "p_val": 0.270729,
+      "mn_phs": 2.615364
+    },
+    {
+      "ts_low_bd": 12,
+      "ts_hi_bd": 36,
+      "p_val": 0.035964,
+      "mn_phs": -2.521745
+    }
+  ]
+}

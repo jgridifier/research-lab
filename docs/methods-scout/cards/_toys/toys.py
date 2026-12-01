@@ -351,3 +351,27 @@ for Dv, Bv, Rv in firms:
 rng_ = np.random.default_rng(0)
 Pp = np.exp(rng_.normal(0, 1, (200000, 3))); Ss = Pp / Pp.sum(1, keepdims=True)
 print("closure: three independent equal-variance parts, raw share correlation corr(S1,S2) =", round(float(np.corrcoef(Ss[:, 0], Ss[:, 1])[0, 1]), 3), "(theory -0.5)")
+
+print("== Wavelet synchrony (wsyn, 2026-12-01): phasor mean field at one time and timescale")
+ang = np.array([0.2, 0.4, 2.0])
+pm = np.exp(1j * ang).mean()
+print("three series' wavelet phases (rad):", ang.tolist(), "-> phasor mean |mean e^{i theta}| =", round(float(abs(pm)), 4), "; if the third were at 0.6 rad:", round(float(abs(np.exp(1j * np.array([0.2, 0.4, 0.6])).mean())), 4), "; evenly spread (0, 2pi/3, 4pi/3):", round(float(abs(np.exp(1j * np.array([0, 2 * np.pi / 3, 4 * np.pi / 3])).mean())), 4))
+print("random phases, N = 12 series: expected |phasor mean| about sqrt(pi/(4N)) =", round(math.sqrt(math.pi / (4 * 12)), 4), "(Rayleigh mean; why chance synchrony is not 0)")
+tt = np.arange(1, 241)
+slow = np.sin(2 * np.pi * tt / 52); fast = np.sin(2 * np.pi * tt / 8)
+ya, yb = slow + fast, slow - fast
+print("two series: a = slow(52) + fast(8), b = slow - fast; Pearson corr(a, b) =", round(float(np.corrcoef(ya, yb)[0, 1]), 3), "(slow in phase, fast in anti-phase: they cancel)")
+import importlib.util, os
+_sp = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'runs', '2026-12-01', 'wsyn', 'wsynpy.py')
+if os.path.exists(_sp):
+    _spec = importlib.util.spec_from_file_location('wsynpy', _sp); _ws = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_ws)
+    v, ts = _ws.wpmf(np.vstack([ya, yb]), scale_min=2, scale_max_input=80)
+    for lo, hi in [(6, 10), (40, 64)]:
+        m = (ts >= lo) & (ts <= hi)
+        print(f"  wsyn phasor mean field, time-averaged, timescales {lo}-{hi}:", round(float(np.nanmean(np.abs(v[:, m]))), 3))
+rng_ = np.random.default_rng(1)
+a_, rho_ = 0.6, 0.5
+E = rng_.multivariate_normal([0, 0], [[1, rho_], [rho_, 1]], 200000)
+X_ = np.zeros_like(E)
+for t_ in range(1, len(E)): X_[t_] = a_ * X_[t_ - 1] + E[t_]
+print("Moran (1953): two AR(1) populations, a = 0.6, shared-noise correlation 0.5 -> population correlation", round(float(np.corrcoef(X_[1000:, 0], X_[1000:, 1])[0, 1]), 3), "(theory: equals the noise correlation, 0.5)")

@@ -1,0 +1,29 @@
+{
+ "n_forecasts": 439,
+ "first": "2018-01-03",
+ "last": "2026-05-27",
+ "rmse": {
+  "OLS": 0.2803988391245047,
+  "ARDL22_direct": 0.27391590375121744,
+  "SARIMAX101_X": 0.31760004005967934,
+  "OLS+sync_short": 0.2791012766348673,
+  "OLS+sync_short+med": 0.2815820043257958,
+  "mean": 0.2978581142393835
+ },
+ "best_standard": "ARDL22_direct",
+ "ratio_sync_short_vs_best": 1.0189305287230033,
+ "ratio_sync_both_vs_best": 1.0279870590556912,
+ "dm_sync_short_vs_best": [
+  0.9763395858486796,
+  0.32889620916341067
+ ],
+ "dm_sync_both_vs_best": [
+  1.3726771407072964,
+  0.16985273868577533
+ ],
+ "realtime_feature_lag_weeks": {
+  "short_median": 14.0,
+  "med_median": 59.0
+ },
+ "note": "sync features are wpmf band means at the most recent time with a full cone of influence, computed on data up to the origin only"
+}

@@ -1,0 +1,27 @@
+{
+ "n_panels": 300,
+ "n_surrogates": 199,
+ "phi": [
+  0.6727,
+  0.4857,
+  0.4157,
+  0.2138,
+  0.5894,
+  0.7365,
+  0.7098,
+  0.5397,
+  0.3227,
+  0.2281,
+  0.62,
+  0.7425
+ ],
+ "size_wpmf_band_test": {
+  "short_4_12w": 0.03666666666666667,
+  "medium_12_52w": 0.05,
+  "long_52_156w": 0.04666666666666667
+ },
+ "size_any_band": 0.12333333333333334,
+ "rollcorr_share_windows_above_naive": 0.0,
+ "rollcorr_share_windows_outside_naive_abs": 0.0,
+ "rollcorr_panels_with_any_window_above": 0.0
+}

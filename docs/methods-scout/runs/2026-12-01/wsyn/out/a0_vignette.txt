@@ -1,0 +1,40 @@
+
+Attaching package: ‘wsyn’
+
+The following object is masked from ‘package:stats’:
+
+    power
+
+NULL
+NULL
+NULL
+    syncexpl   crossterms       resids           d1           d2       dirrel 
+     61.0564       7.0539      31.8896       0.9406      53.1484       0.2140 
+interactions        d1_d2    d1_dirrel    d2_dirrel 
+      6.7534       6.8652      -0.1210       0.0092 
+    syncexpl   crossterms       resids           d1           d2       dirrel 
+     94.4137       4.8170       0.7693      25.9920      29.5607       0.0104 
+interactions        d1_d2    d1_dirrel    d2_dirrel 
+     38.8506      38.5144       0.2230       0.1131 
+SHORT
+    syncexpl   crossterms       resids           d1           d2       dirrel 
+     61.0564       7.0539      31.8896       0.9406      53.1484       0.2140 
+interactions        d1_d2    d1_dirrel    d2_dirrel 
+      6.7534       6.8652      -0.1210       0.0092 
+LONG
+    syncexpl   crossterms       resids           d1           d2       dirrel 
+     94.4137       4.8170       0.7693      25.9920      29.5607       0.0104 
+interactions        d1_d2    d1_dirrel    d2_dirrel 
+     38.8506      38.5144       0.2230       0.1131 
+wlm_all_dropi 
+  ts_low_bd ts_hi_bd     p_val
+1        11       13 0.7524752
+2         2        4 0.7623762
+wlm_all_drop1 
+  ts_low_bd ts_hi_bd      p_val
+1        11       13 0.00990099
+2         2        4 0.19801980
+wlm_all_drop2 
+  ts_low_bd ts_hi_bd      p_val
+1        11       13 0.00990099
+2         2        4 0.00990099
