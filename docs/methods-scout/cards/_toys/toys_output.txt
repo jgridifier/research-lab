@@ -112,3 +112,10 @@ MA(1) noise in consecutive changes: level noise sd sigma = 0.1 , true changes in
 (10, 40, 50) payout/NI 0.5 ln(P/R) 0.0 ilr1 -0.748 ln(D/B) -1.386 ilr2 -0.98
 (20, 0, 80) payout/NI 0.2 ln(P/R) -1.386 ln(D/B) undefined: essential zero (B = 0), handled by the zero pattern, not by replacing 0
 closure: three independent equal-variance parts, raw share correlation corr(S1,S2) = -0.501 (theory -0.5)
+== Wavelet synchrony (wsyn, 2026-12-01): phasor mean field at one time and timescale
+three series' wavelet phases (rad): [0.2, 0.4, 2.0] -> phasor mean |mean e^{i theta}| = 0.703 ; if the third were at 0.6 rad: 0.9867 ; evenly spread (0, 2pi/3, 4pi/3): 0.0
+random phases, N = 12 series: expected |phasor mean| about sqrt(pi/(4N)) = 0.2558 (Rayleigh mean; why chance synchrony is not 0)
+two series: a = slow(52) + fast(8), b = slow - fast; Pearson corr(a, b) = -0.011 (slow in phase, fast in anti-phase: they cancel)
+  wsyn phasor mean field, time-averaged, timescales 6-10: 0.001
+  wsyn phasor mean field, time-averaged, timescales 40-64: 1.0
+Moran (1953): two AR(1) populations, a = 0.6, shared-noise correlation 0.5 -> population correlation 0.502 (theory: equals the noise correlation, 0.5)
