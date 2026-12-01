@@ -372,7 +372,7 @@
         "repo": "https://github.com/jgridifier/proprlite",
         "ticket": 90,
         "finish": "Agent-ready library (finish-line spec in FEEDBACK.md)",
-        "updated_at": "2026-11-29T23:30:00Z",
+        "updated_at": "2026-12-01T20:05:00Z",
         "steps": [
           {
             "n": 1,
@@ -410,10 +410,10 @@
           {
             "n": 5,
             "title": "Docs, packaging and skill card: agent-ready",
-            "status": "doing",
+            "status": "done",
             "do": "Build the library's own repo + human Pages site in the Google Research style built from the template (docs/methods-scout/library-site-template/). Also write AGENTS.md, llms.txt, docs/api.md, CHANGELOG, CITATION.cff (Lovell 2015; Quinn 2017), NOTICE, examples/agent_quickstart.py and SKILL.md. Build the sdist and wheel and publish nothing.",
             "accept": "The quickstart and README blocks run in CI, twine check passes and every page of the template-built Pages site returns 200 with no unfilled {{tokens}}. Promotion only with Jared's dated APPROVAL.md.",
-            "result": "2026-11-29: docs, site, CI and packaging pushed (92d019e); CI and Pages were still queued behind the account-wide Actions queue at report time."
+            "result": "2026-11-29: docs, site, CI and packaging pushed (92d019e); CI and Pages were still queued behind the account-wide Actions queue at report time. 2026-12-01 verification (proprlite 9f14813): CI green (tests on Python 3.10–3.13 including tests/test_readme.py, which runs the README blocks, plus build); local run 33 tests pass; python -m build gives a py3-none-any wheel and sdist and twine check passes; all 9 template pages at https://jgridifier.github.io/proprlite/ return 200 with no unfilled {{tokens}}. Nothing published or promoted. Quickstart is 16 lines (this step has no line cap)."
           }
         ]
       }
@@ -504,7 +504,7 @@
         "repo": "https://github.com/jgridifier/ebnmfast",
         "ticket": 94,
         "finish": "Agent-ready library (finish-line spec in FEEDBACK.md)",
-        "updated_at": "2026-12-01T14:35:00Z",
+        "updated_at": "2026-12-01T20:05:00Z",
         "steps": [
           {
             "n": 1,
@@ -552,10 +552,10 @@
           {
             "n": 4,
             "title": "Judging layer",
-            "status": "doing",
+            "status": "blocked",
             "do": "Add diagnostics(): σ̂ estimated from < 3 points (warn), n below the power-study minimum, π0 near 1 (nothing to find), and the log-likelihood gap between normal and ash (heavy tails). Add null_test() (sign-flip of x) and HOW_TO_JUDGE.md.",
             "accept": "Every check is driven to pass, warn and fail in tests. The minimum number of programs for 80% power is published.",
-            "result": "2026-11-29 (ebnmfast 7159930, CI green 3.10-3.13; pre-registered research/PREREG-E4.md, pushed before the run; SYNTHETIC, effect 1.5 sigma in 10% of units, 400 reps): diagnostics() (n vs minimum, constant s, pi0 >= 0.98, normal-vs-ash log-lik gap, and the standing lfsr-calibration WARN from step 3) and null_test() (sign-flip of the flagged posterior-mean sum) are in the library with 43 tests. MISS: flag power 10.7% / 10.2% / 17.0% / 24.5% / 36.5% at n = 50 / 100 / 200 / 500 / 1,000, so the 80%-power minimum is not reached on the tested grid; the library warns below n = 1,000 as a stop-gap, not a power-based minimum. The sign-flip null test has essentially no power (0.0-0.7%) because the symmetric prior is invariant to sign flips; it needs a redesign (pre-registered) before step 4 can pass. Several checks have only pass/warn levels, so the pass/warn/fail-for-every-check bar is also not fully met. 2026-11-30 (E4b, pre-registered 069cb48): flag power reaches 80% first at n = 5,000. 2026-12-01: redesign pre-registered in ebnmfast 16eb39f (PREREG-E4c: parametric-bootstrap likelihood-ratio null test vs the all-null model, size check, new power grid, and fail levels for every diagnostics check); implementation and run in progress."
+            "result": "2026-11-29 (ebnmfast 7159930, CI green 3.10-3.13; pre-registered research/PREREG-E4.md, pushed before the run; SYNTHETIC, effect 1.5 sigma in 10% of units, 400 reps): diagnostics() (n vs minimum, constant s, pi0 >= 0.98, normal-vs-ash log-lik gap, and the standing lfsr-calibration WARN from step 3) and null_test() (sign-flip of the flagged posterior-mean sum) are in the library with 43 tests. MISS: flag power 10.7% / 10.2% / 17.0% / 24.5% / 36.5% at n = 50 / 100 / 200 / 500 / 1,000, so the 80%-power minimum is not reached on the tested grid; the library warns below n = 1,000 as a stop-gap, not a power-based minimum. The sign-flip null test has essentially no power (0.0-0.7%) because the symmetric prior is invariant to sign flips; it needs a redesign (pre-registered) before step 4 can pass. Several checks have only pass/warn levels, so the pass/warn/fail-for-every-check bar is also not fully met. 2026-11-30 (E4b, pre-registered 069cb48): flag power reaches 80% first at n = 5,000. 2026-12-01: redesign pre-registered in ebnmfast 16eb39f (PREREG-E4c: parametric-bootstrap likelihood-ratio null test vs the all-null model, size check, new power grid, and fail levels for every diagnostics check); implementation and run in progress. 2026-12-01 E4c (ebnmfast 3ac3bcf, CI green; pre-registered 16eb39f before any run; SYNTHETIC; B = 200, parametric B = 50, a logged amendment from 100): the redesigned null test is a parametric-bootstrap likelihood-ratio test against the all-null model. Size at 5%: 0.020 / 0.020 / 0.015 / 0.065 / 0.030 at n = 50 / 100 / 200 / 500 / 1,000 (pre-registered bar 0.03–0.07: MISS at n ≤ 200, conservative; the n = 2,000 null cell did not finish). Power at a 1.5σ effect: 0.215 / 0.350 / 0.495 / 0.850 / 0.990 / 1.000 at n = 50 … 2,000, so the published 80%-power minimum is n = 500 (at 1.0σ, 0.74 at n = 2,000: not reached). Every diagnostics check now has pass, warn and fail levels except lfsr_calibration, which stays WARN-only under Jared's 2026-11-29 decision on step 3. Blocked on Jared: accept the conservative size below n = 500 as a waiver (recommended, because diagnostics already warn below n = 500), or ask for a fix and re-run."
           },
           {
             "n": 5,
@@ -880,7 +880,7 @@
         "repo": "https://github.com/jgridifier/pimfast",
         "ticket": 89,
         "finish": "Agent-ready library (finish-line spec in FEEDBACK.md)",
-        "updated_at": "2026-12-01T14:35:00Z",
+        "updated_at": "2026-12-01T20:05:00Z",
         "steps": [
           {
             "n": 1,
@@ -921,7 +921,7 @@
             "status": "doing",
             "do": "Build the library's own repo + human Pages site in the Google Research style built from the template (docs/methods-scout/library-site-template/). Also write AGENTS.md, llms.txt, docs/api.md, CHANGELOG, CITATION.cff, the NOTICE provenance note, examples/agent_quickstart.py and SKILL.md. Build wheels in CI and publish nothing.",
             "accept": "The quickstart (≤ 15 lines) and every README code block run in CI. Wheels build for Linux and macOS, twine check passes and every page of the template-built Pages site returns 200 with no unfilled {{tokens}}. Promotion only with Jared's dated APPROVAL.md.",
-            "result": "2026-11-29: docs, AGENTS.md, llms.txt, SKILL.md, CITATION, NOTICE, CI and the 9-page site pushed (1290509); CI and Pages were still queued behind the account-wide Actions queue at report time."
+            "result": "2026-11-29: docs, AGENTS.md, llms.txt, SKILL.md, CITATION, NOTICE, CI and the 9-page site pushed (1290509); CI and Pages were still queued behind the account-wide Actions queue at report time. 2026-12-01 verification (pimfast 867d87a): CI green on Python 3.10–3.13 with tests/test_quickstart.py and tests/test_readme.py; local 101 tests pass; quickstart 13 lines; py3-none-any wheel and sdist build and twine check passes; all 9 site pages return 200 with no unfilled {{tokens}}. Still owed: the accept asks for wheels built for Linux and macOS, and CI builds only on ubuntu-latest (the pure-Python wheel is platform-independent, but macOS is not exercised)."
           }
         ]
       }
