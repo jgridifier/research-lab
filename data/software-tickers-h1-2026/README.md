@@ -19,6 +19,25 @@ Yahoo Finance via yfinance (pulled 2026-12-03). Stooq was the first choice but i
 bot-walled from this machine (JS verification page on every request), so no Stooq
 data is in this file.
 
+## Fundamentals
+
+- `fundamentals.csv` — one row per ticker (25 rows). Columns:
+  `ticker,company,price_2026_06_30,shares_outstanding,total_debt,total_cash,net_debt,ntm_revenue_usd,ntm_ebitda_usd,ntm_eps_usd,as_of_date,notes`.
+- `price_2026_06_30` is the close from `daily_ohlcv.csv`. Shares, debt and cash are
+  from Yahoo Finance (balance sheet, latest annual filing; `as_of_date` is that filing's
+  balance-sheet date, which varies by fiscal year-end). `net_debt = total_debt - total_cash`
+  (negative = net cash).
+- NTM revenue and EPS are the next-fiscal-year (+1y) analyst consensus averages from
+  Yahoo Finance, fetched 2026-12-03 — i.e. current consensus, not the consensus as of
+  2026-06-30, and fiscal-year rather than a strict Jul-2026–Jun-2027 window (exact for
+  June-FYE names like MSFT, approximate for Dec-FYE names). Present for all 25 tickers.
+- **NTM EBITDA could not be obtained free**: Yahoo Finance exposes no EBITDA consensus,
+  stockanalysis.com is Cloudflare-blocked from this machine, and the Nasdaq analyst API
+  returns EPS only. Column is blank for all 25.
+- Per-ticker notes in the file: SAP debt/cash are EUR (filing currency); CRM shares
+  outstanding 823M (Yahoo info) vs 929M ordinary shares on its balance sheet; CRWD and
+  NOW share counts reflect ~4:1 splits in late 2025.
+
 ## Caveats
 
 - Market caps are as fetched on 2026-12-03, not as of 2026-06-30 — the ranking
