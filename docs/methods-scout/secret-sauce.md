@@ -982,7 +982,31 @@ Noise-floor ledger for Q2.3: per program, the XD posterior probability that the 
 
 **Time-localised attribution: when does funding stop explaining fails? (Q1.3).** Pitch: a disconnect index D(t, σ) = |Ē|² / |W̄_resp|² from one wavelet-linear-model fit, averaged over pre-listed episodes (Mar–Jun 2020, Mar–May 2023, Aug–Dec 2025). Math: the pointwise identity |W̄|² = |M̄|² + |Ē|² + 2Re(M̄ Ē*); null from synchrony-preserving surrogates of tri-party volume, refit each draw. Why: earlier Q1.3 work (CRQA, CCM, lag tracking) never split "fails synchronised" from "funding explains it". Prior work: Sheppard et al. 2016 compare synchrony and its explanation before and after 1993 (by period, not pointwise); none found for funding markets. **Test:** D in an episode exceeds its surrogate 95th percentile (1,000) in at least 2 of 3 episodes; benchmark the 26-week rolling correlation gap between fails and tri-party. Description only.
 
+## Data-driven SIMCA (DD-SIMCA; chemometrics)
+
+*2026-12-06 scheduled scout, aimed at Q2.2 (SYNTHETIC mock data). Grounded in [2026-12-06](2026-12-06.html#dd-simca); card [m/dd-simca.html](m/dd-simca.html); issue [#120](https://github.com/jgridifier/research-lab/issues/120). Home-field verdict: well established for one-class authentication; method work mostly from one group. Interesting.*
+
+**Found via.** Web search 2026-12-06 about 2:20 PM ET → [svkucheryavski/ddsimca-py](https://github.com/svkucheryavski/ddsimca-py); [ddsimca on PyPI](https://pypi.org/project/ddsimca/).
+
+### 1 · Engineering (effort M)
+
+**A many-label, many-window DD-SIMCA engine with cross-fitted distances.** Pitch: one call fits a class model per stated label and per rolling window, and returns h, q, F, the decision and the dominant distance for every program, each scored by a model that did not see it. Math: labels are batched thin SVDs; held-out distances come from K-fold refits or rank-one downdates of XᵀX; (h0, Nh, q0, Nq) are re-estimated on held-out distances. Why: today's scoring was in-sample, and window flags overlapped only 14–34%; Q2 has dozens of labels and thousands of programs. Prior work: ddsimca 1.1.0 (one model at a time, in-sample) and prcv 1.3.0 (pcvpca, used in the package demo; paper not read); no multi-label engine found (one search). **Test:** parity ≤ 1e-9 with ddsimca on today's 6 cells; 50 labels × 5 windows × 10,000 programs in under 5 s on 4 vCPU; cross-fitted clean false-flag rate within 4–6%. Null: ddsimca in-sample as oracle.
+
+### 2 · Math (top pick, effort M)
+
+**A contamination-robust class model whose α stays honest after trimming.** Pitch: fit each label on its most typical members via C-step refits, then correct the scaled-χ² laws for the trimming. Math: keep the ⌈(1−τ)I⌉ members with the smallest F, refit, iterate; match the first two moments of a χ²(N) truncated at its (1−τ) quantile (E[X | X ≤ c] = N·P_{N+2}(c)/P_N(c)) to get (u0, N); τ from the γ outlier rule. Still to derive: whether Nf = Nh + Nq holds after trimming. Why: stated labels are exactly what is in doubt, so the class contains the mismatches. Classic DD-SIMCA found 6/17 planted vendors and 2/26 planted decliners on the Morgan Stanley mock. One untuned outlier pass found 17/17, without a guaranteed false-flag rate. Prior work: Hubert, Rousseeuw & Vanden Branden (2005), ROBPCA, *Technometrics* 47(1):64–79 (abstract read); ddsimca's robust limits use median and IQR without trimmed refits; no trimming-corrected DD-SIMCA found (one search). **Test:** simulated classes of n = 125/500/1,000 with 0/5/10/20% planted off-pattern members, 500 replications: clean false-flag rate in 3–7% in every cell and recall ≥ 0.8 at 10% contamination where classic is below 0.5; then one confirmatory run on both mocks. Null: classic and robust ddsimca.
+
+### 3 · New use on our data (effort S)
+
+**Relabel suggestions for Q2.2.** Pitch: run every label's model on every program and report "rejected by its stated label, accepted by X", with the reason. Math: d_iℓ = 1[F_iℓ ≤ χ²_{1−α}(N_fℓ)]; suggest the accepting label with the smallest F_iℓ/χ²_{1−α}(N_fℓ); "accepted by none" is its own answer. Why: today's flags say "not people", while Q2.2 asks what the program is instead; the mocks hold the true labels. Prior work: Rodionova, Titova & Pomerantsev (2016), *TrAC* 78:17–22, which cross-applies class models to named alternative classes (read); none found for budget or text labels. **Test:** among flagged programs, agreement of the suggested label with the planted true label ≥ 2× a label-shuffle null (999) on both mocks; "accepted by none" reported separately. Null: shuffled labels.
+
 ## Citations used (verified)
+
+- Rodionova, O. Ye., Oliveri, P. & Pomerantsev, A. L. (2016). Rigorous and compliant approaches to one-class classification. *Chemometrics and Intelligent Laboratory Systems* 159:89–96. doi:10.1016/j.chemolab.2016.10.002 (full text read 2026-12-06).
+- Rodionova, O. Ye., Titova, A. V. & Pomerantsev, A. L. (2016). Discriminant analysis is an inappropriate method of authentication. *Trends in Analytical Chemistry* 78:17–22. doi:10.1016/j.trac.2016.01.010 (full text read 2026-12-06).
+- Kucheryavskiy, S., Rodionova, O. & Pomerantsev, A. (2024). A comprehensive tutorial on Data-Driven SIMCA: Theory and implementation in web. *Journal of Chemometrics* 38(7). doi:10.1002/cem.3556 (abstract and introduction excerpt; full text not opened).
+- Hubert, M., Rousseeuw, P. J. & Vanden Branden, K. (2005). ROBPCA: a new approach to robust principal component analysis. *Technometrics* 47(1):64–79. doi:10.1198/004017004000000563 (abstract read 2026-12-06).
+- ddsimca 1.1.0 (PyPI, 2026-06-21, MIT), Kucheryavskiy; demo reproduced 2026-12-06.
 
 - Sheppard, L. W., Bell, J. R., Harrington, R. & Reuman, D. C. (2016). Changes in large-scale climate alter spatial synchrony of aphid pests. *Nature Climate Change* 6:610–613. doi:10.1038/nclimate2881 (abstract re-checked 2026-12-01).
 - Sheppard, L. W., Defriez, E. J., Reid, P. C. & Reuman, D. C. (2019). Synchrony is more than its top-down and climatic parts: interacting Moran effects on phytoplankton in British seas. *PLoS Computational Biology* 15(3):e1006744. doi:10.1371/journal.pcbi.1006744 (abstract read via Europe PMC 2026-12-01).

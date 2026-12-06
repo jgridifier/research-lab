@@ -1,0 +1,251 @@
+{
+ "issue": 120,
+ "name": "Data-driven SIMCA (DD-SIMCA one-class class models)",
+ "title": "Do a program's numbers fit the label its text claims?",
+ "field": "chemometrics (spectroscopic authentication; Pomerantsev, Rodionova and Kucheryavskiy; ddsimca Python package)",
+ "what": "One-class models from chemometrics: fit each label on its members; reject programs whose numbers don't fit, at a set false-alarm rate.",
+ "verdict": "Interesting",
+ "grade": "well established at home for one-class authentication; method work mostly from one group",
+ "pick_eff": "M",
+ "pick_line": "Contamination-robust class models: trimmed refits with truncated-chi-square corrections, so mislabeled members stop masking each other and α stays honest.",
+ "data": "SYNTHETIC mock ZBB books (Corning_mock, MorganStanley_mock; seed 20261113); answer key for scoring only",
+ "one": "Calibrated, but detection is no better than standard tools; it uniquely says why: vendors are off-pattern, false alarms just big.",
+ "picture": {
+  "type": "images",
+  "la": "Usual view: one Mahalanobis distance and a χ² cut; 10 of 17 planted vendors flagged, no reason given (MS mock)",
+  "a": "../fig/2026-12-06/ddsimca_std_maha.png",
+  "lb": "DD-SIMCA acceptance plot: planted vendors sit high on the orthogonal axis (off-pattern), clean false alarms far right (big)",
+  "b": "../fig/2026-12-06/ddsimca_acceptance.png"
+ },
+ "findings": [
+  {
+   "h": "Calibrated as advertised: clean programs flagged near 5%, and the no-signal control stays quiet.",
+   "t": "Six one-class models (people / mandatory / grow, on each mock), α = 0.05, the number of components picked from members only. Clean false-flag rate: 3.6% / 4.9% / 1.6% (Corning) and 1.5% / 5.1% / 5.4% (Morgan Stanley), so 4 of 6 cells are inside 2.5–7.5% and 4 of 6 are closer to 5% than a within-class Mahalanobis χ²(6) test. Planted transform↔run mismatches have no numeric trace in the generator, and they are flagged at 2.4% vs 3.5% for clean programs.",
+   "note": "Pre-stated P1 and P3 met. The two cells under 2.5% are conservative, not anti-conservative. Computed.",
+   "chart": {
+    "type": "hbars",
+    "title": "Clean-program false-flag rate at α = 5% (%)",
+    "max": 10,
+    "ref": [
+     5,
+     "nominal 5%"
+    ],
+    "rows": [
+     [
+      "Corning · people",
+      3.65,
+      "teal",
+      "3.6%"
+     ],
+     [
+      "Corning · mandatory",
+      4.86,
+      "teal",
+      "4.9%"
+     ],
+     [
+      "Corning · grow",
+      1.64,
+      "amber",
+      "1.6%"
+     ],
+     [
+      "MS · people",
+      1.5,
+      "amber",
+      "1.5%"
+     ],
+     [
+      "MS · mandatory",
+      5.1,
+      "teal",
+      "5.1%"
+     ],
+     [
+      "MS · grow",
+      5.38,
+      "teal",
+      "5.4%"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "It finds planted label mismatches no better than Mahalanobis or logistic regression.",
+   "miss": true,
+   "t": "Recall on the targeted planted type, against the same flag count for logistic regression. Stated people, actually vendor: 11/11 on Corning (Mahalanobis 11/11, logistic 11/11) and 6/17 on Morgan Stanley (Mahalanobis 10/17, logistic 13/17). Stated grow, actually declining: 4/6 on Corning (5/6, 3/6) and 2/26 on Morgan Stanley (3/26, 5/26). Stated mandatory, actually discretionary: 0/12 and 2/21, and every method misses it. Member-subset null p = 0.0001 in the three cells with lift; 0.30 and 0.53 in the Morgan Stanley misses.",
+   "note": "Pre-stated P2 not met (lift ≥ 3× in 3 of 6 cells; ≥ logistic in 3 of 6). Morgan Stanley's grow class is 21% planted decliners (26 of 125), so the class model learns the contamination. Computed.",
+   "chart": {
+    "type": "hbars",
+    "title": "Planted vendors flagged in the MS \"people\" class (of 17)",
+    "max": 17,
+    "rows": [
+     [
+      "DD-SIMCA (classic)",
+      6,
+      "amber",
+      "6"
+     ],
+     [
+      "Mahalanobis χ²(6)",
+      10,
+      "muted",
+      "10"
+     ],
+     [
+      "Logistic, same 20 flags",
+      13,
+      "muted",
+      "13"
+     ],
+     [
+      "DD-SIMCA robust limits",
+      13,
+      "teal",
+      "13"
+     ],
+     [
+      "Exploratory: drop 4 outliers, refit",
+      17,
+      "teal",
+      "17"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "What the standard tools can't give: a reason for each flag.",
+   "t": "DD-SIMCA splits the rejection into a score distance (extreme within the label's own pattern) and an orthogonal distance (a combination the label never shows). In the Corning \"people\" model, all 11 flagged planted vendors are rejected mainly on the orthogonal distance, and all 23 clean false alarms mainly on the score distance. Morgan Stanley: 4 of 6 vs 1 of 13. Read only the off-pattern flags and Corning's list is 11 for 11 planted vendors. A Mahalanobis or logistic flag carries one number and no such split.",
+   "note": "Exploratory (not pre-registered). It works where the mismatch creates a new combination (contractor staff in a people program). It does not work for the volatility-only mismatch (mandatory → discretionary), where clean false alarms are also off-pattern (22 of 25). Computed.",
+   "chart": {
+    "type": "hbars",
+    "title": "Flags that are mainly off-pattern (orthogonal distance), %",
+    "max": 100,
+    "rows": [
+     [
+      "Corning: planted vendors (11)",
+      100,
+      "teal",
+      "100%"
+     ],
+     [
+      "Corning: clean false alarms (23)",
+      0,
+      "muted",
+      "0%"
+     ],
+     [
+      "MS: planted vendors (6)",
+      66.7,
+      "teal",
+      "67%"
+     ],
+     [
+      "MS: clean false alarms (13)",
+      7.7,
+      "muted",
+      "8%"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Quiet category drift is invisible, and flags move between windows.",
+   "miss": true,
+   "t": "Rolling 3-year windows (Corning 2020–22 … 2023–25; Morgan Stanley 2021–23 … 2023–25). Share of planted drifters that go from accepted to rejected: 3.8% / 5.9% / 0% (Corning), against 3.5% / 4.9% / 0% for clean programs. Morgan Stanley: 2.7% / 0% / 25% (1 of 4) against 2.5% / 2.9% / 2.9%. Flag sets in adjacent windows overlap only 14–34% (Jaccard) for the large classes.",
+   "note": "Pre-stated expected miss: the generator gives drift no numeric channel, so only the text or labels could show it. The low window overlap means a single-window flag is fragile. Computed.",
+   "chart": {
+    "type": "hbars",
+    "title": "Accepted → rejected, Corning people class (%)",
+    "max": 10,
+    "rows": [
+     [
+      "Planted drifters (26)",
+      3.85,
+      "amber",
+      "3.8%"
+     ],
+     [
+      "Clean programs",
+      3.49,
+      "muted",
+      "3.5%"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "As a forward risk screen it loses to plain volatility.",
+   "miss": true,
+   "t": "Walk-forward: features and flags from FY ≤ 2023 only; forecast FY2024 (fit through 2023) and FY2025 (refit through 2024), log actuals, pooled across programs. Median |log error|: ARDL(1,1) 0.102 / 0.098, OLS 0.104 / 0.097, no-change 0.144 / 0.150, per-program SARIMAX(1,0,0)+budget 0.136 / 0.140 (Corning / MS). SARIMAX did not converge in 41% / 49% of fits on 3–5 points. Flagged programs have 1.11× / 1.20× the median ARDL error of unflagged ones. The same number of top-volatility programs have 1.42× / 1.44×.",
+   "note": "Pre-stated A3 bar (≥ 1.5× in both, and beat the volatility screen) not met. A label check, not a forecaster. Computed.",
+   "chart": {
+    "type": "hbars",
+    "title": "Median ARDL error, flagged ÷ unflagged (higher = better screen)",
+    "max": 2,
+    "rows": [
+     [
+      "DD-SIMCA flags, Corning",
+      1.108,
+      "amber",
+      "1.11×"
+     ],
+     [
+      "Volatility screen, Corning",
+      1.416,
+      "muted",
+      "1.42×"
+     ],
+     [
+      "DD-SIMCA flags, MS",
+      1.202,
+      "amber",
+      "1.20×"
+     ],
+     [
+      "Volatility screen, MS",
+      1.444,
+      "muted",
+      "1.44×"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Home-field example reproduced exactly; an independent re-implementation agrees.",
+   "t": "The ddsimca 1.1.0 demo (Oregano training set, 52 × 649 spectra, 10 components) matches the rendered demo exactly. All 10 degrees of freedom (Nh, Nq), the eigenvalues to 3 decimals, and training sensitivity per component (0.923 … 0.962) agree. A from-scratch NumPy version of the distances, method-of-moments degrees of freedom and limits gives identical accept/reject decisions at A = 1–4 on the Corning people class. The largest differences are 1.3e-7 (h, q) and 2.6e-8 (F) at A = 3, where eigenvalues are close; at A = 4 they are 1.7e-10. All six label models fit in 0.63 s including feature building, 100,000 × 6 in 0.23 s and 20,000 × 200 in 1.18 s.",
+   "note": "The pre-stated 1e-9 parity bar is missed at A = 1–3 (decisions identical). The likely cause is the near-degenerate component at A = 3; not chased today. Computed.",
+   "chart": {
+    "type": "hbars",
+    "title": "ddsimca demo (Oregano, 10 components): values matched, of 10",
+    "max": 10,
+    "rows": [
+     [
+      "Nh (score-distance DoF)",
+      10,
+      "teal",
+      "10/10"
+     ],
+     [
+      "Nq (orthogonal-distance DoF)",
+      10,
+      "teal",
+      "10/10"
+     ],
+     [
+      "Eigenvalues (3 dp)",
+      10,
+      "teal",
+      "10/10"
+     ],
+     [
+      "Training sensitivity (3 dp)",
+      10,
+      "teal",
+      "10/10"
+     ]
+    ]
+   }
+  }
+ ]
+}

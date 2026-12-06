@@ -1,0 +1,39 @@
+<h4>Notation</h4>
+<div class="table-wrap"><table>
+<tr><th>Symbol</th><th>Meaning</th><th>Here</th></tr>
+<tr><td>\(X\) (\(I\times J\))</td><td>training set: members of one class only, centred and scaled</td><td>programs whose text label is, e.g., "people"; \(J=6\) number-only features (contractor share, log $ per FTE, volatility of log growth, last-3-year slope, sd of log actual/budget, mean log size)</td></tr>
+<tr><td>\(P\) (\(J\times A\)), \(t_i\)</td><td>PCA loadings and scores with \(A\) components; \(\lambda_a\) = score variances</td><td>\(A\) chosen from members only: training sensitivity closest to \(1-\alpha\)</td></tr>
+<tr><td>\(h_i\)</td><td>score distance \(\sum_a t_{ia}^2/\lambda_a\): how extreme inside the class pattern</td><td>"big but on-pattern"</td></tr>
+<tr><td>\(q_i\)</td><td>orthogonal distance \(\lVert x_i - P t_i\rVert^2\): how far off the class pattern</td><td>"a mix this label never shows"</td></tr>
+<tr><td>\(h_0, N_h, q_0, N_q\)</td><td>scale and degrees of freedom of the scaled χ² laws for \(h\) and \(q\), estimated from the data</td><td>classic (moments) primary; robust (median/IQR) as a check</td></tr>
+<tr><td>\(F_i\), \(\alpha\), \(\gamma\)</td><td>full distance; type I error for "extreme"; significance for "outlier"</td><td>\(\alpha=0.05\), \(\gamma=0.01\)</td></tr>
+</table></div>
+
+<h4>Assumptions</h4>
+<ul>
+<li>Class members share a low-dimensional linear pattern (PCA with \(A\) components) plus roughly isotropic residual noise.</li>
+<li>Within the class, \(h\) and \(q\) each follow a scaled chi-square law (approximately). DD-SIMCA does not assume a known number of degrees of freedom; it estimates them.</li>
+<li>The training set is the target class. Contamination by mislabeled members is the assumption that bends most in transfer: our stated labels are exactly what is in doubt (21% planted decliners in one mock's "grow" class).</li>
+<li>Programs are exchangeable within a label. Our six features are per-program summaries of 3–6 noisy years.</li>
+</ul>
+
+<h4>The estimator</h4>
+$$h_i=\sum_{a=1}^{A}\frac{t_{ia}^2}{\lambda_a},\qquad q_i=\sum_{j=1}^{J}e_{ij}^2,\quad E=X-TP^\top$$
+$$\frac{N_h\,h}{h_0}\sim\chi^2(N_h),\quad \frac{N_q\,q}{q_0}\sim\chi^2(N_q),\qquad \hat h_0=\bar h,\ \ \hat N_h=\operatorname{round}\!\Big(\frac{2\bar h^2}{s_h^2}\Big)\ (\text{same for }q)$$
+$$F_i=N_h\frac{h_i}{h_0}+N_q\frac{q_i}{q_0}\ \sim\ \chi^2(N_h+N_q),\qquad \text{reject if }F_i>\chi^2_{1-\alpha}(N_h+N_q),\ \ \text{outlier if }F_i>\chi^2_{(1-\gamma)^{1/I}}(N_h+N_q).$$
+<p>The acceptance area is a triangle in the \((h/h_0,\,q/q_0)\) plane, drawn curved on the log(1 + ·) axes of the picture. The robust variant replaces the mean and variance by the median and interquartile range and solves for \(N\) from their ratio.</p>
+
+<h4>Why it works, step by step</h4>
+<div class="step"><b class="n">Step 1 · the degrees of freedom come from the first two moments</b>If \(u = (u_0/N)\,\chi^2(N)\), then \(\mathbb E u = u_0\) and \(\operatorname{Var}u = (u_0/N)^2\cdot 2N = 2u_0^2/N\). Solving gives \(N = 2(\mathbb E u)^2/\operatorname{Var}u\). With Gaussian scores \(h\) would be exactly \(\chi^2(A)\) up to scale, but real classes are not Gaussian, so the data decide \(N\) instead of fixing \(N=A\). On our classes the estimates are small (\(N_h, N_q\) mostly 1–3), which means heavy-tailed distances. A fixed \(\chi^2(J)\) Mahalanobis cut gets this wrong, and its false-flag rate drifts to 7.6% in one cell.</div>
+<div class="step"><b class="n">Step 2 · the two distances add up</b>When the scaled \(h\) and \(q\) are independent, which holds exactly when scores and residuals are uncorrelated and Gaussian and approximately otherwise, \(N_h h/h_0+N_q q/q_0\) is a sum of independent \(\chi^2(N_h)\) and \(\chi^2(N_q)\), hence \(\chi^2(N_h+N_q)\). That gives one cut with a known \(\alpha\), and the relative size of the two terms says why a program is rejected (finding 3).</div>
+<div class="step"><b class="n">Step 3 · outliers get a Bonferroni-type limit</b>Among \(I\) members, the chance that none exceeds the \(c\) quantile is \(c^I\). Setting \(c^I = 1-\gamma\) gives the outlier quantile \((1-\gamma)^{1/I}\). Members beyond it are removed before refitting in the authors' workflow, which is the step our exploratory refit used.</div>
+
+<h4>The null or inference</h4>
+<p>Within the model, the type I error is set in advance: a true member is rejected with probability about \(\alpha\). We check it empirically on clean programs (finding 1). For the transfer claims we use a member-subset null: draw random sets of class members of the same size as the planted positives (9,999 draws) and compare their flag rate with the positives' recall, one-sided. The comparators are a within-class Mahalanobis \(\chi^2(6)\) cut at 0.95 and a 5-fold cross-fitted logistic regression of "has this label" on the same features, flagging the same number of lowest-probability members.</p>
+
+<div class="toy"><h5>Toy example (computed by <code>cards/_toys/toys.py</code>)</h5>
+<p>With \(N_h=N_q=1\) the full distance is \(\chi^2(2)\), whose 95% point is exactly \(-2\ln 0.05 = 5.991\). With \(I = 683\) members and \(\gamma = 0.01\), the outlier cut is 22.25. A typical program (\(h/h_0 = 2.0,\ q/q_0 = 0.5\), \(F = 2.5\)) is accepted. A big but on-pattern one (5.5, 0.3; \(F = 5.8\)) is also accepted. An off-pattern, vendor-like one (0.2, 6.0; \(F = 6.2\)) is rejected, mainly on \(q\).</p>
+<p>Masking: twenty members' orthogonal distances give \(q_0 = 1.15\), \(N_q = 11\) and a 95% cut on raw \(q\) of about 2.06. Add four extreme members (\(q\) = 9, 10, 12, 14): \(q_0 = 2.83\), \(N_q = 1\), and the cut jumps to about 10.6 (Wilson–Hilferty; exact 10.9). A program at \(q = 3.0\), clearly off before, is now accepted. That is the Morgan Stanley "people" result in miniature.</p></div>
+
+<div class="diff"><b>How it differs from the standard tool.</b> The usual ways to ask "does this program's spending look like its label?" are a classifier (logistic regression or LDA of label on numbers) or a single multivariate outlier test (Mahalanobis \(\chi^2\)). A classifier needs every alternative label to be well sampled. It always assigns some label and has no "fits none" answer and no stated false-alarm rate; the chemometrics literature calls this the authentication-vs-discrimination distinction. Mahalanobis fixes the degrees of freedom at \(J\) and assumes Gaussian features. DD-SIMCA models each label alone, estimates the distance laws from data, fixes \(\alpha\) in advance, and separates "unusual within the pattern" from "off the pattern". It does not find more planted mismatches here (finding 2). Its edge is calibration and the reason it attaches to each flag.</div>
+<p class="cite">Followed: the decision rule as implemented in ddsimca 1.1.0 (source read: <code>_base.py</code> <code>get_distparams</code>, <code>get_limits</code>, <code>finalize_training</code>; <code>ddsimca.py</code> <code>train</code>). Its docstrings map the additive full-distance rule to "paper eq. 3" and the method-of-moments full distance to "eq. 7" of the tutorial (Kucheryavskiy, Rodionova &amp; Pomerantsev 2024, <i>J. Chemometrics</i> 38(7), doi 10.1002/cem.3556). I could not open the tutorial's full text (publisher page blocked the fetch), so equation numbers are taken from the package, not checked against the paper. The SD/OD definitions match Rodionova, Titova &amp; Pomerantsev (2016), <i>TrAC</i> 78:17–22, eq. (2) (read). Steps 1–3 are derived here.</p>
