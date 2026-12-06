@@ -1,0 +1,113 @@
+{
+ "issue": 118,
+ "name": "Wavelet synchrony toolkit (wsyn: phasor mean field, wavelet linear models, synchrony networks)",
+ "title": "When settlement fails move together, and how much funding explains",
+ "field": "population ecology (spatial synchrony and Moran effects; Reuman lab, wsyn R package)",
+ "what": "Wavelet tools from population ecology that measure, by timescale, how in-step many series move and how much a driver explains.",
+ "verdict": "Interesting",
+ "grade": "well established at home for describing synchrony; attribution shares promising but thin",
+ "pick_eff": "M",
+ "pick_line": "Calibrate the synchrony-explained share against its surrogate null so attribution reads correctly with only four to twelve series.",
+ "data": "Public aggregates: NY Fed dealer fails (weekly), OFR tri-party volume (Final vintage to 2026-06-30), SEC Form PF (monthly copy)",
+ "one": "By timescale, spring 2020 is fails' most synchronised episode (0.89); the usual correlation gauge peaks in 2025.",
+ "picture": {
+  "type": "images",
+  "la": "Usual view: 26-week average correlation of weekly fails changes; peak March 2025 (0.251), 2020 only 0.20",
+  "a": "../fig/2026-12-01/wsyn_std_rollcorr.png",
+  "lb": "Wavelet view: phasor mean field by timescale; 12–52 weeks hits 0.89 in Mar–Jun 2020 (chance 95%: 0.36)",
+  "b": "../fig/2026-12-01/wsyn_wpmf_map.png"
+ },
+ "findings": [
+  {
+   "h": "Split by timescale, spring 2020 stands out; the usual gauge misses it.",
+   "t": "12 weekly fails series (6 classes × deliver/receive), 618 weeks 2014-08 to 2026-06. Time-averaged phasor mean field 0.44 / 0.55 / 0.56 at 4–12 / 12–52 / 52–156 weeks, all p = 0.001 against 1,000 AAFT surrogates (chance ≈ 0.26 for 12 series). In March–June 2020 the 12–52-week value is 0.89 (window null 95%: 0.35), against 0.41 in 2017 and 0.46 in March–May 2023. The 26-week average correlation is 0.20 in spring 2020 and peaks in March 2025 (0.251). It sits above its pointwise null in 96.5% of windows, so it says 'synchronised' almost always and cannot rank episodes by horizon.",
+   "note": "Pre-stated A1 bar met on its second clause (the two tools disagree on whether 2020 was the peak). The first clause (significant in one band, not another) is not met: every band is significant. Stable: all three bands are significant in both 2014–2019 and 2020–2026. The 2023, late-2025 and 2017 windows are post hoc. Late 2025 is a short-timescale episode (0.49 at 4–12 weeks; 0.31, p = 0.19, at 12–52 weeks). Computed.",
+   "chart": {
+    "type": "images",
+    "la": "Band-average synchrony through time (shaded: Mar–Jun 2020)",
+    "a": "../fig/2026-12-01/wsyn_band_timeline.png",
+    "lb": "Usual 26-week correlation over the same period",
+    "b": "../fig/2026-12-01/wsyn_std_rollcorr.png"
+   }
+  },
+  {
+   "h": "Each class's own tri-party funding is linked to its fails at 1–3 months, but explains little of their synchrony.",
+   "t": "Wavelet linear model on 4 matched classes (Treasury, agency, corporate, other MBS ↔ tri-party volume on the same collateral). At 4–12 weeks, coherence p = 0.003 and drop test p = 0.002 (1,000 surrogates). The link holds in 2014–2019 (p = 0.035) and 2020–2026 (p = 0.012), and is not significant at 12–52 or 52–156 weeks (p 0.35, 0.17). Share of fails synchrony explained: 3.5% / 2.7% / 9.6%, residual 91% / 92% / 74%. The standard pooled OLS of weekly log changes with class effects finds nothing (slope 0.53, clustered t 1.02, R² 0.001). It turns positive before 2020 (HAC t 3.50) and negative after (4-week t −2.63), a sign flip the wavelet link does not show.",
+   "note": "Pre-stated A2 bar: the '≥ 20% explained with drop p < 0.05' clause is not met (3.5%). The 'shares differ ≥ 2× between bands' clause is met only technically, because the larger long-band share is not significant. Cross terms are 5.6% / 5.5% / 16% of synchrony, under the 25% readability limit. Read: fails co-move mostly for reasons other than tri-party volume. Computed.",
+   "chart": {
+    "type": "hbars",
+    "title": "Fails synchrony explained by own tri-party volume, weekly 2014–2026 (%)",
+    "max": 100,
+    "rows": [
+     ["4–12 wk (drop p 0.002)", 3.47, "teal", "3.5%"],
+     ["12–52 wk (drop p 0.35)", 2.73, "muted", "2.7%"],
+     ["52–156 wk (drop p 0.17)", 9.61, "muted", "9.6%"],
+     ["Residual at 4–12 wk", 90.92, "amber", "91%"]
+    ]
+   }
+  },
+  {
+   "h": "A big 'share explained' by Form PF borrowing is not distinguishable from chance.",
+   "miss": true,
+   "t": "Monthly, 136 months 2014-09 to 2025-12, adding SEC Form PF prime-broker borrowing (the same series for every class). At 12–36 months the model explains 76% of fails synchrony, 63 points of it attributed to Form PF. Yet dropping Form PF is not significant (p = 0.12; 0.38 and 0.26 at the shorter bands). Dropping tri-party is significant (p = 0.005) though it adds only 6 points. Fails and Form PF are coherent at 12–36 months (p = 0.036) with phase −2.5 rad, close to opposite movement.",
+   "note": "Pre-stated A2b bar not met for Form PF (drop p ≥ 0.05). This is the failure mode behind the Math avenue: with four locations and a common driver, raw shares are large by construction. Form PF ends 2025-12 and is aligned by reference month, not publication date. Computed.",
+   "chart": {
+    "type": "hbars",
+    "title": "Monthly 12–36-month fails synchrony: share attributed vs drop-test p",
+    "max": 100,
+    "rows": [
+     ["Form PF share (drop p 0.12)", 63.3, "red", "63%"],
+     ["Tri-party share (drop p 0.005)", 6.2, "teal", "6%"],
+     ["Interaction", 6.5, "muted", "6.5%"]
+    ]
+   }
+  },
+  {
+   "h": "Synchrony networks change with timescale; at the shortest they match ordinary clustering.",
+   "t": "16 nodes (12 fails series and 4 tri-party volumes), wsyn ReXWT synchrony matrix and modularity. At 4–12 weeks (modularity 0.29), three modules form: Treasury, TIPS and agency-debt fails; agency MBS, other MBS and corporate fails; all tri-party volumes. Average-linkage clustering of correlations gives the same three groups. At 12–52 weeks (0.11) tri-party Treasury joins the TIPS fails. At 52–156 weeks (0.18) agency MBS fails group with tri-party agency, corporate and other volumes, apart from Treasury fails.",
+   "note": "Descriptive. Modularity is low at 12–52 weeks, so that partition is weak. No significance test of module membership was run. Computed.",
+   "chart": {
+    "type": "images",
+    "la": "Synchrony networks by timescale (colour = module)",
+    "a": "../fig/2026-12-01/wsyn_networks.png",
+    "lb": "Wavelet map (for reference)",
+    "b": "../fig/2026-12-01/wsyn_wpmf_map.png"
+   }
+  },
+  {
+   "h": "As a forecaster it loses to ARDL: the newest weeks are hidden by the edge.",
+   "miss": true,
+   "t": "Honest walk-forward, 439 one-step forecasts of the 4-week change in total fails to deliver, 2018-01 to 2026-05, refit every 4 weeks. RMSE: ARDL(2,2) 0.274 (best), OLS 0.280, SARIMAX(1,0,1)+X 0.318, historical mean 0.298; OLS plus real-time synchrony 0.279 (short band) and 0.282 (short + medium). That is 1.019× and 1.028× ARDL; Diebold–Mariano p 0.33 and 0.17. The real-time feature is a median 14 weeks old (short band) and 59 weeks (medium) because of the cone of influence.",
+   "note": "Pre-stated A5 bar (≤ 0.98 × best standard, DM p < 0.10) not met. A structure tool only; no forecasting claim. Computed.",
+   "chart": {
+    "type": "hbars",
+    "title": "Walk-forward RMSE, 4-week change in log fails (lower is better)",
+    "max": 0.35,
+    "rows": [
+     ["ARDL(2,2)", 0.2739, "teal", "0.274"],
+     ["OLS + synchrony (short)", 0.2791, "amber", "0.279"],
+     ["OLS", 0.2804, "muted", "0.280"],
+     ["SARIMAX(1,0,1)+X", 0.3176, "muted", "0.318"],
+     ["Historical mean", 0.2979, "muted", "0.298"]
+    ]
+   }
+  },
+  {
+   "h": "The synchrony test is right-sized on look-alike independent data.",
+   "t": "300 panels of 12 independent AR(1) series, each with a fails series' own persistence (lag-1 coefficients 0.21–0.74), 618 weeks, 199 AAFT surrogates each. The A1 band test rejects 3.7% / 5.0% / 4.7% at 5% (Monte Carlo SE about 1.3 points), inside the pre-stated 2–8% range. Any of the three bands rejects 12.3%, so three-band claims need the Bonferroni reading; our observed p = 0.001 passes it. The naive ±2/√26 reading of the average correlation never fires on these panels, and never on the real data either, so the standard tool needs its own simulated null (used in finding 1).",
+   "note": "Pre-stated A3 bar met. 199 surrogates per panel instead of 1,000 (deviation logged before running). Computed.",
+   "chart": {
+    "type": "hbars",
+    "title": "False-alarm rate at 5% on independent AR(1) panels (%)",
+    "max": 15,
+    "ref": [5, "nominal 5%"],
+    "rows": [
+     ["4–12 weeks", 3.67, "teal", "3.7%"],
+     ["12–52 weeks", 5.0, "teal", "5.0%"],
+     ["52–156 weeks", 4.67, "teal", "4.7%"],
+     ["Any of the three", 12.33, "amber", "12.3%"]
+    ]
+   }
+  }
+ ]
+}

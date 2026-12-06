@@ -962,8 +962,33 @@ Noise-floor ledger for Q2.3: per program, the XD posterior probability that the 
 
 **Stress-loss mix versus payout mix.** Pitch: composition-on-composition regression of payout balances on the DFAST loss-mix balances (PPNR, provisions, losses). Math: ilr(payout)_it = α_t + Γ ilr(loss)_it + ε, summarized by Procrustes or CCA. Why: Q3 so far used one number per side. Prior work: van den Boogaart et al. 2021 (abstract read); none found for stress tests. **Test:** leave-one-year-out R² > 0 and above the 95th percentile of a within-year shuffle of loss-mix rows (4,999). Null: shuffled rows; benchmark ARDL and SARIMAX.
 
+---
+
+## Wavelet synchrony (wsyn; population ecology)
+
+*2026-12-01 scheduled scout, aimed at Q1 (public data). Grounded in [2026-12-01](2026-12-01.html#wsyn-synchrony); card [m/wsyn-synchrony.html](m/wsyn-synchrony.html); issue [#118](https://github.com/jgridifier/research-lab/issues/118). Home-field verdict: well established for describing synchrony; attribution shares promising but thin. Interesting.*
+
+**Found via.** Web search 2026-12-01 about 2:20 PM ET → [wsyn vignette (CRAN)](https://cran.r-project.org/web/packages/wsyn/vignettes/wsynvignette.pdf); [syncexpl help page](https://rdrr.io/cran/wsyn/man/syncexpl.html).
+
+### 1 · Engineering (effort M)
+
+**wsynfast: a vectorised engine for wavelet synchrony, attribution and surrogate tests.** Pitch: wpmf, wmf, coh, wlm/syncexpl and batched surrogates in one library for panels of hundreds of series. Math: one FFT per series times a precomputed Morlet filter bank; batched AAFT (B × N phase draws, one rank remap); the wavelet linear model is a complex least squares per timescale, solved in one batched call. Why: surrogate tests dominate the cost (A3 needed 300 × 199 runs; today's NumPy filter bank is 12× faster than R per wpmf). wsyn is GPL-3 and today's port is a translation (GPL-3), so a permissive library needs a clean-room rewrite from the papers, or Jared picks GPL-3. Prior work: R wsyn 1.0.4; none found as a Python package (one search). **Test:** match R wsyn 1.0.4 to 1e-10 on the vignette example and the fails panel; a 1,000-surrogate drop test on 4 × 618 at least 10× faster than R. Null: R wsyn as oracle.
+
+### 2 · Math (top pick, effort M)
+
+**Calibrated "synchrony explained": an excess-over-null share with a confidence band.** Pitch: report the share a driver explains beyond what a spectrum- and synchrony-matched unrelated driver explains by chance, with a test-inverted interval. Math: Δq = q − median_b q*_b over synchrony-preserving surrogates of the driver (the draws wlmtest already makes). Heuristic to derive: E[q*] is of order p_eff/T_e (overfit of one complex coefficient per timescale), so long timescales and short samples inflate raw shares more than small N does. Why: Form PF "explains" 63% of 12–36-month fails synchrony yet its drop test gives p = 0.12; weekly 9.6% vs 2.7% band shares cannot be compared without calibration. Prior work: Sheppard et al. 2019 (surrogate tests, raw shares); adjusted R² is the regression analogue; none found for wavelet syncexpl. **Test:** known-truth simulation (AR(1) locations, N 4/8/12, T 136/618, true share 0/10/30%): |bias(Δq)| ≤ 2 points in every cell, 90% interval coverage 87–93%, and raw-share bias at a true 0% above 10 points in at least one cell (else not needed). Null: raw syncexpl plus the wlmtest p-value.
+
+### 3 · New use on our data (effort S)
+
+**Time-localised attribution: when does funding stop explaining fails? (Q1.3).** Pitch: a disconnect index D(t, σ) = |Ē|² / |W̄_resp|² from one wavelet-linear-model fit, averaged over pre-listed episodes (Mar–Jun 2020, Mar–May 2023, Aug–Dec 2025). Math: the pointwise identity |W̄|² = |M̄|² + |Ē|² + 2Re(M̄ Ē*); null from synchrony-preserving surrogates of tri-party volume, refit each draw. Why: earlier Q1.3 work (CRQA, CCM, lag tracking) never split "fails synchronised" from "funding explains it". Prior work: Sheppard et al. 2016 compare synchrony and its explanation before and after 1993 (by period, not pointwise); none found for funding markets. **Test:** D in an episode exceeds its surrogate 95th percentile (1,000) in at least 2 of 3 episodes; benchmark the 26-week rolling correlation gap between fails and tri-party. Description only.
+
 ## Citations used (verified)
 
+- Sheppard, L. W., Bell, J. R., Harrington, R. & Reuman, D. C. (2016). Changes in large-scale climate alter spatial synchrony of aphid pests. *Nature Climate Change* 6:610–613. doi:10.1038/nclimate2881 (abstract re-checked 2026-12-01).
+- Sheppard, L. W., Defriez, E. J., Reid, P. C. & Reuman, D. C. (2019). Synchrony is more than its top-down and climatic parts: interacting Moran effects on phytoplankton in British seas. *PLoS Computational Biology* 15(3):e1006744. doi:10.1371/journal.pcbi.1006744 (abstract read via Europe PMC 2026-12-01).
+- Walter, J. A. et al. (2017). The geography of spatial synchrony. *Ecology Letters* 20:801–814. doi:10.1111/ele.12782 (open USDA PDF excerpt).
+- Castorani, M. C. N. et al. (2022). Disturbance and nutrients synchronise kelp forests across scales through interacting Moran effects. *Ecology Letters*. doi:10.1111/ele.14066 (abstract via PMC9541195 search result).
+- wsyn 1.0.4 (CRAN, 2021-06-18, GPL-3), Reuman, Anderson, Walter, Zhao & Sheppard; vignette example reproduced 2026-12-01.
 - Bovy, J., Hogg, D. W. & Roweis, S. T. (2011). Extreme deconvolution: inferring complete distribution functions from noisy, heterogeneous and incomplete observations. *Annals of Applied Statistics*, 5(2B):1657-1677.
 - Ritchie, J. A. & Murray, I. (2019). Scalable extreme deconvolution. arXiv:1911.11663.
 - Melchior, P. & Goulding, A. D. (2018). Filling the gaps: Gaussian mixture models from noisy, truncated or incomplete samples. arXiv:1611.05806 (*Astronomy and Computing* 25:183-194).

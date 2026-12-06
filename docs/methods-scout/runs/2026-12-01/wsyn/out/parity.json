@@ -1,0 +1,14 @@
+{
+ "cleandat_maxabs": 2.2182256032010628e-13,
+ "timescales_maxabs": 4.689582056016661e-13,
+ "wpmf_nan_pattern_equal": true,
+ "wpmf_maxabs": 1.965492876398108e-13,
+ "wmf_mod_maxabs": 1.2823075934420558e-14,
+ "r_sec_per_wpmf": 0.6084,
+ "py_sec_per_wpmf": 0.16176931515001342,
+ "speedup": 3.760911019718498,
+ "shape": [
+  618,
+  91
+ ]
+}

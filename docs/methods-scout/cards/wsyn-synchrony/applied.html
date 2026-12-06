@@ -1,0 +1,51 @@
+<h4>Who plays what</h4>
+<div class="table-wrap"><table>
+<tr><th>In population ecology</th><th>In our data</th></tr>
+<tr><td>A species counted at many sites (locations)</td><td>Primary-dealer settlement fails by asset class: 12 series (6 classes × fails to deliver / to receive) for A1, and 4 matched classes (Treasury incl. TIPS, agency, corporate, other MBS) for A2</td></tr>
+<tr><td>Spatial synchrony: sites rise and fall together</td><td>Fails in different collateral classes rising and falling together</td></tr>
+<tr><td>A Moran driver: the local environment (e.g. winter temperature) at each site, itself synchronous</td><td>Each class's own financing: OFR tri-party repo volume (excluding the Fed) on matching collateral (Treasury, agency/GSE, corporate debt, other); monthly, SEC Form PF prime-broker borrowing (the same series for every class)</td></tr>
+<tr><td>Timescales: 2–4 yr vs &gt; 4 yr population cycles</td><td>4–12 weeks (a quarter), 12–52 weeks (within a year), 52–156 weeks (1–3 years); monthly: 3–6, 6–12, 12–36 months</td></tr>
+<tr><td>Synchrony networks and modules</td><td>16 nodes (12 fails series + 4 tri-party volumes) grouped per timescale</td></tr>
+</table></div>
+
+<h4>Inputs and preprocessing</h4>
+<ul>
+<li><b>Fails:</b> New York Fed primary-dealer statistics API, weekly financing fails to deliver and to receive (keys PDFTD-* and PDFTR-* for USTET, UST (TIPS), FGEM, FGM, OM, CS), pulled 2026-12-01. <b>Tri-party:</b> OFR Short-term Funding Monitor API, daily tri-party transaction volume excluding the Fed (REPO-TRIV1_TV_{T, AG, CORD, O}-F, "Final" vintage), averaged over each fails week (Thursday to Wednesday). <b>Form PF:</b> the lab's verified monthly copy (prime-broker secured borrowing, 2013-01..2025-12). Public aggregates only.</li>
+<li>Window: 618 weeks ending 2014-08-27 to 2026-06-24 (OFR's Final vintage ends 2026-06-30; later OFR data are preliminary and were not used). Monthly: 136 months, 2014-09 to 2025-12. No missing values and no zero weeks in the matched series.</li>
+<li>Transform: log(x + 1), then wsyn <code>cleandat</code> level 3 (demean, linear detrend, unit variance), as pre-registered.</li>
+<li>A2 locations (pre-registered matching): Treasury fails (USTET + TIPS) ↔ tri-party Treasury; agency fails (FGEM + FGM) ↔ tri-party agency/GSE; corporate ↔ tri-party corporate debt; other MBS ↔ tri-party "other" collateral (a loose match, labelled as such).</li>
+</ul>
+
+<h4>What we ran</h4>
+<ol>
+<li>Pre-registered the bars (<code>PREREG.md</code>, about 2:35 PM ET, before any wsyn result on our data). One deviation logged before A3 ran: 199 surrogates per panel instead of 1,000, for compute.</li>
+<li>A0: reproduced the wsyn vignette's wavelet-linear-model example exactly (see Robust at home). Checked our NumPy port against R on our panel (agreement to 2e-13).</li>
+<li>A1: wpmf of the 12 fails series with 1,000 AAFT surrogates per band, in the full sample and both halves. Compared with the standard tool: a 26-week rolling mean pairwise correlation of weekly log changes with a 1,000-draw circular-shift null.</li>
+<li>A2: wsyn wavelet linear model of fails on matched tri-party volume (4 classes). Drop test and spatial coherence used 1,000 surrogates each, and synchrony explained was computed by band, in the full sample and both halves. Standard: pooled OLS of weekly and 4-week log changes with class fixed effects, class-clustered and HAC errors. A2b: the monthly version adding Form PF.</li>
+<li>A3: size of the A1 test on 300 panels of independent AR(1) series with each fails series' own persistence.</li>
+<li>A4: synchrony networks and modules by band, compared with average-linkage clustering of correlations.</li>
+<li>A5: honest walk-forward (2018-01 to 2026-05, 439 forecasts) of the 4-week change in total fails to deliver. Benchmarks: OLS, ARDL(2,2) and SARIMAX(1,0,1)+X, against OLS plus a real-time wpmf feature, with a Diebold–Mariano test.</li>
+</ol>
+
+<h4>How to read the main chart</h4>
+<div class="callouts">
+<div><b>1</b> Left, the usual picture: one line, the average pairwise correlation of weekly fails changes over a 26-week window. The red dashed line is the 95% level that independent series would reach (1,000 circular shifts). The shaded strip is March–June 2020. The line sits above chance most of the time, and its highest point is in 2025 (0.251), not 2020.</div>
+<div><b>2</b> Right, the wavelet map: across is time, up is timescale (weeks, log scale), colour is the phasor mean field (0 = the 12 series out of step, 1 = in step). Read rows, not single pixels: each band is tested as a whole.</div>
+<div><b>3</b> The bright patch in spring 2020 sits at 12–52 weeks: the 12 fails series reached 0.89 alignment there from March to June 2020, against a 95% chance level of 0.36. The correlation line on the left barely moves at that time (0.20).</div>
+<div><b>4</b> The white wedges at both ends are the cone of influence: no estimate is possible within about one timescale of the edges. This is why the method has no real-time edge at long timescales (finding 5).</div>
+</div>
+
+<div class="plain"><h5>What it means for a decision-maker</h5>
+<p>Fails across Treasuries, agencies, MBS and corporates do move together, at every horizon we looked at, well beyond chance. The usual average-correlation gauge says the most coordinated stretch was 2025. Split by horizon, the March–June 2020 dash for cash is by far the most coordinated episode at the within-year horizon. A weekly gauge misses it because short-term noise dilutes the signal. Each class's own tri-party funding volume is linked to its fails at a one-to-three-month horizon in both halves of the sample, while the pooled regression sees nothing overall and flips sign between eras. That link carries only about 3% of the common movement in fails, though. The shared driver of fails is mostly somewhere other than tri-party funding volumes. This is a way to describe and diagnose stress, not a forecaster.</p></div>
+
+<h4>Where it breaks</h4>
+<ul>
+<li><b>Four locations, not 40.</b> The driver model has only four asset classes. With a driver common to all of them (Form PF), the "share explained" was 63% at 12–36 months, yet the surrogate test could not tell it from chance (p = 0.12). Raw shares are unreliable at this N. That is the Math avenue.</li>
+<li><b>Edges.</b> The 52–156-week band is not computable for spring 2020 within the post-2020 half-sample. The real-time feature lags a median 14 weeks (short band) and 59 weeks (medium band), so the method cannot be used as a live alarm (finding 5).</li>
+<li><b>Matching is approximate.</b> Dealer fails cover all financing, not only tri-party. "Other MBS" against tri-party "other" collateral is a loose match. Fails to receive were left out of A2.</li>
+<li><b>Linear filters with common coefficients.</b> One gain and phase per timescale for all classes. Class-specific links would need more locations than we have.</li>
+<li><b>Preliminary data.</b> OFR data after 2026-06-30 are preliminary and were not used. The Form PF series ends 2025-12.</li>
+</ul>
+
+<h4>What we'd do next</h4>
+<p>Calibrate "synchrony explained" against its surrogate null so that four-location results can be read (top pick). Then run a time-localised attribution to measure when the funding–fails link breaks in stress (the Q1.3 avenue).</p>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methods scout · 2026-12-01 · research-lab</title>
+<meta name="description" content="Methods scout 2026-12-01, aimed at Q1: wavelet synchrony tools from population ecology (wsyn) measure by timescale how in step settlement fails move and how much tri-party funding explains; spring 2020 stands out at 12-52 weeks where the usual correlation gauge does not.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/brief.css">
+<link rel="stylesheet" href="feedback.css">
+<!-- Methods Scout home-screen / PWA tags. Paste into <head> of every methods-scout page.
+     Paths are root-absolute so they resolve under https://jgridifier.github.io/research-lab/. -->
+<link rel="apple-touch-icon" sizes="180x180" href="/research-lab/methods-scout/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/research-lab/methods-scout/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/research-lab/methods-scout/icons/icon-192.png">
+<link rel="manifest" href="/research-lab/methods-scout/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Methods Scout">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0F2A23">
+</head>
+<body><main>
+<header class="mast">
+  <div class="date">Tuesday · December 1, 2026 · scheduled edition · aimed at Q1 · exotic · public data</div>
+  <h1>Methods scout</h1>
+  <p class="dek">Picked methods are in build, so today scouts one new method and spends the rest on build plans. From population ecology: <em>wavelet synchrony</em> (the wsyn toolkit), which asks how in step many series move at each timescale, and how much of that a shared driver explains (a "Moran effect").</p>
+  <nav><a href="index.html">Queue</a><a href="archive.html">Archive</a><a href="board.html">Feedback board</a><a href="secret-sauce.html">Secret sauce</a><a href="https://github.com/jgridifier/research-lab/blob/main/docs/methods-scout/QUESTIONS.md">Research questions</a><a href="https://github.com/jgridifier/research-lab/tree/main/docs/methods-scout/runs/2026-12-01/wsyn">Run folder</a></nav>
+</header>
+
+<div class="ticker">
+  <span><b>●</b> Q1.2: at 12&ndash;52 weeks the 12 fails series reach 0.89 phase alignment in March&ndash;June 2020 (null 95%: 0.35); the usual 26-week average correlation is 0.20 then and peaks in March 2025 (0.251).</span>
+  <span><b>●</b> Each class&rsquo;s own tri-party volume is linked to its fails at 4&ndash;12 weeks in both eras (drop test p 0.002), where pooled OLS sees nothing (t 1.02); but it explains only 3.5% of fails synchrony.</span>
+  <span><b>●</b> Misses: Form PF&rsquo;s 63% &ldquo;share explained&rdquo; is not significant (p 0.12); real-time synchrony does not beat ARDL walk-forward (1.019&times;, DM p 0.33).</span>
+</div>
+
+<section class="tldr">
+<h2>The short version</h2>
+<ul>
+<li><b>Build progress first.</b> See the <a href="index.html#production">research-to-production tracker</a>. @@BUILD@@</li>
+<li><b>Wavelet synchrony (wsyn)</b> &middot; population ecology (spatial synchrony, Moran effects; Reuman lab) &middot; Q1.2, Q1.1, Q1.3 &middot; <span class="verdict interesting">interesting</span> &middot; home field: well established for describing synchrony; attribution shares promising but thin &middot; exotic-transfer. Top-pick avenue: Math (a calibrated &ldquo;synchrony explained&rdquo; share).</li>
+</ul>
+</section>
+
+<section id="wsyn-synchrony">
+<div class="card teal"><div class="card-top"><span class="tag teal">Method · Q1</span><span class="verdict interesting">interesting</span></div>
+<h3><a href="m/wsyn-synchrony.html">Wavelet synchrony (wsyn): research card &rarr;</a></h3>
+<p>On the card: the usual rolling-correlation picture next to the wavelet synchrony map; the home-field reproduction (the wsyn vignette&rsquo;s synchrony-explained table matched to 4 decimals; our NumPy port matches R to 2e-13); the Moran-effect model of fails on tri-party funding; the Form PF monthly leg; synchrony networks; an honest walk-forward against OLS, ARDL(2,2) and SARIMAX(1,0,1)+X; a size study; three secret-sauce avenues.</p>
+<figure><img src="fig/2026-12-01/wsyn_wpmf_map.png" alt="Wavelet phasor mean field of 12 settlement-fails series by time and timescale, 2014-2026"></figure>
+<p class="found-via"><strong>Found via</strong> &middot; web search 2026-12-01 about 2:20 PM ET &rarr; <a href="https://cran.r-project.org/web/packages/wsyn/vignettes/wsynvignette.pdf">wsyn vignette (CRAN)</a>; <a href="https://rdrr.io/cran/wsyn/man/syncexpl.html">syncexpl help page</a>. Novelty: exotic-transfer (no finance use found).</p>
+<p><b>Data.</b> Public aggregates: NY Fed primary-dealer financing fails (weekly, 6 classes &times; deliver/receive), OFR tri-party volume excluding the Fed (Final vintage, to 2026-06-30), and the lab&rsquo;s monthly SEC Form PF copy (to 2025-12). 618 weeks, 2014-08 to 2026-06.</p>
+<div class="table-wrap"><table>
+<tr><th>Test (computed)</th><th>Usual tool</th><th>wsyn</th></tr>
+<tr><td>Was spring 2020 the synchrony peak?</td><td>26-week mean correlation 0.20 (peak 0.251 in Mar 2025)</td><td>12&ndash;52 wk: 0.89 vs null 95% 0.35 (calm 2017: 0.41)</td></tr>
+<tr><td>Does own tri-party funding drive fails?</td><td>pooled OLS t 1.02; sign flips by era</td><td>linked at 4&ndash;12 wk (p 0.002; both eras), explains 3.5%</td></tr>
+<tr><td>Form PF prime-broker borrowing (monthly)</td><td>&mdash;</td><td>63% &ldquo;explained&rdquo; but drop p 0.12 (a miss)</td></tr>
+<tr><td>Walk-forward RMSE, 4-week change in fails</td><td>ARDL 0.274 &middot; OLS 0.280 &middot; SARIMAX 0.318</td><td>OLS + synchrony 0.279 (a miss)</td></tr>
+<tr><td>Size on matched AR(1) panels</td><td>naive &plusmn;2/&radic;26 never fires</td><td>3.7% / 5.0% / 4.7% at 5%</td></tr>
+</table></div>
+<p class="small">Pre-registration: <a href="https://github.com/jgridifier/research-lab/blob/main/docs/methods-scout/runs/2026-12-01/wsyn/PREREG.md">runs/2026-12-01/wsyn/PREREG.md</a> (written before any result on our data). Code and JSON: <a href="https://github.com/jgridifier/research-lab/tree/main/docs/methods-scout/runs/2026-12-01/wsyn">runs/2026-12-01/wsyn</a>.</p>
+<aside class="scout-respond" data-issue="118" data-slug="wsyn-synchrony">
+  <span class="scout-chip status-proposed">Proposed</span>
+  <a class="scout-respond-btn" href="https://github.com/jgridifier/research-lab/issues/118">Respond on GitHub</a>
+  <p class="scout-respond-hint">👍 go ahead · 👎 drop · or just comment what you think</p>
+</aside>
+</div>
+</section>
+
+<section>
+<div class="card"><div class="card-top"><span class="tag">Notes</span></div>
+<ul>
+<li><b>Question rotation.</b> Q1 was least recently targeted (11-24), then Q2 (11-29), then Q3 (11-30).</li>
+<li><b>Deviations, labelled.</b> The A3 size study used 199 surrogates per panel instead of 1,000, a change logged before it ran. The March 2023, late-2025 and 2017 window comparisons were added after the pre-registration (post hoc). A first draft of the A1 standard used 200 null draws; it was stopped and re-run with the pre-registered 1,000 before any result was read.</li>
+<li><b>Licence.</b> wsyn is GPL-3. The run folder&rsquo;s NumPy port is a translation of its R functions and carries GPL-3. A permissive library would need a clean-room rewrite (Engineering avenue).</li>
+<li><b>Watchlist</b> (not run): tail-dependent spatial synchrony (copulas), tail association for interspecific synchrony, mvSUSY multivariate surrogate synchrony, mCPS phase-synchrony clustering. See <a href="https://github.com/jgridifier/research-lab/blob/main/docs/methods-scout/watchlist.md">watchlist.md</a>.</li>
+<li><b>Data Jared would need to supply.</b> Nothing private. OFR tri-party data after 2026-06-30 are preliminary and were not used. Form PF publication-date alignment was not applied (by reference month).</li>
+</ul>
+</div>
+</section>
+</main></body></html>

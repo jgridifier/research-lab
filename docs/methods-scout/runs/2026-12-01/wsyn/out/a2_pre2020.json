@@ -1,0 +1,73 @@
+{
+  "seg": "pre2020",
+  "n_weeks": 279,
+  "scale_max": 93,
+  "coh_bandp": [
+    {
+      "ts_low_bd": 4,
+      "ts_hi_bd": 12,
+      "p_val": 0.145854,
+      "mn_phs": -0.626728
+    },
+    {
+      "ts_low_bd": 12,
+      "ts_hi_bd": 52,
+      "p_val": 0.694306,
+      "mn_phs": -2.307119
+    },
+    {
+      "ts_low_bd": 52,
+      "ts_hi_bd": 93,
+      "p_val": 0.641359,
+      "mn_phs": -0.657519
+    }
+  ],
+  "syncexpl_pct": {
+    "short_4_12w": {
+      "sync": 100,
+      "syncexpl": 6.297,
+      "crossterms": 6.256,
+      "resids": 87.447,
+      "tri": 6.297,
+      "mean_sync": 0.364823
+    },
+    "medium_12_52w": {
+      "sync": 100,
+      "syncexpl": 6.897,
+      "crossterms": 5.391,
+      "resids": 87.711,
+      "tri": 6.897,
+      "mean_sync": 0.347419
+    },
+    "long_52_156w": {
+      "sync": 100,
+      "syncexpl": 3.244,
+      "crossterms": 7.664,
+      "resids": 89.093,
+      "tri": 3.244,
+      "mean_sync": 0.475454
+    }
+  },
+  "wlmtest_drop_tri": [
+    {
+      "ts_low_bd": 4,
+      "ts_hi_bd": 12,
+      "p_val": 0.034965
+    },
+    {
+      "ts_low_bd": 12,
+      "ts_hi_bd": 52,
+      "p_val": 0.629371
+    },
+    {
+      "ts_low_bd": 52,
+      "ts_hi_bd": 93,
+      "p_val": 0.956044
+    }
+  ],
+  "wmf_band": {
+    "short_4_12w": [0.542297, 0.526088],
+    "medium_12_52w": [0.546264, 0.508931],
+    "long_52_156w": [0.6737, 0.493273]
+  }
+}
