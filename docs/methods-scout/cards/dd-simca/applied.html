@@ -1,0 +1,41 @@
+<h4>Who plays what</h4>
+<div class="table-wrap"><table>
+<tr><th>In chemometrics</th><th>In our data</th></tr>
+<tr><td>A product with a claimed identity (oregano from one origin, a drug from one maker)</td><td>A program with a stated label in its text: cost type "people", discretionary flag "mandatory", intent "grow"</td></tr>
+<tr><td>Spectrum (hundreds of wavelengths)</td><td>Six number-only features per program from 3–6 years of budget, actual, FTE and contractor FTE</td></tr>
+<tr><td>Target class (authentic samples)</td><td>All programs carrying the label, which include the mislabeled ones we want to find</td></tr>
+<tr><td>Adulterant / forgery</td><td>A planted text-vs-numbers mismatch (answer key, scoring only)</td></tr>
+<tr><td>Extreme vs outlier</td><td>Flag (α = 0.05) vs "remove before refitting" (γ = 0.01)</td></tr>
+</table></div>
+
+<h4>Inputs and preprocessing</h4>
+<ul>
+<li><b>Data:</b> SYNTHETIC mock ZBB books, Corning_mock (FY2020–25) and MorganStanley_mock (FY2021–25), generator seed 20261113. The box copy of the lab's Drive folder "Q2 mock ZBB datasets (synthetic, 2026-11-13)" is in <code>programs.csv</code> and <code>history.csv</code>. Programs with at least 4 years: 901 (Corning) and 1,549 (MS); the A3 walk-forward uses the 886 and 1,529 with at least 3 years through FY2023.</li>
+<li><b>Features (no text, no labels):</b> mean contractor share of FTE, log actual $ per FTE, sd of log actual growth, OLS slope of log actual over the last 3 years, sd of log(actual/budget), mean log actual. Centred and scaled inside each class model.</li>
+<li><b>Labels used as classes:</b> stated cost type = people (683 / 957 programs), stated discretionary = mandatory (569 / 744), stated intent = grow (133 / 125).</li>
+<li><b>Answer key (scoring only):</b> planted <code>mismatch_text_vs_numbers</code> (65 / 111) and <code>category_drift</code> (40 / 68). "Clean" = neither.</li>
+</ul>
+
+<h4>What we ran</h4>
+<ol>
+<li>Pre-registered before any run (<a href="https://github.com/jgridifier/research-lab/blob/main/docs/methods-scout/runs/2026-12-06/ddsimca/PREREG.md">PREREG.md</a>, 2026-12-06 about 2:27 PM ET). Pass bars: P1 calibration, P2 detection vs Mahalanobis and logistic, P3 no-signal control, A3 forward screen.</li>
+<li><b>A1 (Q2.2 directly):</b> six class models; recall, clean false-flag rate, member-subset null, comparators.</li>
+<li><b>A2 (stability, Q2.2 "quietly change category"):</b> rolling 3-year windows; accepted → rejected vs the drift key; Jaccard of adjacent flag sets.</li>
+<li><b>A3 (time-indexed, walk-forward):</b> flags from FY ≤ 2023 vs FY2024–25 forecast errors of no-change, pooled OLS, pooled ARDL(1,1) and per-program SARIMAX(1,0,0)+budget; a same-size volatility screen as the standard alternative.</li>
+<li><b>A4 / A5:</b> home-field demo reproduction; NumPy parity and timing.</li>
+</ol>
+
+<h4>Results (computed)</h4>
+<div class="table-wrap"><table>
+<tr><th>Mock · class (n)</th><th>A</th><th>Clean false flags</th><th>Targeted planted type</th><th>DD-SIMCA recall</th><th>Mahalanobis</th><th>Logistic (same flags)</th><th>Null p</th></tr>
+<tr><td>Corning · people (683)</td><td>1</td><td>3.6%</td><td>people→vendor (11)</td><td>11/11</td><td>11/11 at 3.5%</td><td>11/11</td><td>0.0001</td></tr>
+<tr><td>Corning · mandatory (569)</td><td>1</td><td>4.9%</td><td>mandatory→discretionary (12)</td><td>0/12</td><td>1/12 at 5.4%</td><td>2/12</td><td>1.0000</td></tr>
+<tr><td>Corning · grow (133)</td><td>3</td><td>1.6%</td><td>growth→declining (6)</td><td>4/6</td><td>5/6 at 3.3%</td><td>3/6</td><td>0.0001</td></tr>
+<tr><td>MS · people (957)</td><td>1</td><td>1.5%</td><td>people→vendor (17)</td><td>6/17</td><td>10/17 at 3.2%</td><td>13/17</td><td>0.0001</td></tr>
+<tr><td>MS · mandatory (744)</td><td>2</td><td>5.1%</td><td>mandatory→discretionary (21)</td><td>2/21</td><td>2/21 at 7.6%</td><td>0/21</td><td>0.3043</td></tr>
+<tr><td>MS · grow (125)</td><td>1</td><td>5.4%</td><td>growth→declining (26)</td><td>2/26</td><td>3/26 at 6.5%</td><td>5/26</td><td>0.5257</td></tr>
+</table></div>
+<p class="small">Pre-stated: P1 calibration met (4/6 cells in 2.5–7.5%; 4/6 closer to 5% than Mahalanobis). P2 detection not met (lift ≥ 3× in 3/6; ≥ logistic in 3/6). P3 control met (transform↔run flagged 2.4% vs clean 3.5%). Robust limits: Morgan Stanley people recall 13/17 at 3.7% clean, Corning people 11/11 at 5.9%. Exploratory: one pass of outlier removal (γ = 0.01) and refit raises Morgan Stanley people recall to 17/17 at 2.6% clean, with 4 members removed. The other classes had no outliers to remove.</p>
+<p><b>A2:</b> drift accepted→rejected 3.8% / 5.9% / 0% (Corning) vs clean 3.5% / 4.9% / 0%; Morgan Stanley 2.7% / 0% / 25% (1 of 4) vs 2.5% / 2.9% / 2.9%. Adjacent-window Jaccard 0.14–0.34 for the people and mandatory classes. <b>A3:</b> see finding 5. SARIMAX non-convergence 666/1,634 and 1,408/2,889 fits. <b>A5 timing:</b> 0.63 s for all six models including feature building.</p>
+<h4>What it means for Q2.2</h4>
+<p>On these mocks, the numbers carry a label mismatch only when the generator gave it a numeric channel: contractor staff for people→vendor, a decline for growth→declining, and a little extra noise for mandatory→discretionary (too little to see). DD-SIMCA's flags are honest about their false-alarm rate, and the off-pattern vs extreme split makes a short, readable "please re-check this label" list. It does not beat a plain classifier at finding mismatches, and it cannot see label changes that leave no trace in the numbers.</p>

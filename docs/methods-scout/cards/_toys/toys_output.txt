@@ -119,3 +119,10 @@ two series: a = slow(52) + fast(8), b = slow - fast; Pearson corr(a, b) = -0.011
   wsyn phasor mean field, time-averaged, timescales 6-10: 0.001
   wsyn phasor mean field, time-averaged, timescales 40-64: 1.0
 Moran (1953): two AR(1) populations, a = 0.6, shared-noise correlation 0.5 -> population correlation 0.502 (theory: equals the noise correlation, 0.5)
+== DD-SIMCA (2026-12-06): one-class acceptance rule with data-driven degrees of freedom
+Nh = Nq = 1 -> extreme cut F* = chi2_0.95(2) = -2 ln 0.05 = 5.991 ; outlier cut with I = 683, gamma = 0.01: 22.253
+  typical program: h/h0 = 2.0, q/q0 = 0.5 -> F = 2.5 -> accept ; larger part: score (h)
+  big but on-pattern: h/h0 = 5.5, q/q0 = 0.3 -> F = 5.8 -> accept ; larger part: score (h)
+  off-pattern (vendor-like): h/h0 = 0.2, q/q0 = 6.0 -> F = 6.2 -> reject ; larger part: orthogonal (q)
+20 members' q: q0 = 1.15 , Nq = round(2 q0^2 / var) = 11 ; 95% cut on raw q ~ q0 chi2_0.95(Nq)/Nq = 2.06 (Wilson-Hilferty)
+add 4 extreme members (q = 9, 10, 12, 14): q0 = 2.833 , Nq = 1 ; cut on raw q ~ 10.62 -> a q = 3.0 program is now accepted (masking)

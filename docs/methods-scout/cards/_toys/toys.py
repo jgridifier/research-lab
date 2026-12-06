@@ -375,3 +375,22 @@ E = rng_.multivariate_normal([0, 0], [[1, rho_], [rho_, 1]], 200000)
 X_ = np.zeros_like(E)
 for t_ in range(1, len(E)): X_[t_] = a_ * X_[t_ - 1] + E[t_]
 print("Moran (1953): two AR(1) populations, a = 0.6, shared-noise correlation 0.5 -> population correlation", round(float(np.corrcoef(X_[1000:, 0], X_[1000:, 1])[0, 1]), 3), "(theory: equals the noise correlation, 0.5)")
+
+print("== DD-SIMCA (2026-12-06): one-class acceptance rule with data-driven degrees of freedom")
+# Decision rule with Nh = Nq = 1, so Nf = 2 and the chi-square(2) 95% quantile is exactly -2 ln 0.05.
+cut2 = -2 * math.log(0.05)
+I_ = 683; clo = 0.99 ** (1 / I_); out2 = -2 * math.log(1 - clo)
+print("Nh = Nq = 1 -> extreme cut F* = chi2_0.95(2) = -2 ln 0.05 =", round(cut2, 3), "; outlier cut with I = 683, gamma = 0.01:", round(out2, 3))
+for name, hh, qq in [("typical program", 2.0, 0.5), ("big but on-pattern", 5.5, 0.3), ("off-pattern (vendor-like)", 0.2, 6.0)]:
+    Fv = 1 * hh + 1 * qq
+    print(f"  {name}: h/h0 = {hh}, q/q0 = {qq} -> F = {Fv:.1f} ->", "reject" if Fv > cut2 else "accept", "; larger part:", "orthogonal (q)" if qq > hh else "score (h)")
+# Method of moments for the scale and DoF of a distance, and the masking effect of a few extreme members.
+def mom(u):
+    u = np.asarray(u, float); u0 = u.mean(); v = u.var(ddof=1); return u0, max(1, round(2 * u0 * u0 / v))
+def wh(p_z, N):  # Wilson-Hilferty chi-square quantile (approximate)
+    return N * (1 - 2 / (9 * N) + p_z * math.sqrt(2 / (9 * N))) ** 3
+base = [0.3, 0.5, 0.6, 0.7, 0.8, 0.9, 0.9, 1.0, 1.0, 1.1, 1.1, 1.2, 1.2, 1.3, 1.4, 1.5, 1.6, 1.8, 2.0, 2.1]
+q0, Nq = mom(base)
+print("20 members' q: q0 =", round(q0, 3), ", Nq = round(2 q0^2 / var) =", Nq, "; 95% cut on raw q ~ q0 chi2_0.95(Nq)/Nq =", round(q0 * wh(1.6449, Nq) / Nq, 2), "(Wilson-Hilferty)")
+q0m, Nqm = mom(base + [9, 10, 12, 14])
+print("add 4 extreme members (q = 9, 10, 12, 14): q0 =", round(q0m, 3), ", Nq =", Nqm, "; cut on raw q ~", round(q0m * wh(1.6449, Nqm) / Nqm, 2), "-> a q = 3.0 program is now accepted (masking)")

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "repo": "jgridifier/research-lab",
-  "updated_at": "2026-12-01T20:05:00Z",
+  "updated_at": "2026-12-06T19:55:00Z",
   "issues": {
     "46": {
       "issue": 46,
@@ -1241,6 +1241,26 @@
       ],
       "last_processed_at": "2026-12-01T19:51:05Z",
       "notes": "wsyn research card built 2026-12-01.",
+      "history": []
+    },
+    "120": {
+      "issue": 120,
+      "slug": "dd-simca",
+      "method": "Data-driven SIMCA (DD-SIMCA one-class class models)",
+      "scout_date": "2026-12-06",
+      "page": "2026-12-06.html",
+      "page_anchor": "#dd-simca",
+      "question": "Q2",
+      "status": "proposed",
+      "top_pick": "math",
+      "labels": [
+        "scout",
+        "scout:Q2",
+        "status:proposed",
+        "pick:math"
+      ],
+      "last_processed_at": "2026-12-06T19:55:00Z",
+      "notes": "DD-SIMCA research card built 2026-12-06 (SYNTHETIC mocks, Q2.2).",
       "history": []
     }
   }
