@@ -1,0 +1,48 @@
+<h4>Notation</h4>
+<div class="table-wrap"><table>
+<tr><th>Symbol</th><th>Meaning</th><th>Here</th></tr>
+<tr><td>\(i, j\)</td><td>two sites</td><td>two months, 2018-05 to 2025-12 (\(n=92\); 4,186 pairs)</td></tr>
+<tr><td>\(d_{ij}\in[0,1]\)</td><td>observed compositional dissimilarity</td><td>Bray–Curtis between the two months' shares of 9 repo segments (DVP / GCF / tri-party × overnight / ≤30d / >30d)</td></tr>
+<tr><td>\(x_{pi}\)</td><td>value of gradient \(p\) at site \(i\)</td><td>log Form PF prime-broker and reverse-repo borrowing, log financing fails, DVP overnight rate</td></tr>
+<tr><td>\(g_{ij}\)</td><td>geographic distance</td><td>months apart \(|t_i-t_j|\)</td></tr>
+<tr><td>\(I_{pk}(x)\), \(a_{pk}\ge 0\)</td><td>I-spline basis (monotone, 0 at the minimum) and its coefficient</td><td>3 per gradient; knots at the minimum, median and maximum</td></tr>
+<tr><td>\(f_p(x)=\sum_k a_{pk}I_{pk}(x)\)</td><td>the fitted transform of gradient \(p\); its total rise is \(\sum_k a_{pk}\)</td><td>"coefficient sum" on the card</td></tr>
+<tr><td>\(b\), \(\eta_{ij}\)</td><td>intercept; predicted ecological distance</td><td>baseline turnover between months with identical predictors</td></tr>
+</table></div>
+
+<h4>Assumptions</h4>
+<ul>
+<li>Dissimilarity can only grow (or stay flat) as two sites differ more on any gradient: every \(f_p\) is non-decreasing.</li>
+<li>Gradients combine additively on the link scale, with no interactions.</li>
+<li>The saturating negative-exponential link: dissimilarity approaches 1 as predicted distance grows. Our mix dissimilarities are small (mean 0.090, max 0.266), so we use only the near-linear part.</li>
+<li>Pairs are treated as independent in the fit. They are not, since each month appears in 91 pairs, and here the months are also serially dependent. This assumption breaks hardest in transfer (finding 2).</li>
+<li>Time enters through the geographic term, so it removes slow drift. It cannot tell drift caused by a trending predictor from drift caused by anything else that trends.</li>
+</ul>
+
+<h4>The estimator</h4>
+$$d_{ij}=1-e^{-\eta_{ij}},\qquad \eta_{ij}=b+\sum_{p}\big|f_p(x_{pi})-f_p(x_{pj})\big|+f_g(g_{ij}),\qquad f_p(x)=\sum_{k=1}^{3}a_{pk}I_{pk}(x),\ a_{pk}\ge 0$$
+$$\hat a,\hat b=\arg\min\ D(a,b)\ \text{(binomial-type deviance of }d_{ij}\text{ under the link)},\qquad \text{deviance explained}=1-\frac{D(\hat a,\hat b)}{D_{\text{null}}}$$
+<p>Importance of gradient \(p\) on the card is the drop in deviance explained when \(p\) is removed and the model refitted.</p>
+
+<h4>Why it works, step by step</h4>
+<div class="step"><b class="n">Step 1 · the link makes log-similarity additive</b>From \(d=1-e^{-\eta}\): \(-\ln(1-d_{ij})=\eta_{ij}\). The log of similarity \(1-d\) is a sum of separate gradient contributions, so similarities multiply across gradients. If time alone keeps 0.95 of the mix and a borrowing gap alone keeps 0.97, together they keep \(0.95\times0.97\). That is why the fit is a GLM with a sum of non-negative terms.</div>
+<div class="step"><b class="n">Step 2 · the I-spline slope is the local turnover rate</b>For \(x_i&lt;x_j\) and non-decreasing \(f\): \(|f(x_j)-f(x_i)|=\int_{x_i}^{x_j}f'(u)\,du\). Two pairs with the same gap \(|x_j-x_i|\) can have very different predicted turnover if they sit where \(f'\) differs. A Mantel test or matrix regression uses \(\beta|x_j-x_i|\), which forces \(f'\equiv\beta\) everywhere. The coefficient sum \(f(\max)-f(\min)=\sum_k a_k\) (each \(I_k\) rises from 0 to 1) is the total turnover attributable to the gradient.</div>
+<div class="step"><b class="n">Step 3 · why pairs inflate significance</b>Let \(d_{ij}=u_i+u_j+e_{ij}\) with a site effect \(u\) (variance \(\sigma_u^2\)) and pair noise \(e\) (\(\sigma_e^2\)). Each site appears in \(n-1\) pairs, so \(\sum_{i&lt;j}(u_i+u_j)=(n-1)\sum_i u_i\), and the mean over \(n(n-1)/2\) pairs is \(\tfrac{2}{n}\sum_i u_i+\bar e\), with variance \(4\sigma_u^2/n+2\sigma_e^2/(n(n-1))\). The information grows like \(n\), not \(n^2\). Tests must therefore resample sites. When the sites are consecutive months, even site permutation fails, because it breaks the serial dependence of the predictor, which the response shares.</div>
+
+<h4>The null and inference</h4>
+<ul>
+<li><b>Package-style site permutation</b> (the logic of <code>gdm.varImp</code> and of the Mantel test): permute the predictor's values across months, refit, and compare the importance. It is valid when sites are exchangeable, which months are not.</li>
+<li><b>Circular shift</b>: shift the predictor series by \(k\sim U\{12,\dots,n-12\}\) months against everything else. This keeps its autocorrelation but adds a jump at the wrap (toy below).</li>
+<li>Size check (pre-registered A4): 200 random-walk predictors with no link to the mix. Site permutation rejected 38% of the time at 5%, the shift 13%. Neither is calibrated, so importance p-values here are indicative. No multiple-testing correction was applied to the two borrowing tests, and Holm on two tests would leave the reverse-repo p = 0.005 at 0.010.</li>
+</ul>
+
+<div class="toy"><b>Tiny worked toy</b> (from <code>cards/_toys/toys.py</code>)
+<p>Bray–Curtis of shares (0.6, 0.3, 0.1) vs (0.4, 0.4, 0.2) = 0.2.</p>
+<p>Three months with gradient values A = 0, B = 1, C = 2; transform \(f\) with slope 0.1 below 1 and 0.5 above (a piecewise-linear stand-in for the I-spline sum); \(b=0.05\).
+AB: \(\eta=0.15\), \(d=0.139\). BC: \(\eta=0.55\), \(d=0.423\). AC: \(\eta=0.65\), \(d=0.478\). AB and BC have the same gap, but BC turns over three times as much. A linear distance fit has to give them the same value.</p>
+<p>Pseudo-replication at \(n=92\): 4,186 pairs. With unit site and pair variances, the variance of the mean pair dissimilarity is 0.04372 (simulated 0.04473), against 0.000239 if pairs were independent: about 180 times larger.</p>
+<p>Circular shift of a trending series 0..11 by 4 gives [8, 9, 10, 11, 0, 1, …, 7]: one jump of −11 where every other step is +1. For a random walk the wrap jump has standard deviation \(\sqrt{n-1}=9.54\) steps at \(n=92\). This is one reason the shift null ran hot.</p></div>
+
+<div class="diff"><b>How it differs from the standard tool.</b> Finance would regress a mix share (or a log-ratio) on borrowing levels with OLS, ARDL or SARIMAX: one series at a time, a linear effect, a time index. Ecology's standard is the Mantel test and matrix regression: all pairs at once, but linear in \(|\Delta x|\) with one slope. GDM keeps the all-pairs view of the whole composition. It makes the response bounded and saturating, and it lets the turnover rate vary along each gradient (\(f'_p\) not constant), under a monotonicity constraint. What it gives up: interactions, a sign (an absolute difference has no direction), and honest standard errors.</div>
+
+<p class="cite">Ferrier, Manion, Elith &amp; Richardson (2007), <i>Diversity and Distributions</i> 13:252–264, doi:10.1111/j.1472-4642.2007.00341.x (abstract read; the paper's equation numbers were not checked). The link and the predicted-distance sum follow Mokany, Ware, Woolley, Ferrier &amp; Fitzpatrick (2022), <i>Global Ecology and Biogeography</i> 31:802–821, doi:10.1111/geb.13459, section 1.1, eqs. (1)–(2) (read in the open text excerpt). The deviance form and NNLS details follow the gdm 1.6.0-7 documentation and were not checked against the C++ source.</p>

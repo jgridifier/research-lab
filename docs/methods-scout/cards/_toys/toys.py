@@ -394,3 +394,25 @@ q0, Nq = mom(base)
 print("20 members' q: q0 =", round(q0, 3), ", Nq = round(2 q0^2 / var) =", Nq, "; 95% cut on raw q ~ q0 chi2_0.95(Nq)/Nq =", round(q0 * wh(1.6449, Nq) / Nq, 2), "(Wilson-Hilferty)")
 q0m, Nqm = mom(base + [9, 10, 12, 14])
 print("add 4 extreme members (q = 9, 10, 12, 14): q0 =", round(q0m, 3), ", Nq =", Nqm, "; cut on raw q ~", round(q0m * wh(1.6449, Nqm) / Nqm, 2), "-> a q = 3.0 program is now accepted (masking)")
+
+print("== GDM (2026-12-07): generalized dissimilarity model on a 3-site toy")
+# Bray-Curtis between two compositions given as shares (sum to 1): BC = sum|a-b| / sum(a+b) = sum|a-b| / 2
+a_, b_ = np.array([0.6, 0.3, 0.1]), np.array([0.4, 0.4, 0.2])
+print("Bray-Curtis of shares (0.6,0.3,0.1) vs (0.4,0.4,0.2) =", round(float(np.abs(a_ - b_).sum() / (a_ + b_).sum()), 3))
+# A monotone transform f (piecewise-linear stand-in for the I-spline sum): slope 0.1 below x = 1, 0.5 above.
+f_ = lambda x: 0.1 * min(x, 1) + 0.5 * max(x - 1, 0)
+b0 = 0.05; xs = {"A": 0.0, "B": 1.0, "C": 2.0}
+for i_, j_ in [("A", "B"), ("B", "C"), ("A", "C")]:
+    eta = b0 + abs(f_(xs[j_]) - f_(xs[i_]))
+    print(f"  pair {i_}{j_}: |dx| = {abs(xs[j_]-xs[i_]):.0f}, eta = b + |f(x_i) - f(x_j)| = {eta:.2f}, predicted d = 1 - exp(-eta) = {1 - math.exp(-eta):.3f}")
+print("  same |dx| = 1 for AB and BC, but turnover differs (0.139 vs 0.423): the rate f'(x) changes along the gradient; a Mantel/linear fit forces one slope")
+# Pseudo-replication: n sites give n(n-1)/2 pairs. With d_ij = u_i + u_j + e_ij, mean over pairs = (2/n) sum u_i + mean e, so Var = 4 Var(u)/n + 2 Var(e)/(n(n-1))
+n_ = 92; print("n = 92 months ->", n_ * (n_ - 1) // 2, "month pairs; with a site effect u (Var 1) and pair noise e (Var 1), Var(mean pair d) =",
+      round(4 / n_ + 2 / (n_ * (n_ - 1)), 5), "vs", round(2 / (n_ * (n_ - 1)), 6), "if pairs were independent")
+rng_g = np.random.default_rng(7); U = rng_g.normal(size=(20000, n_)); I_, J_ = np.triu_indices(n_, 1)
+mpd = np.array([(u[I_] + u[J_]).mean() for u in U[:4000]]) + rng_g.normal(0, math.sqrt(2 / (n_ * (n_ - 1))), 4000)
+print("  simulated Var(mean pair d) over 4,000 draws =", round(float(mpd.var()), 5))
+# Circular shift of a trending series creates a jump at the wrap point
+tr_ = np.arange(12.0); sh = np.roll(tr_, 4)
+print("trending series 0..11, circularly shifted by 4:", sh.astype(int).tolist(), "-> one jump of", int(sh[4] - sh[3]), "where every other step is +1")
+print("  for a random walk the wrap jump is (first - last) value, sd = sqrt(n - 1) steps =", round(math.sqrt(91), 2), "steps at n = 92")

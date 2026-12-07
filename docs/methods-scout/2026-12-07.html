@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methods scout · 2026-12-07 · research-lab</title>
+<meta name="description" content="Methods scout 2026-12-07, aimed at Q1.4: generalized dissimilarity modelling from community ecology relates repo venue-and-tenor mix turnover to Form PF borrowings, fails and rates; reverse-repo borrowing, not prime-broker borrowing, tracks the mix, and the usual Mantel test is oversized.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/brief.css">
+<link rel="stylesheet" href="feedback.css">
+<!-- Methods Scout home-screen / PWA tags. Paste into <head> of every methods-scout page.
+     Paths are root-absolute so they resolve under https://jgridifier.github.io/research-lab/. -->
+<link rel="apple-touch-icon" sizes="180x180" href="/research-lab/methods-scout/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/research-lab/methods-scout/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/research-lab/methods-scout/icons/icon-192.png">
+<link rel="manifest" href="/research-lab/methods-scout/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Methods Scout">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0F2A23">
+</head>
+<body><main>
+<header class="mast">
+  <div class="date">Monday · December 7, 2026 · scheduled edition · aimed at Q1 · exotic · real public aggregates</div>
+  <h1>Methods scout</h1>
+  <p class="dek">Picked methods are in build, so today scouts one new method. From community ecology: <em>generalized dissimilarity modelling</em> (GDM), which asks which gradients turn a community over, and where along each gradient. Here the community is the repo market's venue-and-tenor mix.</p>
+  <nav><a href="index.html">Queue</a><a href="archive.html">Archive</a><a href="board.html">Feedback board</a><a href="secret-sauce.html">Secret sauce</a><a href="https://github.com/jgridifier/research-lab/blob/main/docs/methods-scout/QUESTIONS.md">Research questions</a></nav>
+</header>
+
+<div class="ticker">
+  <span><b>●</b> Build: every build-plan step is done except ebnm step 4, which waits on your null-test call (ecotraj PyPI excluded). The tracker update is on open PR #114.</span>
+  <span><b>●</b> Q1.4: once time is in, Form PF reverse-repo borrowing tracks the repo mix (2.85 points, shift p = 0.005); prime-broker borrowing does not (0.20, p = 0.20).</span>
+  <span><b>●</b> The usual partial Mantel test calls prime-broker borrowing significant (p = 0.001), but it raised false alarms 38% of the time on random-walk predictors.</span>
+</div>
+
+<section class="tldr">
+<h2>The short version</h2>
+<ul>
+<li><b>Build progress first.</b> See the <a href="index.html#production">research-to-production tracker</a>. All picked methods have finished every build-plan step they can: codyn (<a href="https://github.com/jgridifier/research-lab/issues/52">#52</a>), Lovell (<a href="https://github.com/jgridifier/research-lab/issues/53">#53</a>), DenseLines (<a href="https://github.com/jgridifier/research-lab/issues/56">#56</a>) and pim (<a href="https://github.com/jgridifier/research-lab/issues/63">#63</a>) are at the agent-ready finish line (latest CI on main green for codynfast, proprlite, denselines and pimfast). ebnm (<a href="https://github.com/jgridifier/research-lab/issues/55">#55</a>, ticket <a href="https://github.com/jgridifier/research-lab/issues/94">#94</a>) step 4 stays blocked on your call about the null-test size below 500 programs. No new steps today; nothing promoted or published to PyPI.</li>
+<li><b>Generalized dissimilarity modelling (GDM)</b> &middot; community ecology (beta diversity) &middot; Q1.4 &middot; <span class="verdict interesting">interesting</span> &middot; home field: well established; inference under pair dependence is the weak spot &middot; exotic-transfer. Top-pick avenue: Math (a calibrated time-series null for GDM importance).</li>
+</ul>
+</section>
+
+<section id="gdm">
+<div class="card teal"><div class="card-top"><span class="tag teal">Method · Q1</span><span class="verdict interesting">interesting</span></div>
+<h3><a href="m/gdm.html">Generalized dissimilarity modelling (GDM): research card &rarr;</a></h3>
+<p>On the card: the usual partial-Mantel view next to GDM's I-splines; the home-field reproduction (gdm README southwest example matched exactly); drop-one importance with site-permutation and circular-shift nulls; threshold scan; half-sample and rolling windows; partial Mantel and matrix regression; a walk-forward against naive, OLS, ARDL(1,1) and SARIMAX(1,0,0)+X; and a 200-series null-size study.</p>
+<figure><img src="fig/2026-12-07/gdm_isplines.png" alt="GDM I-spline transforms for time, reverse-repo borrowing, prime-broker borrowing, fails and the DVP rate"></figure>
+<p class="found-via"><strong>Found via</strong> &middot; web search 2026-12-07 about 2:20 PM ET &rarr; <a href="https://search.r-project.org/CRAN/refmans/gdm/html/gdm.html">gdm reference manual</a>; <a href="https://cran.r-project.org/package=gdm">gdm on CRAN</a> (1.6.0-7; 1,320 downloads last month); <a href="https://github.com/fitzLab-AL/gdm">fitzLab-AL/gdm</a> (40 stars). Novelty: exotic-transfer; no finance use found.</p>
+<p><b>Data.</b> Real public aggregates: OFR repo volumes in 9 venue &times; tenor segments, SEC Form PF tab 8.27 monthly borrowings, NY Fed PD financing fails, OFR DVP overnight rate; monthly 2018-05 to 2025-12 (92 months, 4,186 pairs).</p>
+<div class="table-wrap"><table>
+<tr><th>Test (computed)</th><th>Usual tool</th><th>GDM</th></tr>
+<tr><td>Does prime-broker borrowing move the mix?</td><td>partial Mantel r = 0.28, p = 0.001; matrix regression naive p = 0.0018</td><td>0.20 points, shift p = 0.20 (not promising)</td></tr>
+<tr><td>Reverse-repo borrowing</td><td>&mdash;</td><td>2.85 points, shift p = 0.005 (pre-stated bar met; null runs hot)</td></tr>
+<tr><td>False alarms at 5% on a no-link random walk</td><td>site permutation 38%</td><td>circular shift 13% (a miss: not calibrated)</td></tr>
+<tr><td>Where along the gradient</td><td>one slope</td><td>rate spline flat; reverse repo steady; prime broker's small rise at $2.4&ndash;3.3tn</td></tr>
+<tr><td>Stability</td><td>&mdash;</td><td>reverse repo leads in both halves (44% / 82% explained); 5 of 10 rolling windows failed to fit</td></tr>
+<tr><td>Walk-forward RMSE, 12-month turnover (&times;1000)</td><td>OLS 12.39, SARIMAX 12.49, ARDL 13.15</td><td>14.07 (a miss; 9 of 48 fits failed)</td></tr>
+</table></div>
+<p class="small">Pre-registration: <a href="https://github.com/jgridifier/research-lab/blob/main/docs/methods-scout/runs/2026-12-07/PREREG.md">runs/2026-12-07/PREREG.md</a> (pushed before any run). Code and JSON: <a href="https://github.com/jgridifier/research-lab/tree/main/docs/methods-scout/runs/2026-12-07">runs/2026-12-07</a>.</p>
+<aside class="scout-respond" data-issue="122" data-slug="gdm">
+  <span class="scout-chip status-proposed">Proposed</span>
+  <a class="scout-respond-btn" href="https://github.com/jgridifier/research-lab/issues/122">Respond on GitHub</a>
+  <p class="scout-respond-hint">👍 go ahead · 👎 drop · or just comment what you think</p>
+</aside>
+</div>
+</section>
+
+<section>
+<div class="card"><div class="card-top"><span class="tag">Notes</span></div>
+<ul>
+<li><b>Question rotation.</b> Recent days hit Q2 (12-06), Q1 (12-01) and Q3 (11-30). Q1.4 (tenor and venue mix) had only one earlier run (11-15 seriation), so it was picked over the lead/lag sub-questions that most Q1 runs have covered.</li>
+<li><b>Jared's comments since yesterday.</b> None on any scout or engineering issue, or on PR #114. No reactions. Nothing to act on.</li>
+<li><b>Deviations, labelled.</b> A smoke test fitted the pre-registered A1 model once before the full script. The first full run stopped when gdm returned no model in a walk-forward window; it was re-run with the same seeds after recording failures as missing. The scoring rule for failed GDM fits in the walk-forward was not pre-stated (primary: the 39 common months). The first timing was redone because of a lazy-evaluation bug.</li>
+<li><b>Watchlist</b> (not run): bbgdm (Bayesian-bootstrap GDM), spGDMM, betaStability, multi-site GDM (zeta diversity), the pseudo-R² site-block resampling test. See <a href="https://github.com/jgridifier/research-lab/blob/main/docs/methods-scout/watchlist.md">watchlist.md</a>.</li>
+<li><b>Data Jared would need to supply.</b> Nothing new for Q1.4: all inputs are public. Per-firm prime-brokerage balances stay unavailable by design.</li>
+</ul>
+</div>
+</section>
+</main></body></html>

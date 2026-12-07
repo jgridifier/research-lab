@@ -1,7 +1,7 @@
 {
   "version": 1,
   "repo": "jgridifier/research-lab",
-  "updated_at": "2026-12-06T19:55:00Z",
+  "updated_at": "2026-12-07T19:50:00Z",
   "issues": {
     "46": {
       "issue": 46,
@@ -1261,6 +1261,26 @@
       ],
       "last_processed_at": "2026-12-06T19:55:00Z",
       "notes": "DD-SIMCA research card built 2026-12-06 (SYNTHETIC mocks, Q2.2).",
+      "history": []
+    },
+    "122": {
+      "issue": 122,
+      "slug": "gdm",
+      "method": "Generalized dissimilarity modelling (GDM)",
+      "scout_date": "2026-12-07",
+      "page": "2026-12-07.html",
+      "page_anchor": "#gdm",
+      "question": "Q1",
+      "status": "proposed",
+      "top_pick": "math",
+      "labels": [
+        "scout",
+        "scout:Q1",
+        "status:proposed",
+        "pick:math"
+      ],
+      "last_processed_at": "2026-12-07T19:33:18Z",
+      "notes": "GDM research card built 2026-12-07 (real public aggregates, Q1.4).",
       "history": []
     }
   }

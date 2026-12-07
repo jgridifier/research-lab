@@ -1,0 +1,11 @@
+{
+  "n92": 0.01,
+  "pairs92": 4186,
+  "n500": 0.317,
+  "pairs500": 124750,
+  "format_s500": 0.299,
+  "n1000": 1.584,
+  "pairs1000": 499500,
+  "format_s1000": 1.354,
+  "note": "median of 3 elapsed seconds, single thread, gdm 1.6.0-7"
+}
