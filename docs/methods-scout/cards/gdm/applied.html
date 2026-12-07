@@ -1,0 +1,48 @@
+<h4>Who plays what</h4>
+<div class="table-wrap"><table>
+<tr><th>Ecology</th><th>Our data (Q1.4)</th></tr>
+<tr><td>site</td><td>a month (2018-05 … 2025-12)</td></tr>
+<tr><td>species and abundances</td><td>9 repo segments: DVP, GCF, tri-party × overnight / ≤30d / >30d; monthly mean volumes turned into shares</td></tr>
+<tr><td>beta diversity (Bray–Curtis)</td><td>how different two months' venue × tenor mixes are</td></tr>
+<tr><td>environmental gradients</td><td>Form PF prime-broker and reverse-repo borrowing (log), PD financing fails (log), DVP overnight rate</td></tr>
+<tr><td>geographic distance</td><td>months apart (absorbs slow drift)</td></tr>
+<tr><td>I-spline of temperature</td><td>"where along borrowing levels does the mix turn over?"</td></tr>
+</table></div>
+<h4>Inputs and preprocessing</h4>
+<ul>
+<li>OFR U.S. Repo Markets Data Release (lab copy, last vintage wins): DVP and GCF outstanding, tri-party (TRIV1) transaction volume, by tenor, monthly means. The table is the one built for the 11-15 seriation run (<code>runs/2026-11-15/kairos/mix_monthly.csv</code>). Known break: OFR's ≤30d bucket changed on 2025-08-14 (LE30, then B27 + B830).</li>
+<li>SEC Form PF private-fund statistics, tab 8.27 (borrowings by creditor type), monthly values at their reference month, not their publication date. NY Fed PDFTD-USTET financing fails, monthly mean of weekly values. OFR DVP overnight average rate.</li>
+<li>Window 2018-05 to 2025-12, 92 months, no gaps and no interpolation. OFR data after 2026-06-30 are preliminary and not used. Form PF ends 2025-12.</li>
+</ul>
+<h4>What we ran</h4>
+<ol>
+<li>Pre-registered the analyses and pass bars, and pushed the file before any fit (one smoke test fitted the same A1 model once; see the run README).</li>
+<li>Reproduced the gdm README southwest example.</li>
+<li>Fitted the full GDM, dropped each gradient in turn, and tested both borrowing series against a site permutation and a circular-shift null (199 each).</li>
+<li>Scanned the fitted I-splines for thresholds, refitted on each half and on rolling 36-month windows.</li>
+<li>Ran a partial Mantel test and a linear matrix regression with site-permutation, shift and naive p-values.</li>
+<li>Walk-forward on 12-month mix turnover against naive, OLS, ARDL(1,1) and SARIMAX(1,0,0)+X.</li>
+<li>Size study: 200 random-walk predictors with no link, through both nulls.</li>
+</ol>
+<h4>How to read the main chart</h4>
+<div class="callouts">
+<p><b>1.</b> Each panel is one gradient. The x-axis is the gradient in its own units (log axes for borrowing and fails); the y-axis is its contribution to predicted turnover (link scale).</p>
+<p><b>2.</b> The height a curve gains between two x values is the turnover the model expects between two months that differ only on that gradient. The total height is the coefficient sum in the panel title.</p>
+<p><b>3.</b> A steep stretch means the mix changes fast there; a flat stretch means differences in that range don't matter. The DVP rate panel is flat everywhere.</p>
+<p><b>4.</b> The shaded band on the prime-broker panel is the 30%-wide stretch holding 78% of its rise. It is small in absolute terms.</p>
+</div>
+<div class="plain"><b>What it means for a decision-maker.</b> Since 2018 the repo market has moved steadily from term DVP and tri-party overnight toward overnight and short-term DVP, mostly with the passage of time. Beyond that drift, the months when hedge funds borrowed more through reverse repo (Form PF) are the months with a more different venue-and-tenor mix. Prime-broker borrowing adds almost nothing once that is known, and neither does the level of rates. The usual statistical test would have told you the opposite about prime-broker borrowing, and that test turned out to raise false alarms more than a third of the time on data like this.</div>
+<h4>Where it breaks</h4>
+<ul>
+<li>Inference: neither null is calibrated for trending monthly predictors (38% and 13% false positives at 5%).</li>
+<li>Fitting: gdm returned no model in 5 of 10 rolling windows and 9 of 48 walk-forward windows (not diagnosed).</li>
+<li>Time and the borrowing series all trend up, so the split between "time" and "reverse repo" depends on how well the geographic term captures drift.</li>
+<li>Absolute differences have no sign. GDM says the mix differs when reverse-repo borrowing differs, not in which direction it moves.</li>
+<li>Walk-forward it is no better than OLS, ARDL or SARIMAX.</li>
+</ul>
+<h4>What we'd do next</h4>
+<ul>
+<li>A calibrated time-series null (top pick): shift increments, not levels, and add IAAFT surrogates. Re-test reverse repo against it.</li>
+<li>Sign the effect: regress the dominant log-ratio balance (DVP overnight vs tri-party overnight) on reverse-repo borrowing growth.</li>
+<li>Add collateral mix (Treasury, agency, other) as extra "species" (Q1.4 also asks about collateral).</li>
+</ul>

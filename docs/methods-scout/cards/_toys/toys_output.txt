@@ -126,3 +126,13 @@ Nh = Nq = 1 -> extreme cut F* = chi2_0.95(2) = -2 ln 0.05 = 5.991 ; outlier cut 
   off-pattern (vendor-like): h/h0 = 0.2, q/q0 = 6.0 -> F = 6.2 -> reject ; larger part: orthogonal (q)
 20 members' q: q0 = 1.15 , Nq = round(2 q0^2 / var) = 11 ; 95% cut on raw q ~ q0 chi2_0.95(Nq)/Nq = 2.06 (Wilson-Hilferty)
 add 4 extreme members (q = 9, 10, 12, 14): q0 = 2.833 , Nq = 1 ; cut on raw q ~ 10.62 -> a q = 3.0 program is now accepted (masking)
+== GDM (2026-12-07): generalized dissimilarity model on a 3-site toy
+Bray-Curtis of shares (0.6,0.3,0.1) vs (0.4,0.4,0.2) = 0.2
+  pair AB: |dx| = 1, eta = b + |f(x_i) - f(x_j)| = 0.15, predicted d = 1 - exp(-eta) = 0.139
+  pair BC: |dx| = 1, eta = b + |f(x_i) - f(x_j)| = 0.55, predicted d = 1 - exp(-eta) = 0.423
+  pair AC: |dx| = 2, eta = b + |f(x_i) - f(x_j)| = 0.65, predicted d = 1 - exp(-eta) = 0.478
+  same |dx| = 1 for AB and BC, but turnover differs (0.139 vs 0.423): the rate f'(x) changes along the gradient; a Mantel/linear fit forces one slope
+n = 92 months -> 4186 month pairs; with a site effect u (Var 1) and pair noise e (Var 1), Var(mean pair d) = 0.04372 vs 0.000239 if pairs were independent
+  simulated Var(mean pair d) over 4,000 draws = 0.04473
+trending series 0..11, circularly shifted by 4: [8, 9, 10, 11, 0, 1, 2, 3, 4, 5, 6, 7] -> one jump of -11 where every other step is +1
+  for a random walk the wrap jump is (first - last) value, sd = sqrt(n - 1) steps = 9.54 steps at n = 92

@@ -1,0 +1,254 @@
+{
+ "issue": 122,
+ "name": "Generalized dissimilarity modelling (GDM)",
+ "title": "Which funding gradients move the repo venue-and-tenor mix?",
+ "field": "community ecology and biogeography (beta diversity; Ferrier, Mokany, Fitzpatrick; gdm R package)",
+ "what": "Ecology's turnover model: pairwise mix dissimilarity as a saturating sum of monotone I-spline distances along each gradient, plus geography (here: time).",
+ "verdict": "Interesting",
+ "grade": "well established in community ecology; inference under site-pair dependence is the known weak spot",
+ "pick_eff": "M",
+ "pick_line": "A calibrated time-series null for GDM importance: increment-shift and IAAFT surrogates, so monthly sites stop inflating significance.",
+ "data": "Real public aggregates: OFR repo venue × tenor volumes, SEC Form PF tab 8.27, NY Fed fails; monthly 2018-05 to 2025-12",
+ "one": "Reverse-repo borrowing, not prime-broker borrowing, tracks the repo mix; the usual Mantel test is badly oversized here.",
+ "picture": {
+  "type": "images",
+  "la": "Usual view: partial Mantel says prime-broker borrowing matters (r = 0.28, site-permutation p = 0.001)",
+  "a": "../fig/2026-12-07/gdm_std_mantel.png",
+  "lb": "GDM I-splines: time and reverse-repo borrowing carry the turnover; prime-broker adds 0.2 points, the DVP rate none",
+  "b": "../fig/2026-12-07/gdm_isplines.png"
+ },
+ "findings": [
+  {
+   "h": "Once time is in, Form PF reverse-repo borrowing tracks the mix; prime-broker borrowing barely does.",
+   "t": "GDM on 92 months (4,186 month pairs) explains 83.0% of the deviance in Bray–Curtis mix dissimilarity. Deviance explained lost when each predictor is dropped: time 8.91 points, reverse-repo borrowing 2.85, prime-broker borrowing 0.20, fails 0.15, DVP overnight rate 0.0000. Circular-shift null (199 draws): reverse repo p = 0.005 (null 95th percentile 1.05 points); prime broker p = 0.20.",
+   "note": "Pre-stated bar (≥ 2 points and shift p ≤ 0.05) met for reverse repo, not for prime broker. The size check below shows the shift null runs hot (13%), so treat this as suggestive, not settled. Computed.",
+   "chart": {
+    "type": "hbars",
+    "title": "Deviance explained lost when dropped (points)",
+    "max": 10,
+    "rows": [
+     [
+      "time (months apart)",
+      8.91,
+      "muted",
+      "8.9"
+     ],
+     [
+      "Form PF reverse-repo borrowing",
+      2.85,
+      "teal",
+      "2.85 · p 0.005"
+     ],
+     [
+      "Form PF prime-broker borrowing",
+      0.2,
+      "amber",
+      "0.20 · p 0.20"
+     ],
+     [
+      "PD financing fails",
+      0.15,
+      "muted",
+      "0.15"
+     ],
+     [
+      "DVP overnight rate",
+      0,
+      "muted",
+      "0.00"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "The usual test calls prime-broker borrowing significant, and that test is badly oversized on monthly data.",
+   "t": "Partial Mantel of mix dissimilarity on |Δ log prime-broker borrowing| given months apart: r = 0.284, site-permutation p = 0.001, but p = 0.063 under a circular shift. Linear matrix regression with all predictors: prime-broker coefficient t = 3.12 (naive p = 0.0018), site-permutation p = 0.07, shift p = 0.44. Size check: on 200 random-walk 'prime-broker' series with no link to the mix (step sd 0.0563, as observed), the site permutation rejected at 5% in 38% of runs and the circular shift in 13%.",
+   "note": "Pre-stated: site permutation anti-conservative (> 10%): yes. Shift null calibrated (2–8%): no, a miss. Neither null is safe for trending monthly predictors, and the 'significant' Mantel result is not evidence. Computed.",
+   "miss": true,
+   "chart": {
+    "type": "hbars",
+    "title": "False-positive rate at 5% on a no-link predictor (%)",
+    "max": 45,
+    "ref": [
+     5,
+     "nominal 5%"
+    ],
+    "rows": [
+     [
+      "Site permutation (Mantel / gdm.varImp logic)",
+      38.0,
+      "amber",
+      "38%"
+     ],
+     [
+      "Circular shift of the predictor",
+      13.0,
+      "amber",
+      "13%"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "What a linear tool can't show: where along each gradient the mix turns over.",
+   "t": "The rate I-spline is flat: once time is in, the 2022–23 move from near zero to 5% adds no turnover (0.0000 points). Reverse-repo borrowing turns the mix over steadily across $0.86–3.38tn; no 30%-wide stretch of its range holds more than 35% of its rise. Prime-broker borrowing's small effect sits at the top: 78% of its rise falls between $2.36tn and $3.31tn (2024–25 levels), which meets the pre-stated threshold rule.",
+   "note": "The prime-broker 'threshold' is the shape of a weak term (0.2 points, shift p 0.20), so it is a description, not a finding. A Mantel or matrix regression gives one slope per gradient and cannot show either shape. Computed.",
+   "chart": {
+    "type": "hbars",
+    "title": "Most turnover in any 30%-wide stretch of the range (%)",
+    "max": 100,
+    "ref": [
+     60,
+     "threshold rule"
+    ],
+    "rows": [
+     [
+      "Prime-broker borrowing (top of range)",
+      78.2,
+      "amber",
+      "78%"
+     ],
+     [
+      "Reverse-repo borrowing",
+      35.3,
+      "teal",
+      "35%"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "The reverse-repo lead holds in both halves, but GDM often fails to fit on short windows.",
+   "t": "2018-05..2021-12: 44.2% explained; 2022-01..2025-12: 82.0%. Reverse-repo borrowing is the top non-time predictor by coefficient sum in both halves (0.022 vs prime broker 0.017; 0.036 vs 0.020). In rolling 36-month windows, gdm returned no model (all coefficients zero) in 5 of 10 windows.",
+   "note": "Pre-stated stability rule met. The failures were not diagnosed today. A user would see a warning and a NULL model, and an automated pipeline would silently drop the window. Computed.",
+   "chart": {
+    "type": "hbars",
+    "title": "Deviance explained, rolling 36-month windows (%)",
+    "max": 100,
+    "rows": [
+     [
+      "2018-05..2021-04",
+      42.5446626600708,
+      "teal",
+      "43%"
+     ],
+     [
+      "2018-11..2021-10",
+      40.2608421520526,
+      "teal",
+      "40%"
+     ],
+     [
+      "2019-05..2022-04",
+      27.0673840873272,
+      "teal",
+      "27%"
+     ],
+     [
+      "2019-11..2022-10",
+      0,
+      "amber",
+      "fit failed"
+     ],
+     [
+      "2020-05..2023-04",
+      0,
+      "amber",
+      "fit failed"
+     ],
+     [
+      "2020-11..2023-10",
+      0,
+      "amber",
+      "fit failed"
+     ],
+     [
+      "2021-05..2024-04",
+      0,
+      "amber",
+      "fit failed"
+     ],
+     [
+      "2021-11..2024-10",
+      79.6829618218741,
+      "teal",
+      "80%"
+     ],
+     [
+      "2022-05..2025-04",
+      0,
+      "amber",
+      "fit failed"
+     ],
+     [
+      "2022-11..2025-10",
+      79.1689561568662,
+      "teal",
+      "79%"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Walk-forward, it does not beat OLS, ARDL or SARIMAX on 12-month mix turnover.",
+   "miss": true,
+   "t": "Target: Bray–Curtis between month t and t−12. Test 2022-01..2025-12, expanding window, contemporaneous predictors (conditional, not real-time: Form PF publishes with a lag). On the 39 months where GDM fitted, RMSE: OLS 0.01239, SARIMAX(1,0,0)+X 0.01249, ARDL(1,1) 0.01315, GDM 0.01407, naive 0.01418. GDM failed in 9 of 48 training windows (those ending 2022-05 to 2023-01).",
+   "note": "Pre-stated bar (GDM ≤ 0.90× the best standard model) not met: 1.14×. With failures filled by the training mean, GDM's RMSE on all 48 months is 0.01487 vs OLS 0.01361. A structure tool, not a forecaster. Computed.",
+   "chart": {
+    "type": "hbars",
+    "title": "Walk-forward RMSE ×1000 (39 common months)",
+    "max": 16,
+    "rows": [
+     [
+      "OLS",
+      12.385233817971573,
+      "muted",
+      "12.39"
+     ],
+     [
+      "SARIMAX(1,0,0)+X",
+      12.49042834296166,
+      "muted",
+      "12.49"
+     ],
+     [
+      "ARDL(1,1)",
+      13.151091679427122,
+      "muted",
+      "13.15"
+     ],
+     [
+      "GDM",
+      14.073157854728334,
+      "amber",
+      "14.07"
+     ],
+     [
+      "naive (last value)",
+      14.180849593405629,
+      "muted",
+      "14.18"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "The home-field example reproduces exactly, and fits are fast.",
+   "t": "gdm 1.6.0-7 README southwest example (plants, 4,371 site pairs, geo = TRUE): deviance explained 80.208% (README 80.208), intercept 0.277 (0.277), bio19 coefficient sum 1.809 (1.809). One fit: 0.01 s at our 4,186 pairs, 0.32 s at 124,750 pairs and 1.58 s at 499,500 (single thread; building the pair table at 1,000 sites adds 1.35 s). The 200-series size study (80,000 fits) took 276 s on 8 cores.",
+   "note": "Reproduction pass. Computed.",
+   "chart": {
+    "type": "hbars",
+    "title": "southwest example: values matched, of 3",
+    "max": 3,
+    "rows": [
+     [
+      "deviance explained, intercept, bio19 sum",
+      3,
+      "teal",
+      "3/3"
+     ]
+    ]
+   }
+  }
+ ]
+}

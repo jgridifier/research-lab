@@ -1000,7 +1000,33 @@ Noise-floor ledger for Q2.3: per program, the XD posterior probability that the 
 
 **Relabel suggestions for Q2.2.** Pitch: run every label's model on every program and report "rejected by its stated label, accepted by X", with the reason. Math: d_iℓ = 1[F_iℓ ≤ χ²_{1−α}(N_fℓ)]; suggest the accepting label with the smallest F_iℓ/χ²_{1−α}(N_fℓ); "accepted by none" is its own answer. Why: today's flags say "not people", while Q2.2 asks what the program is instead; the mocks hold the true labels. Prior work: Rodionova, Titova & Pomerantsev (2016), *TrAC* 78:17–22, which cross-applies class models to named alternative classes (read); none found for budget or text labels. **Test:** among flagged programs, agreement of the suggested label with the planted true label ≥ 2× a label-shuffle null (999) on both mocks; "accepted by none" reported separately. Null: shuffled labels.
 
+## Generalized dissimilarity modelling (GDM; community ecology)
+
+*2026-12-07 scheduled scout, aimed at Q1.4 (real public aggregates). Grounded in [2026-12-07](2026-12-07.html#gdm); card [m/gdm.html](m/gdm.html); issue [#122](https://github.com/jgridifier/research-lab/issues/122). Home-field verdict: well established; inference under site-pair dependence is the known weak spot. Interesting.*
+
+**Found via.** Web search 2026-12-07 about 2:20 PM ET → [gdm reference manual](https://search.r-project.org/CRAN/refmans/gdm/html/gdm.html); [gdm on CRAN](https://cran.r-project.org/package=gdm).
+
+### 1 · Engineering (effort M)
+
+**A batched GDM engine with cheap nulls that never silently returns nothing.** Pitch: precompute the pair × I-spline difference design once, so a null draw rebuilds one predictor's block and warm-starts NNLS, and degenerate windows return a labelled zero-turnover fit, not NULL. Math: X has columns |I_pk(x_pi) − I_pk(x_pj)| over n(n−1)/2 pairs; IRLS with an active-set NNLS inner step; only one 3-column block changes per draw; stream pair blocks in Rust/Numba. Why: gdm returned NULL in 14 windows today, and the size study needed 80,000 fits. Closest prior: gdm 1.6.0-7 (one fit per call; gdm.varImp refits per permutation) and bbgdm (Woolley et al. 2017); no batched-null engine found (not a dedicated search). Test (pre-stated): parity ≤ 1e-6 with gdm on southwest and today's panel; 199-draw null at 1,000 sites < 60 s on 4 vCPU; a fit or labelled zero-turnover result on all 14 failing windows. Null: gdm as oracle.
+
+### 2 · Math (top pick, effort M)
+
+**A calibrated time-series null for GDM importance.** Pitch: when sites are consecutive months, replace the tested gradient with surrogates that keep its time-series structure (circular shift of increments, then re-integrate; or IAAFT) and verify size. Math: T_p = DE_full − DE_−p; x*_p = x_p1 + Σ_{s≤t} Δx_p,π_k(s), removing the level wrap jump (sd √(n−1) steps); max-T over gradients for family-wise control. Why: today's reverse-repo result (2.85 points, shift p = 0.005) can't be trusted while the level shift rejects 13% and site permutation 38% on random walks; every distance-based test on monthly data in the lab shares the problem. Closest prior: Martínez-Santalla et al. 2022 (site-block resampling; abstract read), Woolley et al. 2017 (Bayesian bootstrap; abstract read), Schreiber & Schmitz 1996 PRL 77:635–638 (IAAFT; record verified, not read). Test (pre-stated): n = 92, 500 reps per cell, size of the 5% test in [0.02, 0.08] for random-walk and AR(1) φ = 0.9 predictors under both surrogates; power ≥ 0.80 at a planted 2-point effect; then re-test reverse repo once. Null: today's A4 design.
+
+### 3 · New use on our data (effort S)
+
+**Q3: does payout-mix turnover between banks kink at the SCB floor?** Pitch: banks as sites within each stress-test year, payout parts (dividends, net buybacks, retained) as the community, stress drawdown / SA pre-tax income / size as gradients; the 2.5% floor predicts a flat drawdown spline below 2.5 points. Math: Bray–Curtis of parts; within-year pairs only; knot at 2.5; statistic = share of the drawdown spline's rise above 2.5; null: within-year drawdown shuffle (999). Why: the 11-30 balance regressions are linear and found only a weak channel effect (t −1.77). Closest prior: our 11-30 CoDa card; no GDM use on bank payouts found (one search). Test (pre-stated): ≥ 70% of the rise above 2.5 at shuffle p ≤ 0.05, robust to dropping 2020; descriptive only, no Y-9C forecasts.
+
 ## Citations used (verified)
+
+- Ferrier, S., Manion, G., Elith, J. & Richardson, K. (2007). Using generalized dissimilarity modelling to analyse and predict patterns of beta diversity in regional biodiversity assessment. *Diversity and Distributions* 13:252–264. doi:10.1111/j.1472-4642.2007.00341.x (abstract read 2026-12-07).
+- Mokany, K., Ware, C., Woolley, S. N. C., Ferrier, S. & Fitzpatrick, M. C. (2022). A working guide to harnessing generalized dissimilarity modelling for biodiversity analysis and conservation assessment. *Global Ecology and Biogeography* 31:802–821. doi:10.1111/geb.13459 (abstract and section 1.1 read 2026-12-07).
+- Woolley, S. N. C., Foster, S. D., O'Hara, T. D., Wintle, B. A. & Dunstan, P. K. (2017). Characterising uncertainty in generalised dissimilarity models. *Methods in Ecology and Evolution* 8:985–995. doi:10.1111/2041-210X.12710 (abstract read 2026-12-07).
+- White, P. A., Frye, H. A., Slingsby, J. A., Silander, J. A. & Gelfand, A. E. (2023). Generative spatial generalized dissimilarity mixed modelling (spGDMM). *Methods in Ecology and Evolution* 15:214–226. doi:10.1111/2041-210x.14259 (abstract read 2026-12-07).
+- Martínez-Santalla, S., Martín-Devasa, R., Gómez-Rodríguez, C., Crujeiras, R. M. & Baselga, A. (2022). Assessing the nonlinear decay of community similarity: permutation and site-block resampling significance tests. *Journal of Biogeography* 49:968–978. doi:10.1111/jbi.14351 (abstract read 2026-12-07).
+- Schreiber, T. & Schmitz, A. (1996). Improved surrogate data for nonlinearity tests. *Physical Review Letters* 77:635–638. doi:10.1103/PhysRevLett.77.635 (bibliographic record verified via Crossref 2026-12-07; not read).
+- gdm 1.6.0-7 (CRAN, 2025-05-08, GPL ≥ 3), Fitzpatrick et al.; README southwest example reproduced 2026-12-07.
 
 - Rodionova, O. Ye., Oliveri, P. & Pomerantsev, A. L. (2016). Rigorous and compliant approaches to one-class classification. *Chemometrics and Intelligent Laboratory Systems* 159:89–96. doi:10.1016/j.chemolab.2016.10.002 (full text read 2026-12-06).
 - Rodionova, O. Ye., Titova, A. V. & Pomerantsev, A. L. (2016). Discriminant analysis is an inappropriate method of authentication. *Trends in Analytical Chemistry* 78:17–22. doi:10.1016/j.trac.2016.01.010 (full text read 2026-12-06).
