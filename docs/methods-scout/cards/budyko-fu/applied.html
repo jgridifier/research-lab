@@ -1,0 +1,56 @@
+<h4>Who plays what</h4>
+<div class="table-wrap"><table>
+<tr><th>Hydrology</th><th>Q3</th><th>Fit of the analogy</th></tr>
+<tr><td>catchment</td><td>a bank holding company (39 firms)</td><td>good</td></tr>
+<tr><td>precipitation \(P\)</td><td>net income in the payout year</td><td>good; 22 rows dropped for NI ≤ 0 or missing fields, 13 more for \(ygood; years with \(P\le0\) dropped (13 of 342 after filters, plus 22 earlier)gt;3\) or \(\varphigood; years with \(P\le0\) dropped (13 of 342 after filters, plus 22 earlier)gt;20\)</td></tr>
+<tr><td>potential evaporation \(E_0\)</td><td>stressed headroom above the 4.5% post-stress CET1 floor</td><td>partial: not exogenous (planned or standardized capital actions are inside the projection)</td></tr>
+<tr><td>actual evaporation \(E\)</td><td>dividends + gross buybacks</td><td>good</td></tr>
+<tr><td>storage change</td><td>capital drawn down or built up</td><td>ignored by the curve; matters in single years (14% pay above earnings)</td></tr>
+<tr><td>"direct human impact"</td><td>the 2020Q3–2021Q2 payout restrictions; the 2020 SCB regime</td><td>tested (A5) and failed</td></tr>
+</table></div>
+
+<h4>Inputs and preprocessing</h4>
+<ul>
+<li>The lab's verified Q3 panel (<code>runs/2026-11-29-build/pim/q3_pim_panel.csv</code>, rebuilt from the Fed DFAST public results CSV 2013–2026, FFIEC Y-9C HI-A and the Large Bank Capital Requirements PDFs) plus the Y-9C payout file (box copy <code>/workspace/ms-1114/q3/y9c_payouts.csv</code>, 2012–2025) for lags and next-year payouts. All public.</li>
+<li>Exercise years 2013–2025, payouts in the calendar year of the exercise. Kept: NI &gt; 0, RWA and SA minimum CET1 present, \(y\le3\), \(\varphi\le20\): 329 firm-years, 39 firms (from 364 rows).</li>
+<li>No interpolation. One firm-year has zero headroom (\(\varphi=0\)).</li>
+</ul>
+
+<h4>What we ran</h4>
+<ol>
+<li>Pre-registration written before any fit (<code>runs/2026-12-08/PREREG.md</code>; pushed after the run, noted there).</li>
+<li>Reproduced the budykoR README example exactly (Fu \(\omega\) 2.05, MAE 0.0698, R² 0.6139) and matched budykoR to our Python fit on its test data (2.001006 both) and on our panel (1.47702 both).</li>
+<li>A1: pooled Fu fit, regime slopes, and the implied response to a 1-point SCB rise, against OLS.</li>
+<li>A2: Wang–Hejazi split of the 2014–19 → 2021–25 change for 24 firms in both eras, against an OLS era dummy.</li>
+<li>A3: walk-forward by test year 2016–2025 (242 firm-years) against climatology, OLS, ARDL(1,0) and SARIMAX(1,0,0)+exog.</li>
+<li>A4: within-year permutation and per-firm circular-shift nulls (999 each).</li>
+<li>A5: \(\omega\) by exercise year, leave-one-year-out, and the pre-stated 2020 restriction test. A6: same-year vs next-year timing.</li>
+<li>Post-hoc (labelled): long-term firm means; SCB-era spot headroom; the "retention gap" \(1-y/\min(1,\varphi)\).</li>
+</ol>
+
+<div class="callouts"><b>How to read the Budyko-space chart</b>
+<ol>
+<li>x-axis (log): headroom per dollar of earnings. Left of 1, headroom is the tighter limit; right of 1, earnings are.</li>
+<li>y-axis: payout per dollar of earnings.</li>
+<li>Dashed line: the two limits. A bank on the line pays everything it is allowed or everything it earns.</li>
+<li>Green curve: Fu's curve with the fitted \(\omega=1.48\). Dots: firm-years, coloured by era.</li>
+<li>Pattern: nearly all dots sit right of 1 and well below the dashed line. Banks are not at either limit; dots above 1.0 are years paid partly from capital.</li>
+</ol></div>
+
+<div class="plain"><b>What it means for a decision-maker.</b> In 97 of every 100 bank-years since 2013, the stress-test headroom was not the binding limit on payouts: banks had roughly three times their annual earnings in room and still kept about 40% of what they could have paid. That is why a straight regression finds no link between headroom and payouts. The link likely exists only for the few banks that are actually tight, and there are too few of those (11 bank-years) to measure it well. This is descriptive; it says nothing about how a bank should set its dividend.</div>
+
+<h4>Where it breaks</h4>
+<ul>
+<li>The curve itself fits worse than a flat average (R² −0.03 annual, −0.17 on long-term firm means). The banks' "landscape" (payout policy) dominates the two limits.</li>
+<li>Headroom is endogenous: projections embed planned (pre-2020) or standardized (post-2020) capital actions.</li>
+<li>Only 11 headroom-limited firm-years; the steep slope there has no usable bootstrap interval.</li>
+<li>The decomposition assumes each bank keeps its \(\omega\) between eras, which is the trajectory conjecture Reaver et al. (2022) reject for catchments. \(\omega\) by year ranged 1.32–2.90 within 2014–2019 alone.</li>
+<li>No G-SIB surcharge in the panel, so SCB-era headroom is overstated for the largest banks.</li>
+</ul>
+
+<h4>What we'd do next</h4>
+<ul>
+<li>Add a capital-storage term and firm-level \(\omega\) with shrinkage (the Math avenue), then re-test whether the curve beats a flat mean out of sample.</li>
+<li>Add G-SIB surcharges from the Large Bank Capital Requirements PDFs so the SCB-era headroom is the real binding requirement, which should move more banks left of 1.</li>
+<li>Test the trajectory conjecture directly on banks before trusting any along-curve attribution (New use avenue).</li>
+</ul>

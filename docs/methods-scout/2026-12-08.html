@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methods scout · 2026-12-08 · research-lab</title>
+<meta name="description" content="Methods scout 2026-12-08, aimed at Q3: the Budyko supply/demand curve from catchment hydrology applied to stress-test headroom, earnings and bank payouts; 97% of bank-years are earnings-limited, so the stress headroom rarely binds.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/brief.css">
+<link rel="stylesheet" href="feedback.css">
+<!-- Methods Scout home-screen / PWA tags. Paste into <head> of every methods-scout page.
+     Paths are root-absolute so they resolve under https://jgridifier.github.io/research-lab/. -->
+<link rel="apple-touch-icon" sizes="180x180" href="/research-lab/methods-scout/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/research-lab/methods-scout/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/research-lab/methods-scout/icons/icon-192.png">
+<link rel="manifest" href="/research-lab/methods-scout/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Methods Scout">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0F2A23">
+</head>
+<body><main>
+<header class="mast">
+  <div class="date">Tuesday · December 8, 2026 · scheduled edition · aimed at Q3 · exotic · real public data</div>
+  <h1>Methods scout</h1>
+  <p class="dek">Picked methods are in build, so today scouts one new method. From catchment hydrology: the <em>Budyko curve</em>, which says evaporation is capped by the water supply and by the energy available, with one shape parameter between the limits. Here the supply is a bank's earnings, the energy limit is its stress-test capital headroom, and what evaporates is dividends and buybacks.</p>
+  <nav><a href="index.html">Queue</a><a href="archive.html">Archive</a><a href="board.html">Feedback board</a><a href="secret-sauce.html">Secret sauce</a><a href="https://github.com/jgridifier/research-lab/blob/main/docs/methods-scout/QUESTIONS.md">Research questions</a></nav>
+</header>
+
+<div class="ticker">
+  <span><b>●</b> Build: no step could move today. ebnm step 4 waits on your call on the null-test size below 500 programs; everything else left is PyPI release or promotion, which need your go.</span>
+  <span><b>●</b> Q3: in 96.7% of bank-years since 2013 the stress headroom was larger than a year's earnings, so it was not the binding limit; that is why OLS finds no headroom effect (p = 0.75).</span>
+  <span><b>●</b> Misses: the curve fits worse than a flat mean (R² −0.03), no walk-forward gain over ARDL, and no 2020 restriction dip.</span>
+</div>
+
+<section class="tldr">
+<h2>The short version</h2>
+<ul>
+<li><b>Build progress first.</b> See the <a href="index.html#production">research-to-production tracker</a>. codyn (<a href="https://github.com/jgridifier/research-lab/issues/52">#52</a>), Lovell (<a href="https://github.com/jgridifier/research-lab/issues/53">#53</a>), DenseLines (<a href="https://github.com/jgridifier/research-lab/issues/56">#56</a>) and pim (<a href="https://github.com/jgridifier/research-lab/issues/63">#63</a>) have finished every build-plan step; only a PyPI release (your go) and promotion (your dated APPROVAL.md) remain. ebnm (<a href="https://github.com/jgridifier/research-lab/issues/55">#55</a>, ticket <a href="https://github.com/jgridifier/research-lab/issues/94">#94</a>) step 4 waits on your waiver call. ecotraj (#50) is excluded while PyPI waits on you. No new steps, tickets or links today; nothing promoted or published.</li>
+<li><b>Budyko–Fu supply/demand curve</b> &middot; catchment hydrology &middot; Q3.1–Q3.3 &middot; <span class="verdict interesting">interesting</span> &middot; home field: contested (the envelope is long-standing; per-unit ω and along-curve attribution are disputed) &middot; exotic-transfer. Top-pick avenue: Math (a storage-aware Budyko curve with shrunk firm ω).</li>
+</ul>
+</section>
+
+<section id="budyko-fu">
+<div class="card teal"><div class="card-top"><span class="tag teal">Method · Q3</span><span class="verdict interesting">interesting</span></div>
+<h3><a href="m/budyko-fu.html">Budyko–Fu supply/demand curve: research card &rarr;</a></h3>
+<p>On the card: the usual payout-vs-headroom regression next to Budyko space; the home-field reproduction (budykoR README example matched exactly, and budykoR's fit on our panel matched to 1e-5); regime slopes; the Wang–Hejazi era split vs an OLS era dummy; permutation and circular-shift nulls; ω by year and leave-one-year-out; walk-forward against climatology, OLS, ARDL and SARIMAX; same-year vs next-year timing.</p>
+<figure><img src="fig/2026-12-08/budyko_space.png" alt="Budyko space: payout per dollar of earnings against stressed headroom per dollar of earnings, with the two limits and the fitted Fu curve"></figure>
+<p class="found-via"><strong>Found via</strong> &middot; web search 2026-12-08 about 2:22 PM ET &rarr; <a href="https://github.com/tylerbhampton/budykoR">tylerbhampton/budykoR</a> (budykoR 1.1.0; single-author R repo, 3 stars, last push 2024-04-19). X search (x connector) returned no posts. Novelty: exotic-transfer from catchment hydrology.</p>
+<p><b>Data.</b> Real public data: Fed DFAST public results (severely adverse, exercises 2013–2025) and FR Y-9C HI-A payouts, from the lab's verified Q3 panel (<code>runs/2026-11-29-build/pim/q3_pim_panel.csv</code>) and the Y-9C payout file (box copy of the 11-14 build). 329 firm-years, 39 firms, after dropping NI &le; 0, missing fields, payout ratio &gt; 3 and headroom ratio &gt; 20.</p>
+<div class="table-wrap"><table>
+<tr><th>Test (computed)</th><th>Usual tool</th><th>Budyko–Fu</th></tr>
+<tr><td>Does stress headroom relate to the payout ratio?</td><td>OLS slope 0.003, p = 0.75</td><td>96.7% of firm-years earnings-limited (flat part of the curve); slope 0.35 in the 11 headroom-limited years (too few to test: pre-stated bar not testable)</td></tr>
+<tr><td>Effect of a 1-point SCB rise, median binding bank</td><td>&minus;0.002</td><td>&minus;0.17 (curve derivative)</td></tr>
+<tr><td>Fit</td><td>OLS R² 0.0003 (headroom), 0.061 (min CET1, drawdown, pre-tax)</td><td>R² &minus;0.030 (firm-years), &minus;0.165 (long-term means): worse than a flat mean</td></tr>
+<tr><td>Nulls on the curve's R²</td><td>&mdash;</td><td>within-year permutation p = 0.19 (miss); per-firm circular shift p = 0.001</td></tr>
+<tr><td>2014–19 &rarr; 2021–25 change (+0.039)</td><td>OLS: headroom +0.007, era +0.031 (p = 0.73)</td><td>along the curve +0.045 (CI 0.015 to 0.084), off it &minus;0.006 (opposite answer; rests on the contested trajectory assumption)</td></tr>
+<tr><td>Stability</td><td>&mdash;</td><td>ω by year 1.32&ndash;2.90 within 2014&ndash;19; leave-one-year-out 1.45&ndash;1.50; 2020 = 1.38 (pre-stated dip: miss)</td></tr>
+<tr><td>Walk-forward RMSE, 2016&ndash;2025 (242)</td><td>OLS 0.452, ARDL 0.410, SARIMAX 0.792</td><td>Fu 0.452, Fu + lag 0.413 (no gain over ARDL)</td></tr>
+<tr><td>Timing</td><td>&mdash;</td><td>same-year R² &minus;0.040 vs next-year &minus;0.046 (no difference)</td></tr>
+</table></div>
+<figure><img src="fig/2026-12-08/budyko_omega_year.png" alt="Pooled Fu omega by stress-test year with 90% bootstrap intervals"></figure>
+<p class="small">Pre-registration: <a href="https://github.com/jgridifier/research-lab/blob/main/docs/methods-scout/runs/2026-12-08/PREREG.md">runs/2026-12-08/PREREG.md</a> (written before any fit at 2:24 PM ET; pushed after the run). Code and JSON: <a href="https://github.com/jgridifier/research-lab/tree/main/docs/methods-scout/runs/2026-12-08">runs/2026-12-08</a>.</p>
+<aside class="scout-respond" data-issue="125" data-slug="budyko-fu">
+  <span class="scout-chip status-proposed">Proposed</span>
+  <a class="scout-respond-btn" href="https://github.com/jgridifier/research-lab/issues/125">Respond on GitHub</a>
+  <p class="scout-respond-hint">👍 go ahead · 👎 drop · or just comment what you think</p>
+</aside>
+</div>
+</section>
+
+<section>
+<div class="card"><div class="card-top"><span class="tag">Notes</span></div>
+<ul>
+<li><b>Question rotation.</b> Recent days hit Q1 (12-07), Q2 (12-06) and Q1 (12-01); Q3 was last targeted on 11-30, so it is today's question. It builds on the 11-20 NCA ceiling finding (the SA trough caps payouts) by asking where the cap actually binds.</li>
+<li><b>Jared's comments since yesterday.</b> None without the agent marker on any research-lab issue. Nothing to act on.</li>
+<li><b>Deviations, labelled.</b> PREREG.md was written before any fit but pushed after the run. Three analyses are post-hoc and labelled: long-term firm means, SCB-era spot headroom (no G-SIB surcharge), and the retention gap. The regime-slope bootstrap could not produce an interval (11 points), so that pre-stated bar is reported as not testable.</li>
+<li><b>Watchlist</b> (not run): hydroGOF (Kling–Gupta efficiency decomposition), grwat (baseflow separation), the Taylor diagram, statcomp (ordinal patterns), hydroTools' Budyko fit. See <a href="https://github.com/jgridifier/research-lab/blob/main/docs/methods-scout/watchlist.md">watchlist.md</a>.</li>
+<li><b>Data Jared would need to supply.</b> Nothing private. Public but not yet tidy: G-SIB surcharges by firm and year (from the Large Bank Capital Requirements PDFs) to measure SCB-era headroom properly.</li>
+</ul>
+</div>
+</section>
+</main></body></html>

@@ -1,0 +1,15 @@
+Installing 1 packages: investr
+Updating HTML index of packages in '.Library'
+Making 'packages.html' ... done
+Running `R CMD build`...
+[1] ‘1.1.0’
+          Fu
+param 2.0500
+mae   0.0698
+rsq   0.6139
+hs    0.0000
+            Fu
+param 2.001006
+mae   0.070700
+rsq   0.613700
+hs    0.000000
