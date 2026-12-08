@@ -7,34 +7,39 @@
       "package_note": "PyPI: not yet released"
     },
     "lovell-proportionality": {
-      "repo_note": "repo not yet created (proprlite ticket #90 filed)",
       "source": "https://github.com/jgridifier/research-lab/tree/main/docs/methods-scout/runs/2026-11-17/lovell",
-      "package_note": "not on PyPI yet",
-      "ticket": "https://github.com/jgridifier/research-lab/issues/90"
+      "package_note": "PyPI: not released (metadata ready; waits on Jared)",
+      "ticket": "https://github.com/jgridifier/research-lab/issues/90",
+      "repo": "https://github.com/jgridifier/proprlite",
+      "docs": "https://jgridifier.github.io/proprlite/"
     },
     "pim": {
-      "repo_note": "repo not yet created (pimfast ticket #89 filed)",
       "source": "https://github.com/jgridifier/research-lab/tree/main/docs/methods-scout/runs/2026-11-17/pim2",
-      "package_note": "not on PyPI or crates.io yet",
-      "ticket": "https://github.com/jgridifier/research-lab/issues/89"
+      "package_note": "PyPI: not released (metadata ready; waits on Jared)",
+      "ticket": "https://github.com/jgridifier/research-lab/issues/89",
+      "repo": "https://github.com/jgridifier/pimfast",
+      "docs": "https://jgridifier.github.io/pimfast/"
     },
     "ebnm": {
-      "repo_note": "repo not yet created (ebnmfast ticket #94 filed)",
       "source": "https://github.com/jgridifier/research-lab/tree/main/docs/methods-scout/runs/2026-11-23-build/ebnm",
-      "package_note": "not on PyPI yet",
-      "ticket": "https://github.com/jgridifier/research-lab/issues/94"
+      "package_note": "PyPI: not released (metadata ready; waits on Jared)",
+      "ticket": "https://github.com/jgridifier/research-lab/issues/94",
+      "repo": "https://github.com/jgridifier/ebnmfast",
+      "docs": "https://jgridifier.github.io/ebnmfast/"
     },
     "denselines": {
-      "repo_note": "repo not yet created (denselines ticket #95 filed)",
       "source": "https://github.com/jgridifier/research-lab/tree/main/docs/methods-scout/runs/2026-11-23-build/denselines",
-      "package_note": "not on PyPI or crates.io yet",
-      "ticket": "https://github.com/jgridifier/research-lab/issues/95"
+      "package_note": "PyPI: not released (metadata ready; waits on Jared)",
+      "ticket": "https://github.com/jgridifier/research-lab/issues/95",
+      "repo": "https://github.com/jgridifier/denselines",
+      "docs": "https://jgridifier.github.io/denselines/"
     },
     "codyn": {
-      "repo_note": "repo not yet created (codynfast ticket #96 filed); steps 1–3 done on the research side, Numba backend chosen",
       "source": "https://github.com/jgridifier/research-lab/tree/main/docs/methods-scout/runs/2026-11-24-build/codyn",
-      "package_note": "not on PyPI yet",
-      "ticket": "https://github.com/jgridifier/research-lab/issues/96"
+      "package_note": "PyPI: not released (metadata ready; waits on Jared)",
+      "ticket": "https://github.com/jgridifier/research-lab/issues/96",
+      "repo": "https://github.com/jgridifier/codynfast",
+      "docs": "https://jgridifier.github.io/codynfast/"
     }
   }
 }
