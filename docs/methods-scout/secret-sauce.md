@@ -1022,7 +1022,7 @@ Noise-floor ledger for Q2.3: per program, the XD posterior probability that the 
 
 *2026-12-08 scheduled scout, aimed at Q3.1–Q3.3 (real public DFAST + Y-9C). Grounded in [2026-12-08](2026-12-08.html#budyko-fu); card [m/budyko-fu.html](m/budyko-fu.html); issue [#125](https://github.com/jgridifier/research-lab/issues/125). Home-field verdict: contested (envelope long-standing; per-unit ω and along-curve attribution disputed). Interesting. Novelty: exotic-transfer.*
 
-**Found via.** Web search 2026-12-08 about 2:22 PM ET → [tylerbhampton/budykoR](https://github.com/tylerbhampton/budykoR).
+**Found via.** Web search 2026-12-08 about 2:20 PM ET → [tylerbhampton/budykoR](https://github.com/tylerbhampton/budykoR).
 
 ### 1 · Engineering (effort S)
 
