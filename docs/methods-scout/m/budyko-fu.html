@@ -1,0 +1,189 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Budyko–Fu supply/demand curve (budykoR) · research card · methods scout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../assets/brief.css">
+<link rel="stylesheet" href="../scout-cards.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<!-- Methods Scout home-screen / PWA tags. Paste into <head> of every methods-scout page.
+     Paths are root-absolute so they resolve under https://jgridifier.github.io/research-lab/. -->
+<link rel="apple-touch-icon" sizes="180x180" href="/research-lab/methods-scout/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/research-lab/methods-scout/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/research-lab/methods-scout/icons/icon-192.png">
+<link rel="manifest" href="/research-lab/methods-scout/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Methods Scout">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0F2A23">
+
+</head><body>
+<header class="topbar"><a class="brand" href="../index.html">Methods scout</a>
+<span><a href="../index.html">Queue</a> · <a href="../archive.html">Archive</a></span></header>
+<div class="pz">
+<p class="crumb"><a href="../index.html">← Queue</a></p>
+<div class="chips"><span class="chip q">Q3</span><span class="chip st-proposed" data-issue="125">○ New</span><span class="chip v-int">Interesting</span><span class="date">Scouted 2026-12-08</span></div>
+<section class="hero" style="padding-top:.5rem"><p class="kicker">Budyko–Fu supply/demand curve (budykoR) · from catchment hydrology (Budyko framework; Fu 1981; Wang &amp; Hejazi 2011; budykoR)</p>
+<h1>Is the stress test the limit on bank payouts? Mostly not</h1></section>
+<div class="sum">
+<div class="row"><span class="k">What it is</span><span class="v">Hydrology&#x27;s water-energy curve: payouts capped by earnings (supply) and stressed capital headroom (demand), one shape parameter ω between them.</span></div>
+<div class="row"><span class="k">Verdict</span><span class="v"><b>Interesting.</b> Home field: contested: the envelope is long-standing, per-unit ω and along-curve attribution are disputed (Reaver et al. 2022).</span></div>
+<div class="row"><span class="k">Top pick</span><span class="v"><b>Math</b> (effort M): A storage-aware Budyko curve with shrunk firm ω, so the curve can beat a flat mean out of sample.</span></div>
+<div class="row"><span class="k">Data</span><span class="v">Real public data: Fed DFAST results 2013–2025 and FR Y-9C payouts; 329 firm-years, 39 firms</span></div>
+</div>
+<p class="kicker" style="margin-top:1rem">The one picture</p>
+<div class="pair"><div><span class="lab">Usual view: payout ratio vs stress headroom, OLS slope 0.003 (p = 0.75): no link</span><img src="../fig/2026-12-08/budyko_std_ols.png" alt="Usual view: payout ratio vs stress headroom, OLS slope 0.003 (p = 0.75): no link"></div><div class="new"><span class="lab">Budyko space: 96.7% of firm-years are right of 1 (earnings-limited), where the curve is flat</span><img src="../fig/2026-12-08/budyko_space.png" alt="Budyko space: 96.7% of firm-years are right of 1 (earnings-limited), where the curve is flat"></div></div>
+<div style="margin:1rem 0 .4rem"><a class="btn big" href="https://github.com/jgridifier/research-lab/issues/125">Respond on #125</a><p class="howto">👍 go ahead · 👎 drop · or just comment what you think</p></div>
+<div class="tabs"><input type="radio" name="tab" id="t1" checked><input type="radio" name="tab" id="t2"><input type="radio" name="tab" id="t3"><input type="radio" name="tab" id="t4"><input type="radio" name="tab" id="t5"><div class="tabbar"><label for="t1">The math</label><label for="t2">On our data</label><label for="t3">Robust at home</label><label for="t4">Secret sauce</label><label for="t5">Questions</label></div><div class="panels"><div class="panel p1" id="math"><h4>Notation</h4>
+<div class="table-wrap"><table>
+<tr><th>Symbol</th><th>Meaning in hydrology</th><th>Here</th></tr>
+<tr><td>\(P\)</td><td>precipitation: the water supply</td><td>net income in the payout year, FR Y-9C BHCK4340 (only \(P&gt;0\))</td></tr>
+<tr><td>\(E\)</td><td>actual evapotranspiration: what leaves</td><td>gross payout: common dividends BHCK4460 + treasury-stock purchases BHCK4783</td></tr>
+<tr><td>\(E_0\)</td><td>potential evapotranspiration: what the atmosphere could take</td><td>stressed headroom \(H=\max(\text{SA min CET1}-4.5,0)/100\times\text{RWA}\): capital the bank could pay and still clear the 4.5% post-stress floor</td></tr>
+<tr><td>\(\varphi=E_0/P\)</td><td>aridity index</td><td>headroom per dollar of earnings; \(\varphi&lt;1\): headroom-limited, \(\varphi&gt;1\): earnings-limited</td></tr>
+<tr><td>\(y=E/P\)</td><td>evaporative index</td><td>gross payout ratio</td></tr>
+<tr><td>\(\omega&gt;1\)</td><td>Fu's catchment parameter</td><td>how close a bank pays to the nearer limit; large \(\omega\) hugs \(\min(1,\varphi)\)</td></tr>
+</table></div>
+
+<h4>Assumptions</h4>
+<ul>
+<li><b>Two limits.</b> Over the long run \(E\le P\) (water balance) and \(E\le E_0\) (energy limit). For banks: payouts cannot keep exceeding earnings, or the stressed headroom. Both are broken in single years: 14.3% of our firm-years pay more than earnings (capital is "storage"), 0.6% more than headroom.</li>
+<li><b>Long-term means.</b> The curve is meant for multi-year averages where storage changes wash out. Annual firm-years are outside its home scale.</li>
+<li><b>One shape parameter.</b> Everything else about the unit is in \(\omega\). Reaver et al. (2022) show \(\omega\) is often not transferable across time for one catchment.</li>
+<li><b>Exogenous demand.</b> \(E_0\) should not depend on \(E\). In the stress test it partly does: before 2020 the minimum CET1 includes the bank's planned capital actions, and after 2020 it includes four quarters of standardized dividends.</li>
+</ul>
+
+<h4>The estimator</h4>
+$$y=F(\varphi;\omega)=1+\varphi-\left(1+\varphi^{\omega}\right)^{1/\omega},\qquad \hat\omega=\arg\min_{\omega&gt;1}\sum_{i}\big(y_i-F(\varphi_i;\omega)\big)^2$$
+<p>Attribution between two periods (Wang &amp; Hejazi 2011): with \(\omega_1\) fitted or implied in period 1,</p>
+$$\Delta y=\underbrace{F(\varphi_2;\omega_1)-y_1}_{\text{along the curve (headroom / earnings moved)}}+\underbrace{y_2-F(\varphi_2;\omega_1)}_{\text{off the curve (behaviour changed)}}$$
+
+<h4>Why it works, step by step</h4>
+<div class="step"><b>1. The limits are built in.</b> As \(\varphi\to0\): \((1+\varphi^\omega)^{1/\omega}=1+\varphi^\omega/\omega+o(\varphi^\omega)\), so \(F\approx\varphi-\varphi^\omega/\omega\to\varphi\): payout tracks headroom. As \(\varphi\to\infty\): \((1+\varphi^\omega)^{1/\omega}=\varphi(1+\varphi^{-\omega})^{1/\omega}\approx\varphi+\varphi^{1-\omega}/\omega\), so \(F\approx1-\varphi^{1-\omega}/\omega\to1\): payout tracks earnings.</div>
+<div class="step"><b>2. The slope dies off where the other limit binds.</b> \(\partial F/\partial\varphi=1-\varphi^{\omega-1}(1+\varphi^\omega)^{1/\omega-1}\). At \(\varphi=1\) this is \(1-2^{1/\omega-1}\); for \(\varphi\gg1\) it is about \(\varphi^{-\omega}\). So a 1-point SCB rise moves payouts a lot for a headroom-limited bank and almost nothing for an earnings-limited one. A linear regression must average the two.</div>
+<div class="step"><b>3. \(\omega\) is identified per unit by one point.</b> For fixed \(\varphi\), \(F\) increases in \(\omega\) from 0 (at \(\omega=1\): \(1+\varphi-(1+\varphi)=0\)) up to \(\min(1,\varphi)\) as \(\omega\to\infty\), so any \(y\) strictly below the envelope gives one implied \(\omega\) (solved by root-finding). That is what makes the period split possible, and also why it is fragile: the split assumes the unit keeps its \(\omega\).</div>
+
+<h4>The null and inference</h4>
+<p>Two nulls for the pooled fit, statistic \(R^2\) of \(F(\varphi;\hat\omega)\), 999 draws each: (i) permute \(\varphi\) across banks within each exercise year (keeps year effects, breaks the cross-bank pairing); (ii) circularly shift each bank's \(\varphi\) series over its own tested years (keeps each bank's level and persistence, breaks the timing). Uncertainty: firm-cluster bootstrap (2,000) for slopes and the decomposition; row bootstrap (500) for \(\hat\omega\) by year. No multiple-testing correction across the six pre-registered analyses; read each against its own pre-stated bar.</p>
+
+<div class="toy"><b>Toy (from <code>cards/_toys/toys.py</code>).</b> Three banks with net income 100 and an illustrative \(\omega=2.6\):
+<ul>
+<li>A: headroom 50, \(\varphi=0.50\): envelope 0.50, \(F=0.440\), slope 0.700.</li>
+<li>B: headroom 150, \(\varphi=1.50\): envelope 1.00, \(F=0.817\), slope 0.168.</li>
+<li>C: headroom 400, \(\varphi=4.00\): envelope 1.00, \(F=0.958\), slope 0.016.</li>
+</ul>
+Hand check: at \(\varphi=1,\omega=2\), \(F=2-\sqrt2=0.5858\). A bank at \((\varphi,y)=(1.5,0.55)\) has implied \(\omega=1.602\); if it moves to \((2.0,0.70)\), the change 0.150 splits into 0.061 along the curve and 0.089 off it. A linear fit with slope 0.02 would call only 0.010 "headroom" and the rest "behaviour".</div>
+
+<div class="diff"><b>How it differs from the standard tool.</b> The usual payout regression (OLS or a Lintner partial-adjustment model) assumes a constant marginal effect of headroom, SCB or projected losses on the payout ratio, everywhere. Budyko assumes two hard limits and a smooth saturating curve between them, so the marginal effect is a function of where the bank sits. It also gives a two-part attribution (along the curve vs off it) that a dummy-variable regression cannot: the regression's "era effect" absorbs any curvature it cannot model.</div>
+
+<p class="cite">Fu's equation as implemented in budykoR 1.1.0 (<code>budyko_sim</code>, <code>budyko_fit</code>, R/functions.R, read 2026-12-08); Fu (1981) original not read. Decomposition: Wang &amp; Hejazi (2011), <i>Water Resour. Res.</i> 47, doi:10.1029/2010WR010283, section 2.2 and Figure 1 (read online). Section and equation numbers otherwise not checked.</p>
+</div><div class="panel p2" id="applied"><h4>What we found</h4><article class="fcard"><div class="viz"><svg viewBox="0 0 360 194" role="img" xmlns="http://www.w3.org/2000/svg"><text x="6" y="16" font-family="JetBrains Mono, monospace" font-size="11" fill="#6f5f46" letter-spacing="1">SHARE OF FIRM-YEARS (%)</text><text x="6" y="38" font-family="JetBrains Mono, monospace" font-size="12" fill="#1c150d">earnings-limited (φ ≥ 1)</text><rect x="6" y="43" width="274.6" height="16" fill="#1f9e8e" stroke="#1c150d" stroke-width="1.5"/><text x="286.6" y="56" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#1c150d">96.7%</text><text x="6" y="78" font-family="JetBrains Mono, monospace" font-size="12" fill="#1c150d">headroom-limited (φ &lt; 1)</text><rect x="6" y="83" width="9.4" height="16" fill="#e8902e" stroke="#1c150d" stroke-width="1.5"/><text x="21.4" y="96" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#1c150d">3.3%</text><text x="6" y="118" font-family="JetBrains Mono, monospace" font-size="12" fill="#1c150d">paid above earnings (y &gt; 1)</text><rect x="6" y="123" width="40.6" height="16" fill="#6f5f46" stroke="#1c150d" stroke-width="1.5"/><text x="52.6" y="136" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#1c150d">14.3%</text><text x="6" y="158" font-family="JetBrains Mono, monospace" font-size="12" fill="#1c150d">within 10% of a limit</text><rect x="6" y="163" width="60.5" height="16" fill="#6f5f46" stroke="#1c150d" stroke-width="1.5"/><text x="72.5" y="176" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#1c150d">21.3%</text></svg></div><div class="body"><span class="chip">Finding 1</span><h3>Headroom almost never binds: 96.7% of bank-years are earnings-limited, which is why OLS finds no link.</h3><p class="take">329 firm-years: median headroom is 2.82× net income; 11 firm-years (3.3%) have headroom below earnings. OLS of payout ratio on headroom/NI: slope 0.003, p = 0.75, R² 0.0003. Split at φ = 1: slope 0.35 below (n = 11) vs −0.003 above (90% CI −0.042 to 0.038). Implied effect of a 1-point SCB rise at the median binding bank: −0.17 on the payout ratio from the Fu curve vs −0.002 from OLS.</p><p class="small">Pre-stated bar (slope ratio ≥ 3 with a bootstrap CI excluding 1) not testable: 11 points leave the CI undefined. Read as a mechanism, not a measured effect. Computed.</p></div></article><article class="fcard red"><div class="viz"><svg viewBox="0 0 360 154" role="img" xmlns="http://www.w3.org/2000/svg"><text x="6" y="16" font-family="JetBrains Mono, monospace" font-size="11" fill="#6f5f46" letter-spacing="1">MEDIAN RETENTION GAP 1 − Y/MIN(1, Φ) BY ERA</text><text x="6" y="38" font-family="JetBrains Mono, monospace" font-size="12" fill="#1c150d">2013–2019</text><rect x="6" y="43" width="150.5" height="16" fill="#6f5f46" stroke="#1c150d" stroke-width="1.5"/><text x="162.5" y="56" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#1c150d">0.32</text><text x="6" y="78" font-family="JetBrains Mono, monospace" font-size="12" fill="#1c150d">2020–2021 (restrictions)</text><rect x="6" y="83" width="216.3" height="16" fill="#e8902e" stroke="#1c150d" stroke-width="1.5"/><text x="228.3" y="96" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#1c150d">0.46</text><text x="6" y="118" font-family="JetBrains Mono, monospace" font-size="12" fill="#1c150d">2022–2025</text><rect x="6" y="123" width="208.3" height="16" fill="#1f9e8e" stroke="#1c150d" stroke-width="1.5"/><text x="220.3" y="136" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#1c150d">0.44</text></svg></div><div class="body"><span class="chip">Finding 2</span><h3>The curve itself fits worse than a flat average: banks sit far below both limits.</h3><p class="take">Pooled Fu ω = 1.48 (budykoR gives 1.47702, same as ours). R² −0.030 on firm-years and −0.165 on long-term firm means (36 firms, post-hoc). Median retention gap 1 − y/min(1, φ) = 0.42: banks kept about 42% of what the nearer limit allowed. Nulls on R²: within-year permutation p = 0.19 (miss), per-firm circular shift p = 0.001. Retention gap by era (post-hoc): 0.32 (2013–19), 0.46 (2020–21), 0.44 (2022–25); 2022–25 minus 2013–19 = +0.12, firm-cluster 90% CI −0.10 to 0.19, and the within-firm median change is 0 (31 firms).</p><p class="small">Pre-stated: promising if both nulls p ≤ 0.05; a miss. What signal there is comes from timing within firms, not from cross-bank differences. Computed.</p></div></article><article class="fcard"><div class="viz"><svg viewBox="0 0 360 194" role="img" xmlns="http://www.w3.org/2000/svg"><text x="6" y="16" font-family="JetBrains Mono, monospace" font-size="11" fill="#6f5f46" letter-spacing="1">SIZE OF EACH PART OF THE +0.039 CHANGE (SIGN IN LABEL)</text><text x="6" y="38" font-family="JetBrains Mono, monospace" font-size="12" fill="#1c150d">Budyko: along the curve</text><rect x="6" y="43" width="255.6" height="16" fill="#1f9e8e" stroke="#1c150d" stroke-width="1.5"/><text x="267.6" y="56" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#1c150d">+0.045</text><text x="6" y="78" font-family="JetBrains Mono, monospace" font-size="12" fill="#1c150d">Budyko: off the curve</text><rect x="6" y="83" width="34.1" height="16" fill="#1f9e8e" stroke="#1c150d" stroke-width="1.5"/><text x="46.1" y="96" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#1c150d">−0.006</text><text x="6" y="118" font-family="JetBrains Mono, monospace" font-size="12" fill="#1c150d">OLS: headroom term</text><rect x="6" y="123" width="39.8" height="16" fill="#e8902e" stroke="#1c150d" stroke-width="1.5"/><text x="51.8" y="136" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#1c150d">+0.007</text><text x="6" y="158" font-family="JetBrains Mono, monospace" font-size="12" fill="#1c150d">OLS: era dummy</text><rect x="6" y="163" width="176.1" height="16" fill="#e8902e" stroke="#1c150d" stroke-width="1.5"/><text x="188.1" y="176" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#1c150d">+0.031</text></svg></div><div class="body"><span class="chip">Finding 3</span><h3>The era split gives the opposite answer to OLS, but rests on the contested trajectory assumption.</h3><p class="take">24 firms in both 2014–19 and 2021–25: mean payout ratio +0.039. Budyko split: along the curve +0.045 (90% CI 0.015 to 0.084), off the curve −0.006 (−0.106 to 0.096). OLS era dummy: headroom part +0.007, era part +0.031 (p = 0.73).</p><p class="small">Pre-stated 'different answer' bar met. But ω by year ranged 1.32–2.90 within 2014–19, so banks do not keep their ω; the New use avenue tests whether this split is usable. Computed.</p></div></article><article class="fcard red"><div class="viz"><svg viewBox="0 0 360 274" role="img" xmlns="http://www.w3.org/2000/svg"><text x="6" y="16" font-family="JetBrains Mono, monospace" font-size="11" fill="#6f5f46" letter-spacing="1">WALK-FORWARD RMSE, PAYOUT RATIO (LOWER IS BETTER)</text><text x="6" y="38" font-family="JetBrains Mono, monospace" font-size="12" fill="#1c150d">climatology</text><rect x="6" y="43" width="159.0" height="16" fill="#6f5f46" stroke="#1c150d" stroke-width="1.5"/><text x="171.0" y="56" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#1c150d">0.448</text><text x="6" y="78" font-family="JetBrains Mono, monospace" font-size="12" fill="#1c150d">OLS</text><rect x="6" y="83" width="160.5" height="16" fill="#6f5f46" stroke="#1c150d" stroke-width="1.5"/><text x="172.5" y="96" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#1c150d">0.452</text><text x="6" y="118" font-family="JetBrains Mono, monospace" font-size="12" fill="#1c150d">Fu curve (1 parameter)</text><rect x="6" y="123" width="160.5" height="16" fill="#1f9e8e" stroke="#1c150d" stroke-width="1.5"/><text x="172.5" y="136" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#1c150d">0.452</text><text x="6" y="158" font-family="JetBrains Mono, monospace" font-size="12" fill="#1c150d">ARDL(1,0)</text><rect x="6" y="163" width="145.5" height="16" fill="#e8902e" stroke="#1c150d" stroke-width="1.5"/><text x="157.5" y="176" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#1c150d">0.410</text><text x="6" y="198" font-family="JetBrains Mono, monospace" font-size="12" fill="#1c150d">Fu + lag</text><rect x="6" y="203" width="146.6" height="16" fill="#1f9e8e" stroke="#1c150d" stroke-width="1.5"/><text x="158.6" y="216" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#1c150d">0.413</text><text x="6" y="238" font-family="JetBrains Mono, monospace" font-size="12" fill="#1c150d">SARIMAX(1,0,0)+exog</text><rect x="6" y="243" width="281.2" height="16" fill="#e8902e" stroke="#1c150d" stroke-width="1.5"/><text x="293.2" y="256" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#1c150d">0.792</text></svg></div><div class="body"><span class="chip">Finding 4</span><h3>Walk-forward: no gain over ARDL; the 2020 restriction dip did not appear.</h3><p class="take">Test years 2016–2025, 242 firm-years, same-year payout ratio (descriptive, contemporaneous headroom). RMSE: climatology 0.448, OLS 0.452, Fu curve 0.452, ARDL(1,0) 0.410, Fu + lag 0.413, SARIMAX(1,0,0)+exog 0.792 (117 firm fits). Fu + lag vs ARDL: MSE +0.0019 (90% CI −0.0074 to 0.011), better in 6 of 10 years. ω in 2020 = 1.38, not below every 2014–19 year (range 1.32–2.90). Next-year payouts fit no better than same-year (R² −0.046 vs −0.040).</p><p class="small">Pre-stated: Fu ≤ OLS met by 0.0004 (CI spans 0); Fu + lag beating ARDL and SARIMAX: miss; 2020 dip: miss. Computed.</p></div></article><h4>Who plays what</h4>
+<div class="table-wrap"><table>
+<tr><th>Hydrology</th><th>Q3</th><th>Fit of the analogy</th></tr>
+<tr><td>catchment</td><td>a bank holding company (39 firms)</td><td>good</td></tr>
+<tr><td>precipitation \(P\)</td><td>net income in the payout year</td><td>good; 22 rows dropped for NI ≤ 0 or missing fields, 13 more for \(ygood; years with \(P\le0\) dropped (13 of 342 after filters, plus 22 earlier)gt;3\) or \(\varphigood; years with \(P\le0\) dropped (13 of 342 after filters, plus 22 earlier)gt;20\)</td></tr>
+<tr><td>potential evaporation \(E_0\)</td><td>stressed headroom above the 4.5% post-stress CET1 floor</td><td>partial: not exogenous (planned or standardized capital actions are inside the projection)</td></tr>
+<tr><td>actual evaporation \(E\)</td><td>dividends + gross buybacks</td><td>good</td></tr>
+<tr><td>storage change</td><td>capital drawn down or built up</td><td>ignored by the curve; matters in single years (14% pay above earnings)</td></tr>
+<tr><td>"direct human impact"</td><td>the 2020Q3–2021Q2 payout restrictions; the 2020 SCB regime</td><td>tested (A5) and failed</td></tr>
+</table></div>
+
+<h4>Inputs and preprocessing</h4>
+<ul>
+<li>The lab's verified Q3 panel (<code>runs/2026-11-29-build/pim/q3_pim_panel.csv</code>, rebuilt from the Fed DFAST public results CSV 2013–2026, FFIEC Y-9C HI-A and the Large Bank Capital Requirements PDFs) plus the Y-9C payout file (box copy <code>/workspace/ms-1114/q3/y9c_payouts.csv</code>, 2012–2025) for lags and next-year payouts. All public.</li>
+<li>Exercise years 2013–2025, payouts in the calendar year of the exercise. Kept: NI &gt; 0, RWA and SA minimum CET1 present, \(y\le3\), \(\varphi\le20\): 329 firm-years, 39 firms (from 364 rows).</li>
+<li>No interpolation. One firm-year has zero headroom (\(\varphi=0\)).</li>
+</ul>
+
+<h4>What we ran</h4>
+<ol>
+<li>Pre-registration written before any fit (<code>runs/2026-12-08/PREREG.md</code>; pushed after the run, noted there).</li>
+<li>Reproduced the budykoR README example exactly (Fu \(\omega\) 2.05, MAE 0.0698, R² 0.6139) and matched budykoR to our Python fit on its test data (2.001006 both) and on our panel (1.47702 both).</li>
+<li>A1: pooled Fu fit, regime slopes, and the implied response to a 1-point SCB rise, against OLS.</li>
+<li>A2: Wang–Hejazi split of the 2014–19 → 2021–25 change for 24 firms in both eras, against an OLS era dummy.</li>
+<li>A3: walk-forward by test year 2016–2025 (242 firm-years) against climatology, OLS, ARDL(1,0) and SARIMAX(1,0,0)+exog.</li>
+<li>A4: within-year permutation and per-firm circular-shift nulls (999 each).</li>
+<li>A5: \(\omega\) by exercise year, leave-one-year-out, and the pre-stated 2020 restriction test. A6: same-year vs next-year timing.</li>
+<li>Post-hoc (labelled): long-term firm means; SCB-era spot headroom; the "retention gap" \(1-y/\min(1,\varphi)\).</li>
+</ol>
+
+<div class="callouts"><b>How to read the Budyko-space chart</b>
+<ol>
+<li>x-axis (log): headroom per dollar of earnings. Left of 1, headroom is the tighter limit; right of 1, earnings are.</li>
+<li>y-axis: payout per dollar of earnings.</li>
+<li>Dashed line: the two limits. A bank on the line pays everything it is allowed or everything it earns.</li>
+<li>Green curve: Fu's curve with the fitted \(\omega=1.48\). Dots: firm-years, coloured by era.</li>
+<li>Pattern: nearly all dots sit right of 1 and well below the dashed line. Banks are not at either limit; dots above 1.0 are years paid partly from capital.</li>
+</ol></div>
+
+<div class="plain"><b>What it means for a decision-maker.</b> In 97 of every 100 bank-years since 2013, the stress-test headroom was not the binding limit on payouts: banks had roughly three times their annual earnings in room and still kept about 40% of what they could have paid. That is why a straight regression finds no link between headroom and payouts. The link likely exists only for the few banks that are actually tight, and there are too few of those (11 bank-years) to measure it well. This is descriptive; it says nothing about how a bank should set its dividend.</div>
+
+<h4>Where it breaks</h4>
+<ul>
+<li>The curve itself fits worse than a flat average (R² −0.03 annual, −0.17 on long-term firm means). The banks' "landscape" (payout policy) dominates the two limits.</li>
+<li>Headroom is endogenous: projections embed planned (pre-2020) or standardized (post-2020) capital actions.</li>
+<li>Only 11 headroom-limited firm-years; the steep slope there has no usable bootstrap interval.</li>
+<li>The decomposition assumes each bank keeps its \(\omega\) between eras, which is the trajectory conjecture Reaver et al. (2022) reject for catchments. \(\omega\) by year ranged 1.32–2.90 within 2014–2019 alone.</li>
+<li>No G-SIB surcharge in the panel, so SCB-era headroom is overstated for the largest banks.</li>
+</ul>
+
+<h4>What we'd do next</h4>
+<ul>
+<li>Add a capital-storage term and firm-level \(\omega\) with shrinkage (the Math avenue), then re-test whether the curve beats a flat mean out of sample.</li>
+<li>Add G-SIB surcharges from the Large Bank Capital Requirements PDFs so the SCB-era headroom is the real binding requirement, which should move more banks left of 1.</li>
+<li>Test the trajectory conjecture directly on banks before trusting any along-curve attribution (New use avenue).</li>
+</ul>
+</div><div class="panel p3" id="robust"><p><b>Grade: contested.</b> The global Budyko envelope (two limits, a saturating curve across many catchments) is a long-standing, widely used constraint in hydrology. The parametric, per-catchment use we rely on (a unit-specific \(\omega\), and attributing change by moving along the unit's curve) is directly disputed.</p>
+<h4>What we read</h4>
+<ul>
+<li><b>Reaver, Kaplan, Klammler &amp; Jawitz (2022)</b>, "Theoretical and empirical evidence against the Budyko catchment trajectory conjecture", <i>HESS</i> 26:1507–1525 (abstract, the discussion preprint's abstract and conclusions, and the open review record read). On 728 UK and US reference catchments, catchments "rarely follow Budyko curve trajectories", and \(\omega\)-type parameters "are not transferable between catchments or across time"; the specific functional forms are "arbitrary". Reviewers asked for broader climate coverage (humid catchments only) before publication.</li>
+<li><b>Wang &amp; Hejazi (2011)</b>, <i>Water Resour. Res.</i> 47, doi:10.1029/2010WR010283 (abstract and section 2.2 read). The along-curve / off-curve split on 413 MOPEX watersheds, 1948–1970 vs 1971–2003. It rests on the assumption that, without human impact, a watershed moving in aridity stays on its own curve, the assumption Reaver et al. test.</li>
+<li><b>Berghuijs, Gnann &amp; Woods (2020)</b>, "Unanswered questions on the Budyko framework", <i>Hydrol. Process.</i> 34(26):5699–5703, doi:10.1002/hyp.13958 (bibliographic record and reference list only; full text not read).</li>
+<li>A 2020 review in <i>Water</i> 12(8):2201 on separating climate and human impacts on runoff lists the Wang–Hejazi split among the standard methods (snippet read): evidence of practitioner uptake.</li>
+</ul>
+<h4>Replications and benchmarks</h4>
+<ul>
+<li>We reproduced the budykoR README example exactly (Fu \(\omega\) 2.05, MAE 0.0698, R² 0.6139 on its simulated 20-year test data generated at \(\omega=2\)), and the nls fit gives 2.001006 in both budykoR and our Python code. That checks code, not the science.</li>
+<li>No independent simulation study of the split's error was read today.</li>
+</ul>
+<h4>Implementation maintenance</h4>
+<ul>
+<li>budykoR 1.1.0 (Tyler B. Hampton; GitHub only, 3 stars, created 2020-02-17, last push 2024-04-19; DESCRIPTION says GPL-3, the repo shows no license file). Grid search or <code>stats::nls</code>; silently drops points with \(y&gt;\varphi\) or \(\varphi&gt;20\); no nulls or uncertainty.</li>
+<li>hydroTools (rpkgs, GitHub) also has a Fu <code>budyko_fit</code>; not run.</li>
+</ul>
+</div><div class="panel p4" id="sauce"><div class="sauce"><span class="t">1 · Engineering · Effort S</span><h5>budykofast: Budyko fits, implied ω, the split and both nulls in one vectorized call</h5>
+<p>One small library that fits Fu, Turc–Pike and Wang–Tang curves by Newton on \(\omega\) with analytic derivatives, inverts implied \(\omega\) per unit, runs the Wang–Hejazi split with a cluster bootstrap, and runs the permutation and circular-shift nulls without refitting from scratch.</p>
+<p><b>Math sketch.</b> \(\partial F/\partial\omega=\big[(1+\varphi^\omega)^{1/\omega}\big]\big(\ln(1+\varphi^\omega)/\omega^2-\varphi^\omega\ln\varphi/(\omega(1+\varphi^\omega))\big)\), so least squares is a 1-D Newton/Brent solve on \(\sum r\,\partial F/\partial\omega=0\); implied \(\omega\) is a monotone root (bracket [1, 200]). Null draws reuse \(\varphi\) vectors; 999 draws are 999 scalar solves, vectorized in NumPy or Rust.</p>
+<p><b>Why it matters here.</b> budykoR is grid or <code>nls</code>, silently drops \(y&gt;\varphi\) points, and has no nulls or intervals; today's 999-draw nulls and bootstraps were the slow part of the run.</p>
+<p class="cite">Closest prior work: budykoR 1.1.0 (<a href="https://github.com/tylerbhampton/budykoR">tylerbhampton/budykoR</a>) and hydroTools <code>budyko_fit</code> (<a href="https://rdrr.io/github/rpkgs/hydroTools/man/budyko.html">rpkgs/hydroTools</a>). No library with built-in nulls found in today's searches (not a dedicated search).</p>
+<p class="small"><b>Test (pass bar set now).</b> \(|\Delta\omega|\le10^{-6}\) vs budykoR nls on its test data and on the Q3 panel; 999-draw permutation + shift nulls on 329 rows in under 2 s on 4 vCPU; implied \(\omega\) on \(10^6\) points in under 1 s; the dropped-point count is reported, never silent. Null test: on 500 simulated panels with \(\varphi\) unrelated to \(y\), both nulls reject at 3–7%.</p></div>
+
+<div class="sauce top"><span class="t">2 · Math · Effort M · ★ Top pick</span><h5>A storage-aware, shrunk Budyko curve for short, noisy bank panels</h5>
+<p>Today's curve fit worse than a flat mean because single-year payouts draw on capital (storage) and every bank has its own payout policy. Add the storage term hydrology uses at annual scale, and give each bank its own \(\omega_i\) pulled toward the group.</p>
+<p><b>Math sketch.</b> Effective supply \(P^*_{it}=P_{it}+\kappa\,S_{i,t-1}\), where \(S\) is start-of-year CET1 above the requirement (storage), and \(y^*_{it}=E_{it}/P^*_{it}=F(E_{0,it}/P^*_{it};\omega_i)+\varepsilon_{it}\) with \(\log(\omega_i-1)\sim N(\mu,\tau^2)\) (empirical-Bayes shrinkage, estimated by marginal likelihood on a Laplace approximation). \(\kappa\in[0,1]\) is estimated; \(\kappa=0,\tau=0\) is today's model. Errors-in-variables on \(\varphi\) because headroom is a projection.</p>
+<p><b>Why it matters here.</b> The two Q3 questions it can answer (does the buffer bind, and did behaviour change between eras) both need a curve that actually describes payouts. Today's R² was −0.03.</p>
+<p class="cite">Closest prior work: Zhang et al. (2008), "Water balance modeling over variable time scales based on the Budyko framework – Model development and testing", <i>J. Hydrol.</i> 360(1):117–131 (title and journal from the Berghuijs et al. 2020 reference list; not read). No bank or finance use found.</p>
+<p class="small"><b>Test (pass bar set now).</b> Walk-forward by test year 2016–2025 on the Q3 panel: out-of-sample R² &gt; 0 and RMSE at or below ARDL(1,0) (0.410 today), with a year-block bootstrap 90% CI of the MSE difference below 0. Firm-years above the supply limit fall from 14.3% to at most 5%. Null: within-year permutation of \(\varphi\) (999), p ≤ 0.05. Simulation first: \(\omega_i\) coverage of 90% intervals within 85–95% on 40-firm, 12-year synthetic panels. Kill rule: if out-of-sample R² stays ≤ 0, drop the curve for Q3.</p></div>
+
+<div class="sauce"><span class="t">3 · New use on our data · Effort S</span><h5>Q3.3: do banks follow their own Budyko curve from test to test?</h5>
+<p>Reaver et al. (2022) killed the "catchments move along their curve" assumption with a direct test. Run the same test on banks before trusting any along-curve attribution of payout changes.</p>
+<p><b>Math sketch.</b> For each bank and consecutive tests \(t\to t'\), implied \(\omega_{it}\) and \(\omega_{it'}\). Trajectory consistency: \(\rho=\) Spearman of \(\omega_{it}\) and \(\omega_{it'}\) across banks, and the share of within-bank \(\omega\) variance in total \(\omega\) variance. Null: shuffle bank labels within year (999), which gives the \(\rho\) and share expected if \(\omega\) carried no bank identity.</p>
+<p><b>Why it matters here.</b> Today's era split says the 2014–19 → 2021–25 payout rise was mostly along the curve (+0.045 of +0.039), while OLS says mostly behaviour; only one of those is usable, and this test decides which.</p>
+<p class="cite">Closest prior work: Reaver, Kaplan, Klammler &amp; Jawitz (2022), <i>HESS</i> 26:1507–1525 (abstract read). No finance use found.</p>
+<p class="small"><b>Test (pass bar set now).</b> The along-curve split is usable only if \(\rho\ge0.5\) with label-shuffle p ≤ 0.05 and the within-bank share of \(\omega\) variance is below 50%. Otherwise the card's A2 result is withdrawn and labelled as an artefact of the trajectory assumption.</p></div>
+</div><div class="panel p5" id="questions"><ul>
+<li><b>Q3.1 Cross-section</b> (worse path or bigger drawdown, lower payouts?). Partly. Headroom (SA minimum CET1 above 4.5%, per dollar of earnings) has no linear link to the payout ratio (OLS slope 0.003, p = 0.75), and Budyko space explains why: 96.7% of firm-years are earnings-limited, where the curve is flat. In the 11 headroom-limited firm-years the slope is 0.35, but that is too few to bootstrap.</li>
+<li><b>Q3.2 Buffer vs path</b>. Using SCB-era spot headroom (start CET1 − 4.5 − SCB; post-hoc) still leaves only 4.2% of 2021–25 firm-years headroom-limited (5 of 119), so the SCB rarely binds as a hard limit on these numbers. G-SIB surcharges are missing and would tighten this.</li>
+<li><b>Q3.3 Year to year</b>. \(\omega\) moves a lot by year (1.32–2.90 within 2014–19), the pre-stated 2020 restriction dip did not appear (2020: 1.38), and the era split disagrees with OLS (along-curve +0.045 vs OLS +0.007, of a +0.039 change). The retention gap rose from 0.32 to 0.44 (2013–19 vs 2022–25, post-hoc) but its CI spans zero.</li>
+<li><b>Q3.4, Q3.5</b>: not addressed today.</li>
+<li><b>Still missing</b>: firm-level baseline projections (not published); G-SIB surcharges as a tidy panel (in the annual PDFs); the October 2020 SCB PDF.</li>
+</ul>
+<p>Source of truth: <a href="https://github.com/jgridifier/research-lab/blob/main/docs/methods-scout/QUESTIONS.md#q3">QUESTIONS.md (Q3)</a>.</p>
+</div></div></div>
+<p class="cite">Full tables, code and data notes: <a href="../2026-12-08.html#budyko-fu">the 2026-12-08 edition</a> · scripts in <code>runs/2026-12-08/</code> · card sources in <code>cards/budyko-fu/</code>.</p>
+<div style="margin:1.4rem 0"><a class="btn" href="https://github.com/jgridifier/research-lab/issues/125">Respond on #125</a><p class="howto">👍 go ahead · 👎 drop · or just comment what you think</p></div>
+<script>(function(){var m={"math":1,"applied":2,"robust":3,"sauce":4,"questions":5};var h=location.hash.slice(1);var i=m[h]||(/^t[1-5]$/.test(h)?+h[1]:0);if(i)document.getElementById("t"+i).checked=true;})();</script>
+</div>
+<footer class="pf">Generated by <code>tools/build_cards.py</code> from <code>feedback-state.json</code> and <code>cards/</code>; page contract in <a href="https://github.com/jgridifier/research-lab/blob/main/docs/methods-scout/LAYOUT.md">LAYOUT.md</a>.
+Status chips are baked in at build time and refreshed from the GitHub issue labels on load. Q2 work so far uses SYNTHETIC mock budgets; no private rows are published.</footer>
+<script src="../status.js"></script>
+</body></html>

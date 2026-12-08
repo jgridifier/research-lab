@@ -1,6 +1,6 @@
 # Pre-registration — Methods scout 2026-12-08: Budyko–Fu supply/demand curve on Q3 (written before any Q3 fit)
 
-Written 2026-12-08 ~2:45 PM ET, before any model was fitted to the Q3 panel. Descriptive only; this is not the
+Written 2026-12-08 at 2:24 PM ET (file timestamp), before any model was fitted to the Q3 panel (first results 2:25 PM ET). Pushed to GitHub after the run, not before; sensitivities S1–S3 and the retention gap in the results are post-hoc and labelled so. Descriptive only; this is not the
 pre-registered Y-9C forecast study and does not run it.
 
 **Mapping (hydrology → Q3).** Supply P = net income in the payout calendar year (BHCK4340, > 0 only).

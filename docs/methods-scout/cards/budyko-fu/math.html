@@ -1,0 +1,43 @@
+<h4>Notation</h4>
+<div class="table-wrap"><table>
+<tr><th>Symbol</th><th>Meaning in hydrology</th><th>Here</th></tr>
+<tr><td>\(P\)</td><td>precipitation: the water supply</td><td>net income in the payout year, FR Y-9C BHCK4340 (only \(P&gt;0\))</td></tr>
+<tr><td>\(E\)</td><td>actual evapotranspiration: what leaves</td><td>gross payout: common dividends BHCK4460 + treasury-stock purchases BHCK4783</td></tr>
+<tr><td>\(E_0\)</td><td>potential evapotranspiration: what the atmosphere could take</td><td>stressed headroom \(H=\max(\text{SA min CET1}-4.5,0)/100\times\text{RWA}\): capital the bank could pay and still clear the 4.5% post-stress floor</td></tr>
+<tr><td>\(\varphi=E_0/P\)</td><td>aridity index</td><td>headroom per dollar of earnings; \(\varphi&lt;1\): headroom-limited, \(\varphi&gt;1\): earnings-limited</td></tr>
+<tr><td>\(y=E/P\)</td><td>evaporative index</td><td>gross payout ratio</td></tr>
+<tr><td>\(\omega&gt;1\)</td><td>Fu's catchment parameter</td><td>how close a bank pays to the nearer limit; large \(\omega\) hugs \(\min(1,\varphi)\)</td></tr>
+</table></div>
+
+<h4>Assumptions</h4>
+<ul>
+<li><b>Two limits.</b> Over the long run \(E\le P\) (water balance) and \(E\le E_0\) (energy limit). For banks: payouts cannot keep exceeding earnings, or the stressed headroom. Both are broken in single years: 14.3% of our firm-years pay more than earnings (capital is "storage"), 0.6% more than headroom.</li>
+<li><b>Long-term means.</b> The curve is meant for multi-year averages where storage changes wash out. Annual firm-years are outside its home scale.</li>
+<li><b>One shape parameter.</b> Everything else about the unit is in \(\omega\). Reaver et al. (2022) show \(\omega\) is often not transferable across time for one catchment.</li>
+<li><b>Exogenous demand.</b> \(E_0\) should not depend on \(E\). In the stress test it partly does: before 2020 the minimum CET1 includes the bank's planned capital actions, and after 2020 it includes four quarters of standardized dividends.</li>
+</ul>
+
+<h4>The estimator</h4>
+$$y=F(\varphi;\omega)=1+\varphi-\left(1+\varphi^{\omega}\right)^{1/\omega},\qquad \hat\omega=\arg\min_{\omega&gt;1}\sum_{i}\big(y_i-F(\varphi_i;\omega)\big)^2$$
+<p>Attribution between two periods (Wang &amp; Hejazi 2011): with \(\omega_1\) fitted or implied in period 1,</p>
+$$\Delta y=\underbrace{F(\varphi_2;\omega_1)-y_1}_{\text{along the curve (headroom / earnings moved)}}+\underbrace{y_2-F(\varphi_2;\omega_1)}_{\text{off the curve (behaviour changed)}}$$
+
+<h4>Why it works, step by step</h4>
+<div class="step"><b>1. The limits are built in.</b> As \(\varphi\to0\): \((1+\varphi^\omega)^{1/\omega}=1+\varphi^\omega/\omega+o(\varphi^\omega)\), so \(F\approx\varphi-\varphi^\omega/\omega\to\varphi\): payout tracks headroom. As \(\varphi\to\infty\): \((1+\varphi^\omega)^{1/\omega}=\varphi(1+\varphi^{-\omega})^{1/\omega}\approx\varphi+\varphi^{1-\omega}/\omega\), so \(F\approx1-\varphi^{1-\omega}/\omega\to1\): payout tracks earnings.</div>
+<div class="step"><b>2. The slope dies off where the other limit binds.</b> \(\partial F/\partial\varphi=1-\varphi^{\omega-1}(1+\varphi^\omega)^{1/\omega-1}\). At \(\varphi=1\) this is \(1-2^{1/\omega-1}\); for \(\varphi\gg1\) it is about \(\varphi^{-\omega}\). So a 1-point SCB rise moves payouts a lot for a headroom-limited bank and almost nothing for an earnings-limited one. A linear regression must average the two.</div>
+<div class="step"><b>3. \(\omega\) is identified per unit by one point.</b> For fixed \(\varphi\), \(F\) increases in \(\omega\) from 0 (at \(\omega=1\): \(1+\varphi-(1+\varphi)=0\)) up to \(\min(1,\varphi)\) as \(\omega\to\infty\), so any \(y\) strictly below the envelope gives one implied \(\omega\) (solved by root-finding). That is what makes the period split possible, and also why it is fragile: the split assumes the unit keeps its \(\omega\).</div>
+
+<h4>The null and inference</h4>
+<p>Two nulls for the pooled fit, statistic \(R^2\) of \(F(\varphi;\hat\omega)\), 999 draws each: (i) permute \(\varphi\) across banks within each exercise year (keeps year effects, breaks the cross-bank pairing); (ii) circularly shift each bank's \(\varphi\) series over its own tested years (keeps each bank's level and persistence, breaks the timing). Uncertainty: firm-cluster bootstrap (2,000) for slopes and the decomposition; row bootstrap (500) for \(\hat\omega\) by year. No multiple-testing correction across the six pre-registered analyses; read each against its own pre-stated bar.</p>
+
+<div class="toy"><b>Toy (from <code>cards/_toys/toys.py</code>).</b> Three banks with net income 100 and an illustrative \(\omega=2.6\):
+<ul>
+<li>A: headroom 50, \(\varphi=0.50\): envelope 0.50, \(F=0.440\), slope 0.700.</li>
+<li>B: headroom 150, \(\varphi=1.50\): envelope 1.00, \(F=0.817\), slope 0.168.</li>
+<li>C: headroom 400, \(\varphi=4.00\): envelope 1.00, \(F=0.958\), slope 0.016.</li>
+</ul>
+Hand check: at \(\varphi=1,\omega=2\), \(F=2-\sqrt2=0.5858\). A bank at \((\varphi,y)=(1.5,0.55)\) has implied \(\omega=1.602\); if it moves to \((2.0,0.70)\), the change 0.150 splits into 0.061 along the curve and 0.089 off it. A linear fit with slope 0.02 would call only 0.010 "headroom" and the rest "behaviour".</div>
+
+<div class="diff"><b>How it differs from the standard tool.</b> The usual payout regression (OLS or a Lintner partial-adjustment model) assumes a constant marginal effect of headroom, SCB or projected losses on the payout ratio, everywhere. Budyko assumes two hard limits and a smooth saturating curve between them, so the marginal effect is a function of where the bank sits. It also gives a two-part attribution (along the curve vs off it) that a dummy-variable regression cannot: the regression's "era effect" absorbs any curvature it cannot model.</div>
+
+<p class="cite">Fu's equation as implemented in budykoR 1.1.0 (<code>budyko_sim</code>, <code>budyko_fit</code>, R/functions.R, read 2026-12-08); Fu (1981) original not read. Decomposition: Wang &amp; Hejazi (2011), <i>Water Resour. Res.</i> 47, doi:10.1029/2010WR010283, section 2.2 and Figure 1 (read online). Section and equation numbers otherwise not checked.</p>

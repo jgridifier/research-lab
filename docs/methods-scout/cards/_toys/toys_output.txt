@@ -96,7 +96,11 @@ R2: SCB 0.04  dd 0.16  both 0.2947  -> bits I1 = 0.0294  I2 = 0.1258  I12 = 0.25
 MMI: redundancy = min = 0.0294  unique SCB = 0.0  unique dd = 0.0963  synergy = I12 - max = 0.1261
 OLS standardized betas: SCB 0.842  dd -1.158 (SCB flips to positive);  commonality: unique SCB 0.1347  unique dd 0.2547  common -0.0947
 Idep (Kay & Ince 2018): unique SCB = 0.0248  unique dd = 0.1211  redundancy = 0.0046  synergy = 0.1013
-zero-synergy line b = a/c = 0.5 ; with b = 0.9 the weak source (SCB) has partial corr with T given dd = 0.401
+zero-synergy line b = a/c = 0.5 ; with b = 0.9 the weak source (SCB) has partial corr with T given dd =/workspace/rl-scout-1208/docs/methods-scout/cards/_toys/../../runs/2026-12-01/wsyn/wsynpy.py:49: RuntimeWarning: invalid value encountered in divide
+  P = W / np.abs(W)
+/workspace/rl-scout-1208/docs/methods-scout/cards/_toys/../../runs/2026-12-01/wsyn/wsynpy.py:51: RuntimeWarning: Mean of empty slice
+  v = np.nanmean(P, axis=0) if np.isnan(P).any() else P.mean(axis=0)
+ 0.401
 == Phase slope index (2026-11-24): two series, three neighbouring frequency bins; coherency C(f) = |C| e^{i phi}
 phase rises 0.30 rad per bin -> terms Im(C*(f)C(f+df)) = [0.1891, 0.1655]  PSI = 0.3546 (positive: first series leads)
 same magnitudes, zero phase (instantaneous mixing): PSI = 0.0
@@ -136,3 +140,11 @@ n = 92 months -> 4186 month pairs; with a site effect u (Var 1) and pair noise e
   simulated Var(mean pair d) over 4,000 draws = 0.04473
 trending series 0..11, circularly shifted by 4: [8, 9, 10, 11, 0, 1, 2, 3, 4, 5, 6, 7] -> one jump of -11 where every other step is +1
   for a random walk the wrap jump is (first - last) value, sd = sqrt(n - 1) steps = 9.54 steps at n = 92
+== Budyko-Fu (2026-12-08): supply/demand curve on a 3-bank toy
+  bank A (headroom-limited): NI = 100, headroom H = 50 -> phi = 0.50; envelope min(1,phi) = 0.50; Fu(phi; w=2.6) = 0.440; dy/dphi = 0.700
+  bank B (in between): NI = 100, headroom H = 150 -> phi = 1.50; envelope min(1,phi) = 1.00; Fu(phi; w=2.6) = 0.817; dy/dphi = 0.168
+  bank C (earnings-limited): NI = 100, headroom H = 400 -> phi = 4.00; envelope min(1,phi) = 1.00; Fu(phi; w=2.6) = 0.958; dy/dphi = 0.016
+  hand check at phi = 1, w = 2: 1 + 1 - 2^(1/2) = 0.5858 | code: 0.5858
+  implied w for a bank at (phi 1.5, y 0.55): 1.602
+  it moves to (phi 2.0, y 0.70): change 0.150 = along-curve 0.061 + off-curve 0.089  (Wang-Hejazi split)
+  a linear fit y = a + 0.02 phi would call the along-curve part 0.02 x 0.5 = 0.01 and the rest 'behaviour'

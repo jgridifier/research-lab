@@ -1,0 +1,175 @@
+{
+ "issue": 125,
+ "name": "Budyko–Fu supply/demand curve (budykoR)",
+ "title": "Is the stress test the limit on bank payouts? Mostly not",
+ "field": "catchment hydrology (Budyko framework; Fu 1981; Wang & Hejazi 2011; budykoR)",
+ "what": "Hydrology's water-energy curve: payouts capped by earnings (supply) and stressed capital headroom (demand), one shape parameter ω between them.",
+ "verdict": "Interesting",
+ "grade": "contested: the envelope is long-standing, per-unit ω and along-curve attribution are disputed (Reaver et al. 2022)",
+ "pick_eff": "M",
+ "pick_line": "A storage-aware Budyko curve with shrunk firm ω, so the curve can beat a flat mean out of sample.",
+ "data": "Real public data: Fed DFAST results 2013–2025 and FR Y-9C payouts; 329 firm-years, 39 firms",
+ "one": "97% of bank-years are earnings-limited, so OLS sees no headroom effect; the curve still fits worse than a mean.",
+ "novelty": "exotic-transfer",
+ "picture": {
+  "type": "images",
+  "la": "Usual view: payout ratio vs stress headroom, OLS slope 0.003 (p = 0.75): no link",
+  "a": "../fig/2026-12-08/budyko_std_ols.png",
+  "lb": "Budyko space: 96.7% of firm-years are right of 1 (earnings-limited), where the curve is flat",
+  "b": "../fig/2026-12-08/budyko_space.png"
+ },
+ "findings": [
+  {
+   "h": "Headroom almost never binds: 96.7% of bank-years are earnings-limited, which is why OLS finds no link.",
+   "t": "329 firm-years: median headroom is 2.82× net income; 11 firm-years (3.3%) have headroom below earnings. OLS of payout ratio on headroom/NI: slope 0.003, p = 0.75, R² 0.0003. Split at φ = 1: slope 0.35 below (n = 11) vs −0.003 above (90% CI −0.042 to 0.038). Implied effect of a 1-point SCB rise at the median binding bank: −0.17 on the payout ratio from the Fu curve vs −0.002 from OLS.",
+   "note": "Pre-stated bar (slope ratio ≥ 3 with a bootstrap CI excluding 1) not testable: 11 points leave the CI undefined. Read as a mechanism, not a measured effect. Computed.",
+   "chart": {
+    "type": "hbars",
+    "title": "Share of firm-years (%)",
+    "max": 100,
+    "rows": [
+     [
+      "earnings-limited (φ ≥ 1)",
+      96.7,
+      "teal",
+      "96.7%"
+     ],
+     [
+      "headroom-limited (φ < 1)",
+      3.3,
+      "amber",
+      "3.3%"
+     ],
+     [
+      "paid above earnings (y > 1)",
+      14.3,
+      "muted",
+      "14.3%"
+     ],
+     [
+      "within 10% of a limit",
+      21.3,
+      "muted",
+      "21.3%"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "The curve itself fits worse than a flat average: banks sit far below both limits.",
+   "t": "Pooled Fu ω = 1.48 (budykoR gives 1.47702, same as ours). R² −0.030 on firm-years and −0.165 on long-term firm means (36 firms, post-hoc). Median retention gap 1 − y/min(1, φ) = 0.42: banks kept about 42% of what the nearer limit allowed. Nulls on R²: within-year permutation p = 0.19 (miss), per-firm circular shift p = 0.001. Retention gap by era (post-hoc): 0.32 (2013–19), 0.46 (2020–21), 0.44 (2022–25); 2022–25 minus 2013–19 = +0.12, firm-cluster 90% CI −0.10 to 0.19, and the within-firm median change is 0 (31 firms).",
+   "note": "Pre-stated: promising if both nulls p ≤ 0.05; a miss. What signal there is comes from timing within firms, not from cross-bank differences. Computed.",
+   "miss": true,
+   "chart": {
+    "type": "hbars",
+    "title": "Median retention gap 1 − y/min(1, φ) by era",
+    "max": 0.6,
+    "rows": [
+     [
+      "2013–2019",
+      0.318,
+      "muted",
+      "0.32"
+     ],
+     [
+      "2020–2021 (restrictions)",
+      0.457,
+      "amber",
+      "0.46"
+     ],
+     [
+      "2022–2025",
+      0.44,
+      "teal",
+      "0.44"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "The era split gives the opposite answer to OLS, but rests on the contested trajectory assumption.",
+   "t": "24 firms in both 2014–19 and 2021–25: mean payout ratio +0.039. Budyko split: along the curve +0.045 (90% CI 0.015 to 0.084), off the curve −0.006 (−0.106 to 0.096). OLS era dummy: headroom part +0.007, era part +0.031 (p = 0.73).",
+   "note": "Pre-stated 'different answer' bar met. But ω by year ranged 1.32–2.90 within 2014–19, so banks do not keep their ω; the New use avenue tests whether this split is usable. Computed.",
+   "chart": {
+    "type": "hbars",
+    "title": "Size of each part of the +0.039 change (sign in label)",
+    "max": 0.05,
+    "rows": [
+     [
+      "Budyko: along the curve",
+      0.045,
+      "teal",
+      "+0.045"
+     ],
+     [
+      "Budyko: off the curve",
+      0.006,
+      "teal",
+      "−0.006"
+     ],
+     [
+      "OLS: headroom term",
+      0.007,
+      "amber",
+      "+0.007"
+     ],
+     [
+      "OLS: era dummy",
+      0.031,
+      "amber",
+      "+0.031"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Walk-forward: no gain over ARDL; the 2020 restriction dip did not appear.",
+   "t": "Test years 2016–2025, 242 firm-years, same-year payout ratio (descriptive, contemporaneous headroom). RMSE: climatology 0.448, OLS 0.452, Fu curve 0.452, ARDL(1,0) 0.410, Fu + lag 0.413, SARIMAX(1,0,0)+exog 0.792 (117 firm fits). Fu + lag vs ARDL: MSE +0.0019 (90% CI −0.0074 to 0.011), better in 6 of 10 years. ω in 2020 = 1.38, not below every 2014–19 year (range 1.32–2.90). Next-year payouts fit no better than same-year (R² −0.046 vs −0.040).",
+   "note": "Pre-stated: Fu ≤ OLS met by 0.0004 (CI spans 0); Fu + lag beating ARDL and SARIMAX: miss; 2020 dip: miss. Computed.",
+   "miss": true,
+   "chart": {
+    "type": "hbars",
+    "title": "Walk-forward RMSE, payout ratio (lower is better)",
+    "max": 0.8,
+    "rows": [
+     [
+      "climatology",
+      0.448,
+      "muted",
+      "0.448"
+     ],
+     [
+      "OLS",
+      0.452,
+      "muted",
+      "0.452"
+     ],
+     [
+      "Fu curve (1 parameter)",
+      0.452,
+      "teal",
+      "0.452"
+     ],
+     [
+      "ARDL(1,0)",
+      0.41,
+      "amber",
+      "0.410"
+     ],
+     [
+      "Fu + lag",
+      0.413,
+      "teal",
+      "0.413"
+     ],
+     [
+      "SARIMAX(1,0,0)+exog",
+      0.792,
+      "amber",
+      "0.792"
+     ]
+    ]
+   }
+  }
+ ]
+}

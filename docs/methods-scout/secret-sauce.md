@@ -1018,8 +1018,30 @@ Noise-floor ledger for Q2.3: per program, the XD posterior probability that the 
 
 **Q3: does payout-mix turnover between banks kink at the SCB floor?** Pitch: banks as sites within each stress-test year, payout parts (dividends, net buybacks, retained) as the community, stress drawdown / SA pre-tax income / size as gradients; the 2.5% floor predicts a flat drawdown spline below 2.5 points. Math: Bray–Curtis of parts; within-year pairs only; knot at 2.5; statistic = share of the drawdown spline's rise above 2.5; null: within-year drawdown shuffle (999). Why: the 11-30 balance regressions are linear and found only a weak channel effect (t −1.77). Closest prior: our 11-30 CoDa card; no GDM use on bank payouts found (one search). Test (pre-stated): ≥ 70% of the rise above 2.5 at shuffle p ≤ 0.05, robust to dropping 2020; descriptive only, no Y-9C forecasts.
 
+## Budyko–Fu supply/demand curve (catchment hydrology)
+
+*2026-12-08 scheduled scout, aimed at Q3.1–Q3.3 (real public DFAST + Y-9C). Grounded in [2026-12-08](2026-12-08.html#budyko-fu); card [m/budyko-fu.html](m/budyko-fu.html); issue [#125](https://github.com/jgridifier/research-lab/issues/125). Home-field verdict: contested (envelope long-standing; per-unit ω and along-curve attribution disputed). Interesting. Novelty: exotic-transfer.*
+
+**Found via.** Web search 2026-12-08 about 2:22 PM ET → [tylerbhampton/budykoR](https://github.com/tylerbhampton/budykoR).
+
+### 1 · Engineering (effort S)
+
+**budykofast: Budyko fits, implied ω, the Wang–Hejazi split and both nulls in one vectorized call.** Pitch: Newton/Brent on ω with the analytic ∂F/∂ω, monotone root for implied ω, permutation and circular-shift nulls and a cluster bootstrap built in, dropped points reported. Math: F = 1 + φ − (1 + φ^ω)^(1/ω); ∂F/∂ω = G·[ln(1 + φ^ω)/ω² − φ^ω ln φ /(ω(1 + φ^ω))], G = (1 + φ^ω)^(1/ω). Why: budykoR is grid / nls only, drops y > φ silently and has no nulls. Closest prior: budykoR 1.1.0; hydroTools `budyko_fit`; no library with nulls found (not a dedicated search). Test: |Δω| ≤ 1e-6 vs budykoR; 999-draw nulls on 329 rows < 2 s; implied ω on 1e6 points < 1 s; nulls size 3–7% on 500 no-link panels.
+
+### 2 · Math (top pick, effort M)
+
+**A storage-aware, shrunk Budyko curve for short, noisy bank panels.** Pitch: payouts draw on capital (storage), and each bank has its own policy; add both. Math: P* = NI + κ·S_{t−1} (start-of-year CET1 above requirement), y* = E/P* = F(E0/P*; ω_i) + ε, log(ω_i − 1) ~ N(μ, τ²) by marginal likelihood (Laplace), errors-in-variables on φ; κ = τ = 0 is today's model. Why: today's curve had R² −0.03, so neither the binding question nor the era split can be read off it. Closest prior: Zhang et al. (2008) J. Hydrol. 360:117–131 (variable time-scale Budyko water balance; title from the Berghuijs et al. 2020 reference list, not read); no finance use found. Test: walk-forward 2016–2025 R² > 0 and RMSE ≤ ARDL (0.410) with year-block 90% CI of the MSE difference < 0; above-supply firm-years 14.3% → ≤ 5%; within-year permutation p ≤ 0.05; synthetic ω_i coverage 85–95%. Kill: out-of-sample R² ≤ 0.
+
+### 3 · New use on our data (effort S)
+
+**Q3.3: do banks follow their own Budyko curve from test to test?** Pitch: Reaver et al.'s trajectory test, on banks, before any along-curve attribution is trusted. Math: implied ω_it per bank and test; Spearman ρ of ω_it vs ω_it' over consecutive tests; within-bank share of ω variance; null: within-year bank-label shuffle (999). Why: today's era split (+0.045 along the curve) contradicts OLS (+0.031 era); this decides which is usable. Closest prior: Reaver, Kaplan, Klammler & Jawitz (2022) HESS 26:1507–1525 (abstract read). Test: usable only if ρ ≥ 0.5, shuffle p ≤ 0.05 and within-bank share < 50%; else withdraw the A2 split.
+
 ## Citations used (verified)
 
+- Reaver, N. G. F., Kaplan, D. A., Klammler, H. & Jawitz, J. W. (2022). Theoretical and empirical evidence against the Budyko catchment trajectory conjecture. *Hydrology and Earth System Sciences* 26:1507–1525. doi:10.5194/hess-26-1507-2022 (abstract, preprint abstract/conclusions and review record read 2026-12-08).
+- Wang, D. & Hejazi, M. (2011). Quantifying the relative contribution of the climate and direct human impacts on mean annual streamflow in the contiguous United States. *Water Resources Research* 47. doi:10.1029/2010WR010283 (abstract and section 2.2 read 2026-12-08).
+- Berghuijs, W. R., Gnann, S. J. & Woods, R. A. (2020). Unanswered questions on the Budyko framework. *Hydrological Processes* 34(26):5699–5703. doi:10.1002/hyp.13958 (bibliographic record and reference list only).
+- budykoR 1.1.0 (Tyler B. Hampton, GitHub tylerbhampton/budykoR); README Fu example reproduced 2026-12-08.
 - Ferrier, S., Manion, G., Elith, J. & Richardson, K. (2007). Using generalized dissimilarity modelling to analyse and predict patterns of beta diversity in regional biodiversity assessment. *Diversity and Distributions* 13:252–264. doi:10.1111/j.1472-4642.2007.00341.x (abstract read 2026-12-07).
 - Mokany, K., Ware, C., Woolley, S. N. C., Ferrier, S. & Fitzpatrick, M. C. (2022). A working guide to harnessing generalized dissimilarity modelling for biodiversity analysis and conservation assessment. *Global Ecology and Biogeography* 31:802–821. doi:10.1111/geb.13459 (abstract and section 1.1 read 2026-12-07).
 - Woolley, S. N. C., Foster, S. D., O'Hara, T. D., Wintle, B. A. & Dunstan, P. K. (2017). Characterising uncertainty in generalised dissimilarity models. *Methods in Ecology and Evolution* 8:985–995. doi:10.1111/2041-210X.12710 (abstract read 2026-12-07).

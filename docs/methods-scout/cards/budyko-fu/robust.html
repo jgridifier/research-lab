@@ -1,0 +1,18 @@
+<p><b>Grade: contested.</b> The global Budyko envelope (two limits, a saturating curve across many catchments) is a long-standing, widely used constraint in hydrology. The parametric, per-catchment use we rely on (a unit-specific \(\omega\), and attributing change by moving along the unit's curve) is directly disputed.</p>
+<h4>What we read</h4>
+<ul>
+<li><b>Reaver, Kaplan, Klammler &amp; Jawitz (2022)</b>, "Theoretical and empirical evidence against the Budyko catchment trajectory conjecture", <i>HESS</i> 26:1507–1525 (abstract, the discussion preprint's abstract and conclusions, and the open review record read). On 728 UK and US reference catchments, catchments "rarely follow Budyko curve trajectories", and \(\omega\)-type parameters "are not transferable between catchments or across time"; the specific functional forms are "arbitrary". Reviewers asked for broader climate coverage (humid catchments only) before publication.</li>
+<li><b>Wang &amp; Hejazi (2011)</b>, <i>Water Resour. Res.</i> 47, doi:10.1029/2010WR010283 (abstract and section 2.2 read). The along-curve / off-curve split on 413 MOPEX watersheds, 1948–1970 vs 1971–2003. It rests on the assumption that, without human impact, a watershed moving in aridity stays on its own curve, the assumption Reaver et al. test.</li>
+<li><b>Berghuijs, Gnann &amp; Woods (2020)</b>, "Unanswered questions on the Budyko framework", <i>Hydrol. Process.</i> 34(26):5699–5703, doi:10.1002/hyp.13958 (bibliographic record and reference list only; full text not read).</li>
+<li>A 2020 review in <i>Water</i> 12(8):2201 on separating climate and human impacts on runoff lists the Wang–Hejazi split among the standard methods (snippet read): evidence of practitioner uptake.</li>
+</ul>
+<h4>Replications and benchmarks</h4>
+<ul>
+<li>We reproduced the budykoR README example exactly (Fu \(\omega\) 2.05, MAE 0.0698, R² 0.6139 on its simulated 20-year test data generated at \(\omega=2\)), and the nls fit gives 2.001006 in both budykoR and our Python code. That checks code, not the science.</li>
+<li>No independent simulation study of the split's error was read today.</li>
+</ul>
+<h4>Implementation maintenance</h4>
+<ul>
+<li>budykoR 1.1.0 (Tyler B. Hampton; GitHub only, 3 stars, created 2020-02-17, last push 2024-04-19; DESCRIPTION says GPL-3, the repo shows no license file). Grid search or <code>stats::nls</code>; silently drops points with \(y&gt;\varphi\) or \(\varphi&gt;20\); no nulls or uncertainty.</li>
+<li>hydroTools (rpkgs, GitHub) also has a Fu <code>budyko_fit</code>; not run.</li>
+</ul>

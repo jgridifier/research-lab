@@ -416,3 +416,19 @@ print("  simulated Var(mean pair d) over 4,000 draws =", round(float(mpd.var()),
 tr_ = np.arange(12.0); sh = np.roll(tr_, 4)
 print("trending series 0..11, circularly shifted by 4:", sh.astype(int).tolist(), "-> one jump of", int(sh[4] - sh[3]), "where every other step is +1")
 print("  for a random walk the wrap jump is (first - last) value, sd = sqrt(n - 1) steps =", round(math.sqrt(91), 2), "steps at n = 92")
+
+# ===================== Budyko-Fu (2026-12-08) =====================
+print("== Budyko-Fu (2026-12-08): supply/demand curve on a 3-bank toy")
+from scipy.optimize import brentq as _brentq
+def _fu(phi, w): return 1 + phi - (1 + phi**w) ** (1 / w)
+def _dfu(phi, w): return 1 - phi**(w - 1) * (1 + phi**w) ** (1 / w - 1)
+for name, ni, h in [("A (headroom-limited)", 100, 50), ("B (in between)", 100, 150), ("C (earnings-limited)", 100, 400)]:
+    phi = h / ni
+    print(f"  bank {name}: NI = {ni}, headroom H = {h} -> phi = {phi:.2f}; envelope min(1,phi) = {min(1,phi):.2f};"
+          f" Fu(phi; w=2.6) = {_fu(phi,2.6):.3f}; dy/dphi = {_dfu(phi,2.6):.3f}")
+print("  hand check at phi = 1, w = 2: 1 + 1 - 2^(1/2) =", round(2 - 2**0.5, 4), "| code:", round(_fu(1.0, 2.0), 4))
+w_i = _brentq(lambda w: _fu(1.5, w) - 0.55, 1.0001, 200)
+print(f"  implied w for a bank at (phi 1.5, y 0.55): {w_i:.3f}")
+c = _fu(2.0, w_i) - 0.55; b = 0.70 - _fu(2.0, w_i)
+print(f"  it moves to (phi 2.0, y 0.70): change 0.150 = along-curve {c:.3f} + off-curve {b:.3f}  (Wang-Hejazi split)")
+print("  a linear fit y = a + 0.02 phi would call the along-curve part 0.02 x 0.5 =", round(0.02*0.5, 3), "and the rest 'behaviour'")
