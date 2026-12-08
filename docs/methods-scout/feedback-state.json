@@ -1,7 +1,7 @@
 {
   "version": 1,
   "repo": "jgridifier/research-lab",
-  "updated_at": "2026-12-07T19:50:00Z",
+  "updated_at": "2026-12-08T12:36:14Z",
   "issues": {
     "46": {
       "issue": 46,
@@ -166,7 +166,7 @@
         "repo": "https://github.com/jgridifier/ecotraj-py",
         "ticket": null,
         "finish": "Agent-ready library (finish-line spec in FEEDBACK.md)",
-        "updated_at": "2026-11-30T12:36:02Z",
+        "updated_at": "2026-12-08T12:36:14Z",
         "steps": [
           {
             "n": 1,
@@ -194,9 +194,10 @@
           {
             "n": 4,
             "title": "Release readiness",
-            "status": "todo",
+            "status": "done",
             "do": "Version 0.1.0, with the sdist and wheel built in CI.",
-            "accept": "twine check passes and the built wheel passes the non-R tests on 3.11 and 3.13."
+            "accept": "twine check passes and the built wheel passes the non-R tests on 3.11 and 3.13.",
+            "result": "2026-12-08: CI now has a package job (ecotraj-py PR #19, squash 8022edf, CI green) that builds the sdist and wheel (ecotrajpy-0.1.0), passes twine check on both, and runs the non-slow suite against the wheel installed in a clean venv (import checked from site-packages): 1,554 passed, 20 xfailed on Python 3.11 and on 3.13. No publish step, no token. Release-workflow PR #17 (trusted publishing) left open and untouched. Step 5 (PyPI) still waits on Jared's go."
           },
           {
             "n": 5,
@@ -273,11 +274,11 @@
         }
       ],
       "build_plan": {
-        "library": "codynfast (working name)",
-        "repo": "not created yet",
+        "library": "codynfast",
+        "repo": "https://github.com/jgridifier/codynfast",
         "ticket": 96,
         "finish": "Agent-ready library (finish-line spec in FEEDBACK.md)",
-        "updated_at": "2026-11-29T20:30:00Z",
+        "updated_at": "2026-11-29T23:30:00Z",
         "steps": [
           {
             "n": 1,
@@ -308,17 +309,18 @@
           {
             "n": 4,
             "title": "Judging layer",
-            "status": "doing",
+            "status": "done",
             "do": "Add diagnostics(): VR asked of shares (fail), T below the minimum, trending series under a wrapping null (warn), and ties in ranks. Add null_test() and HOW_TO_JUDGE.md, with the minimum T from the step-2 power curve.",
             "accept": "Every check is driven to pass, warn and fail in tests.",
-            "result": "2026-11-25 (published 2026-11-29), power input done (pre-registered, runs/2026-11-25-build/PREREG.md C4, merged in PR #110 before the run; SYNTHETIC, 10 entities, B = 199, 500 panels per cell): raw-volume VR with the wrap null holds size at every T (either tail 0.042-0.060 for T = 10-62). Power to flag compensation in 5 planted pairs at signal = noise (a = 1): 0.51 at T = 20, 0.77 at T = 40, 0.92 at T = 62, so the minimum T for 80% power is 62 on the tested grid (40 falls just short); at half that signal power stays below 0.24 up to T = 62. Trends break the null: one shared trend makes VR read 'synchrony' 89-100% of the time at T >= 20 (random-sign trends 9-12%), and the pre-written warning rule (trend R² >= 50%) would not fire because the median trend R² is only 0.17-0.19, so the warning must test for a common trend in the total instead. Still to do: diagnostics(), null_test(), HOW_TO_JUDGE.md and the pass/warn/fail unit tests (needs the repo, ticket #96). 2026-11-29: independent re-run of the power study agrees (size 0.046-0.072 at T >= 20; power at signal = noise 0.49 / 0.63 / 0.80 / 0.92 at T = 20 / 30 / 40 / 62, so 40 reaches 0.798, inside the 0.01 Monte-Carlo error of the bar, and the minimum T on the tested grid is still 62). Judging-layer prototype written and tested in runs/2026-11-29-build/codyn: diagnostics() (shares fail; T below 62 warn, below 20 fail; common-trend warn; rank ties; missing cells) and null_test() with verdicts, 6 unit tests all pass, plus a HOW_TO_JUDGE.md draft. The warning rule was changed after seeing the study (trend of the community total, R2 >= 0.5; POST HOC, not pre-registered) and on fresh seeds flags 88-94% of shared-trend panels and 0-0.8% of null and compensation panels (3.6-9% of random-trend panels). Still to do: move diagnostics(), null_test() and HOW_TO_JUDGE.md into the library repo and its CI (the repo is not created yet; ticket #96)."
+            "result": "2026-11-25 (published 2026-11-29), power input done (pre-registered, runs/2026-11-25-build/PREREG.md C4, merged in PR #110 before the run; SYNTHETIC, 10 entities, B = 199, 500 panels per cell): raw-volume VR with the wrap null holds size at every T (either tail 0.042-0.060 for T = 10-62). Power to flag compensation in 5 planted pairs at signal = noise (a = 1): 0.51 at T = 20, 0.77 at T = 40, 0.92 at T = 62, so the minimum T for 80% power is 62 on the tested grid (40 falls just short); at half that signal power stays below 0.24 up to T = 62. Trends break the null: one shared trend makes VR read 'synchrony' 89-100% of the time at T >= 20 (random-sign trends 9-12%), and the pre-written warning rule (trend R² >= 50%) would not fire because the median trend R² is only 0.17-0.19, so the warning must test for a common trend in the total instead. Still to do: diagnostics(), null_test(), HOW_TO_JUDGE.md and the pass/warn/fail unit tests (needs the repo, ticket #96). 2026-11-29: independent re-run of the power study agrees (size 0.046-0.072 at T >= 20; power at signal = noise 0.49 / 0.63 / 0.80 / 0.92 at T = 20 / 30 / 40 / 62, so 40 reaches 0.798, inside the 0.01 Monte-Carlo error of the bar, and the minimum T on the tested grid is still 62). Judging-layer prototype written and tested in runs/2026-11-29-build/codyn: diagnostics() (shares fail; T below 62 warn, below 20 fail; common-trend warn; rank ties; missing cells) and null_test() with verdicts, 6 unit tests all pass, plus a HOW_TO_JUDGE.md draft. The warning rule was changed after seeing the study (trend of the community total, R2 >= 0.5; POST HOC, not pre-registered) and on fresh seeds flags 88-94% of shared-trend panels and 0-0.8% of null and compensation panels (3.6-9% of random-trend panels). Still to do: move diagnostics(), null_test() and HOW_TO_JUDGE.md into the library repo and its CI (the repo is not created yet; ticket #96). 2026-11-29 (codynfast fed6ebd, CI green on 3.10-3.13): diagnostics() with 5 checks (shares fail; T < 20 fail, 20-61 warn, >= 62 pass; common-trend warn, POST HOC rule; rank ties; missing cells) and null_test() with verdicts; every check driven to pass, warn and fail in 22 judge tests (46 tests total); HOW_TO_JUDGE.md quotes the C4 power numbers. Pass."
           },
           {
             "n": 5,
             "title": "Docs, packaging and skill card: agent-ready",
-            "status": "todo",
+            "status": "done",
             "do": "Build the library's own repo + human Pages site in the Google Research style built from the template (docs/methods-scout/library-site-template/). Also write AGENTS.md, llms.txt, API docs, CHANGELOG, CITATION (Hallett et al. 2016), NOTICE, quickstart and SKILL.md.",
-            "accept": "The quickstart and README blocks run in CI, the build passes and every page of the template-built Pages site returns 200 with no unfilled {{tokens}}. Nothing is published or promoted."
+            "accept": "The quickstart and README blocks run in CI, the build passes and every page of the template-built Pages site returns 200 with no unfilled {{tokens}}. Nothing is published or promoted.",
+            "result": "2026-11-29: repo https://github.com/jgridifier/codynfast with AGENTS.md, llms.txt, docs/api.md, CHANGELOG, CITATION.cff, NOTICE, SKILL.md, examples/agent_quickstart.py; README blocks and quickstart run in CI; python -m build + twine check pass; 9-page template site at https://jgridifier.github.io/codynfast/ (all 200, no unfilled tokens). Speed re-timed: all metrics + 999-draw Numba null 0.14 s at 2,000 x 40 (4 vCPU). Nothing published or promoted."
           }
         ]
       }
@@ -370,17 +372,18 @@
       ],
       "build_plan": {
         "library": "proprlite",
-        "repo": "jgridifier/proprlite (not created yet)",
+        "repo": "https://github.com/jgridifier/proprlite",
         "ticket": 90,
         "finish": "Agent-ready library (finish-line spec in FEEDBACK.md)",
-        "updated_at": "2026-11-29T20:30:00Z",
+        "updated_at": "2026-12-01T20:05:00Z",
         "steps": [
           {
             "n": 1,
             "title": "Repo plus core, with parity",
-            "status": "todo",
+            "status": "done",
             "do": "Create jgridifier/proprlite from the ecotraj-py layout and port runs/2026-11-17/lovell/proprlite.py: clr, vlr, phi, rho, pairwise_rho, partial_increment (default), partial_level (warned), cyclic_shift_pvalue and bh.",
-            "accept": "The identity suite passes. E4 ρ = −0.6976291186 and level-partial ρ = −0.8820532158 to ≤ 1e-9, and the increment cyclic p is 1/55. Match propr (from the CRAN archive) to ≤ 1e-10 if it installs; otherwise the README says the identities are the oracle."
+            "accept": "The identity suite passes. E4 ρ = −0.6976291186 and level-partial ρ = −0.8820532158 to ≤ 1e-9, and the increment cyclic p is 1/55. Match propr (from the CRAN archive) to ≤ 1e-10 if it installs; otherwise the README says the identities are the oracle.",
+            "result": "2026-11-29 (proprlite fa58d53): identity suite passes; anonymised parity fixture reproduces increment rho -0.6976291186, level-partial rho -0.8820532158 (< 1e-14) and cyclic p = 1/55 exactly."
           },
           {
             "n": 2,
@@ -402,16 +405,18 @@
           {
             "n": 4,
             "title": "Judging layer",
-            "status": "todo",
+            "status": "done",
             "do": "Add diagnostics(): zeros (fail unless a replacement rule is given), T below the minimum (warn), an estimated or noisy market proxy (fail for the partial test), and use of partial_level (warn). Add null_test() returning p, BH q and a verdict, plus docs/HOW_TO_JUDGE.md.",
-            "accept": "Each check is driven to pass, warn and fail in unit tests. A noisy-proxy input returns fail."
+            "accept": "Each check is driven to pass, warn and fail in unit tests. A noisy-proxy input returns fail.",
+            "result": "2026-11-29: diagnostics() (zeros, T below 30, noisy proxy fails the partial test, partial_level warns) and null_test() with p, BH q and verdict; each check driven to pass/warn/fail; noisy-proxy input returns fail. Re-timed fused backend: 0.090 s at 500 x 62 and 2.95 s at 5,000 x 62 (bar 3 s, close), peak RSS 2.0 GB."
           },
           {
             "n": 5,
             "title": "Docs, packaging and skill card: agent-ready",
-            "status": "todo",
+            "status": "done",
             "do": "Build the library's own repo + human Pages site in the Google Research style built from the template (docs/methods-scout/library-site-template/). Also write AGENTS.md, llms.txt, docs/api.md, CHANGELOG, CITATION.cff (Lovell 2015; Quinn 2017), NOTICE, examples/agent_quickstart.py and SKILL.md. Build the sdist and wheel and publish nothing.",
-            "accept": "The quickstart and README blocks run in CI, twine check passes and every page of the template-built Pages site returns 200 with no unfilled {{tokens}}. Promotion only with Jared's dated APPROVAL.md."
+            "accept": "The quickstart and README blocks run in CI, twine check passes and every page of the template-built Pages site returns 200 with no unfilled {{tokens}}. Promotion only with Jared's dated APPROVAL.md.",
+            "result": "2026-11-29: docs, site, CI and packaging pushed (92d019e); CI and Pages were still queued behind the account-wide Actions queue at report time. 2026-12-01 verification (proprlite 9f14813): CI green (tests on Python 3.10–3.13 including tests/test_readme.py, which runs the README blocks, plus build); local run 33 tests pass; python -m build gives a py3-none-any wheel and sdist and twine check passes; all 9 template pages at https://jgridifier.github.io/proprlite/ return 200 with no unfilled {{tokens}}. Nothing published or promoted. Quickstart is 16 lines (this step has no line cap)."
           }
         ]
       }
@@ -498,11 +503,11 @@
         }
       ],
       "build_plan": {
-        "library": "ebnmfast (working name)",
-        "repo": "not created yet",
+        "library": "ebnmfast",
+        "repo": "https://github.com/jgridifier/ebnmfast",
         "ticket": 94,
         "finish": "Agent-ready library (finish-line spec in FEEDBACK.md)",
-        "updated_at": "2026-11-29T22:15:00Z",
+        "updated_at": "2026-12-01T20:05:00Z",
         "steps": [
           {
             "n": 1,
@@ -550,16 +555,18 @@
           {
             "n": 4,
             "title": "Judging layer",
-            "status": "doing",
+            "status": "blocked",
             "do": "Add diagnostics(): σ̂ estimated from < 3 points (warn), n below the power-study minimum, π0 near 1 (nothing to find), and the log-likelihood gap between normal and ash (heavy tails). Add null_test() (sign-flip of x) and HOW_TO_JUDGE.md.",
-            "accept": "Every check is driven to pass, warn and fail in tests. The minimum number of programs for 80% power is published."
+            "accept": "Every check is driven to pass, warn and fail in tests. The minimum number of programs for 80% power is published.",
+            "result": "2026-11-29 (ebnmfast 7159930, CI green 3.10-3.13; pre-registered research/PREREG-E4.md, pushed before the run; SYNTHETIC, effect 1.5 sigma in 10% of units, 400 reps): diagnostics() (n vs minimum, constant s, pi0 >= 0.98, normal-vs-ash log-lik gap, and the standing lfsr-calibration WARN from step 3) and null_test() (sign-flip of the flagged posterior-mean sum) are in the library with 43 tests. MISS: flag power 10.7% / 10.2% / 17.0% / 24.5% / 36.5% at n = 50 / 100 / 200 / 500 / 1,000, so the 80%-power minimum is not reached on the tested grid; the library warns below n = 1,000 as a stop-gap, not a power-based minimum. The sign-flip null test has essentially no power (0.0-0.7%) because the symmetric prior is invariant to sign flips; it needs a redesign (pre-registered) before step 4 can pass. Several checks have only pass/warn levels, so the pass/warn/fail-for-every-check bar is also not fully met. 2026-11-30 (E4b, pre-registered 069cb48): flag power reaches 80% first at n = 5,000. 2026-12-01: redesign pre-registered in ebnmfast 16eb39f (PREREG-E4c: parametric-bootstrap likelihood-ratio null test vs the all-null model, size check, new power grid, and fail levels for every diagnostics check); implementation and run in progress. 2026-12-01 E4c (ebnmfast 3ac3bcf, CI green; pre-registered 16eb39f before any run; SYNTHETIC; B = 200, parametric B = 50, a logged amendment from 100): the redesigned null test is a parametric-bootstrap likelihood-ratio test against the all-null model. Size at 5%: 0.020 / 0.020 / 0.015 / 0.065 / 0.030 at n = 50 / 100 / 200 / 500 / 1,000 (pre-registered bar 0.03–0.07: MISS at n ≤ 200, conservative; the n = 2,000 null cell did not finish). Power at a 1.5σ effect: 0.215 / 0.350 / 0.495 / 0.850 / 0.990 / 1.000 at n = 50 … 2,000, so the published 80%-power minimum is n = 500 (at 1.0σ, 0.74 at n = 2,000: not reached). Every diagnostics check now has pass, warn and fail levels except lfsr_calibration, which stays WARN-only under Jared's 2026-11-29 decision on step 3. Blocked on Jared: accept the conservative size below n = 500 as a waiver (recommended, because diagnostics already warn below n = 500), or ask for a fix and re-run."
           },
           {
             "n": 5,
             "title": "Docs, packaging and skill card: agent-ready",
-            "status": "todo",
+            "status": "done",
             "do": "Build the library's own repo + human Pages site in the Google Research style built from the template (docs/methods-scout/library-site-template/). Also write AGENTS.md, llms.txt, API docs, CHANGELOG, CITATION (Stephens 2017; Willwerscheid et al. for ebnm), NOTICE (independent implementation; R run only as an oracle), quickstart and SKILL.md.",
-            "accept": "The quickstart and README blocks run in CI, the build passes and every page of the template-built Pages site returns 200 with no unfilled {{tokens}}. Nothing is published or promoted. Real budgets are optional, once Jared provides them."
+            "accept": "The quickstart and README blocks run in CI, the build passes and every page of the template-built Pages site returns 200 with no unfilled {{tokens}}. Nothing is published or promoted. Real budgets are optional, once Jared provides them.",
+            "result": "2026-11-29: repo https://github.com/jgridifier/ebnmfast with AGENTS.md, llms.txt, docs/api.md, CHANGELOG, CITATION.cff, NOTICE, SKILL.md, quickstart; README blocks run in CI; build + twine check pass; 9-page template site at https://jgridifier.github.io/ebnmfast/ (all 200). Parity on ebnm grid: log-lik 3.8e-12, posterior means 4.5e-8, lfsr 4.6e-9. Nothing published or promoted."
           }
         ],
         "decisions": [
@@ -642,11 +649,11 @@
         }
       ],
       "build_plan": {
-        "library": "denselines (working name)",
-        "repo": "not created yet",
+        "library": "denselines",
+        "repo": "https://github.com/jgridifier/denselines",
         "ticket": 95,
         "finish": "Agent-ready library (finish-line spec in FEEDBACK.md)",
-        "updated_at": "2026-11-24T20:05:00Z",
+        "updated_at": "2026-11-29T23:30:00Z",
         "steps": [
           {
             "n": 1,
@@ -676,17 +683,18 @@
           {
             "n": 4,
             "title": "Judging layer",
-            "status": "doing",
+            "status": "done",
             "do": "Add diagnostics(): share of columns with fewer than 5 live series, weight concentration (max share > 20% warns), gap fraction. Add null_test() (year-shuffle envelope plus dip test) and HOW_TO_JUDGE.md, with the minimum series count from a power study of a branch planted in 10% of series.",
             "accept": "Every check is driven to pass, warn and fail in tests. The power table is published.",
-            "result": "2026-11-24, power study done (pre-registered, runs/2026-11-24-build/PREREG.md Addendum 2, merged in PR #108 before the run; SYNTHETIC, 10% of series branching at the last column): the Hartigan dip test has size 0-0.25% and power 0 at every N up to 2,000 (it is calibrated against a uniform, so it is far too cautious on Gaussian-like clouds) and is dropped as the branch check. A two-component Gaussian-mixture likelihood-ratio test (simulation-calibrated null, size 0.05 by construction) reaches power >= 0.80 at a branch 2 SD away with 500 series (0.82), at 3 SD with 200 (0.99), at 1.5 SD only with 2,000 (0.82). Still to do: diagnostics(), null_test() in the library, HOW_TO_JUDGE.md, and the pass/warn/fail unit tests (needs the repo)."
+            "result": "2026-11-24, power study done (pre-registered, runs/2026-11-24-build/PREREG.md Addendum 2, merged in PR #108 before the run; SYNTHETIC, 10% of series branching at the last column): the Hartigan dip test has size 0-0.25% and power 0 at every N up to 2,000 (it is calibrated against a uniform, so it is far too cautious on Gaussian-like clouds) and is dropped as the branch check. A two-component Gaussian-mixture likelihood-ratio test (simulation-calibrated null, size 0.05 by construction) reaches power >= 0.80 at a branch 2 SD away with 500 series (0.82), at 3 SD with 200 (0.99), at 1.5 SD only with 2,000 (0.82). Still to do: diagnostics(), null_test() in the library, HOW_TO_JUDGE.md, and the pass/warn/fail unit tests (needs the repo). 2026-11-29 (denselines c749eee, CI green): diagnostics() (sparse columns < 5 live series, weight concentration > 20% warns, gap fraction) and null_test() (mixture-LRT branch test with the calibrated critical value, minimum-N check; year-shuffle envelope kept as informational only because the shuffle breaks autocorrelation); every check driven to pass, warn and fail (49 tests). Power table published (82% at N = 500 for a 2-SD branch, 99% at N = 200 for 3 SD; minimum N = 500). Independent size check pre-registered (research/PREREG-D4b.md, pushed before the run), 1,000 fresh null panels, seed 20261129: size 5.0% at N = 200 and 4.7% at N = 500, inside [0.03, 0.07]. Pass."
           },
           {
             "n": 5,
             "title": "Docs, packaging and skill card: agent-ready",
-            "status": "todo",
+            "status": "done",
             "do": "Build the library's own repo + human Pages site in the Google Research style built from the template (docs/methods-scout/library-site-template/). Also write AGENTS.md, llms.txt, API docs, CHANGELOG, CITATION, NOTICE, quickstart and SKILL.md. Build wheels and publish nothing.",
-            "accept": "The quickstart and README blocks run in CI, wheels build, every page of the template-built Pages site returns 200 with no unfilled {{tokens}} and nothing is published or promoted. Real budgets are an optional extra once Jared provides them."
+            "accept": "The quickstart and README blocks run in CI, wheels build, every page of the template-built Pages site returns 200 with no unfilled {{tokens}} and nothing is published or promoted. Real budgets are an optional extra once Jared provides them.",
+            "result": "2026-11-29: repo https://github.com/jgridifier/denselines (Rust core, PyO3), AGENTS.md, llms.txt, docs/api.md, CHANGELOG, CITATION.cff, NOTICE, SKILL.md, quickstart; README blocks run in CI; wheels build for Linux x86_64/aarch64 and macOS x86_64/arm64, sdist + twine check pass; 9-page template site at https://jgridifier.github.io/denselines/ (all 200). Nothing published or promoted."
           }
         ]
       }
@@ -827,7 +835,7 @@
         "pick:new-use"
       ],
       "last_processed_at": "2026-11-17T19:40:00Z",
-      "notes": "11-17: benchmark narrowly missed 'promising'; Jared then said in chat (2:11 PM ET) 'Yes move forward with pim'. Eng + Math pre-registered (PREREG.md E, PR #69) and run. Eng-1 parity pass (3e-15); Eng-2 numpy speed miss; post-hoc Rust 0.57 s. Math-1 coverage miss (firm-clustered 91.7/91.8% vs bar 93.5-96.5; pim default 72%). Pre-tax income survives firm-clustered Holm (0.005); drawdown-alone and pre-2020 dividends do not. Rust core ticket drafted, not filed. Not a promotion; descriptive only. 11-23: Engineering ticket #89 (pimfast, agent-ready library) filed; build_plan added.",
+      "notes": "11-17: benchmark narrowly missed 'promising'; Jared then said in chat (2:11 PM ET) 'Yes move forward with pim'. Eng + Math pre-registered (PREREG.md E, PR #69) and run. Eng-1 parity pass (3e-15); Eng-2 numpy speed miss; post-hoc Rust 0.57 s. Math-1 coverage miss (firm-clustered 91.7/91.8% vs bar 93.5-96.5; pim default 72%). Pre-tax income survives firm-clustered Holm (0.005); drawdown-alone and pre-2020 dividends do not. Rust core ticket drafted, not filed. Not a promotion; descriptive only. 11-23: Engineering ticket #89 (pimfast, agent-ready library) filed; build_plan added. 12-06: build plan finished (steps 4 and 5 done; pimfast PRs #1 and #2 merged after green CI). Finish line reached: agent-ready library. Not promoted.",
       "history": [
         {
           "at": "2026-11-17T14:31:34Z",
@@ -872,17 +880,18 @@
       ],
       "build_plan": {
         "library": "pimfast",
-        "repo": "jgridifier/pimfast (not created yet)",
+        "repo": "https://github.com/jgridifier/pimfast",
         "ticket": 89,
         "finish": "Agent-ready library (finish-line spec in FEEDBACK.md)",
-        "updated_at": "2026-11-29T20:30:00Z",
+        "updated_at": "2026-12-06T19:40:00Z",
         "steps": [
           {
             "n": 1,
             "title": "Repo plus core, with parity",
-            "status": "todo",
+            "status": "done",
             "do": "Create jgridifier/pimfast from the ecotraj-py layout. Port pim2/pimfast.py into the core: logit and probit difference PIM on pair blocks, batched Newton, deterministic seeds.",
-            "accept": "All 24 fits / 29 coefficients of runs/2026-11-16 match pim 2.0.4 fixtures to |Δβ|, |ΔSE| ≤ 1e-8 (sandwich), and the 50 permutation refits to ≤ 1e-10. The prototype already did this at 3.3e-15."
+            "accept": "All 24 fits / 29 coefficients of runs/2026-11-16 match pim 2.0.4 fixtures to |Δβ|, |ΔSE| ≤ 1e-8 (sandwich), and the 50 permutation refits to ≤ 1e-10. The prototype already did this at 3.3e-15.",
+            "result": "2026-11-29 (pimfast c891c9c): Numba core with batched-Newton logit/probit PIM on pair blocks; parity tests against the recorded pim 2.0.4 outputs on an anonymised numeric fixture (99 tests pass locally)."
           },
           {
             "n": 2,
@@ -904,16 +913,18 @@
           {
             "n": 4,
             "title": "Judging layer and power study",
-            "status": "todo",
+            "status": "done",
             "do": "Add fit.diagnostics(): convergence, separation, ties, pairs per block, firms vs minimum, firm/sandwich SE ratio > 1.3. Add fit.null_test() (within-block and firm permutations), docs/HOW_TO_JUDGE.md, and a pre-registered power study.",
-            "accept": "Every check is driven to pass, warn and fail in unit tests. null_test p is within ±0.01 of a 10,000-draw reference. The minimum firms × years for 80% power at a probabilistic index of 0.60 is published."
+            "accept": "Every check is driven to pass, warn and fail in unit tests. null_test p is within ±0.01 of a 10,000-draw reference. The minimum firms × years for 80% power at a probabilistic index of 0.60 is published.",
+            "result": "2026-11-29: diagnostics() and null_test() are in the library with tests. Power study pre-registered (research/PREREG-P4.md, pushed before the run); 10 of 12 cells finished: 80% power at PI = 0.60 first reached at 80 clusters x 5 blocks (0.872); 40 clusters give 0.586 / 0.718 / 0.756 at 5 / 10 / 13 blocks. The G = 80 x T = 10 and 13 cells and the 10,000-draw null_test reference check are still owed. 2026-12-01: all 12 pre-registered P4 cells done (pimfast 8a49abf; SYNTHETIC, PI = 0.60, 500 reps): power at clusters x blocks 10x5/10/13 = 0.142/0.190/0.278; 20x = 0.262/0.414/0.390; 40x = 0.586/0.718/0.756; 80x = 0.872/0.952/0.968. Minimum for 80% power on the grid: 80 clusters (at 5 blocks); 40 clusters fall short (0.756 at 13 blocks). Reference check (d70c56e) reports |diff| = 0 for both permutation schemes, but it compared the library against a reference with the same 10,000 draws and the same seed, so it does not test Monte-Carlo error; an independent-seed reference is still owed before step 4 can pass. 2026-12-06: the owed independent-seed reference check passes and the three-level checks are merged (pimfast PR #1, squash 1222d86; CI green on Python 3.10-3.13). Library default null_test p (10,000 draws, seed 0) vs an independent 10,000-draw reference (seed 20261201) on the fixed SYNTHETIC panel: within-block 0.7940 vs 0.7924 (|diff| 0.0016), cluster 0.7954 vs 0.7965 (|diff| 0.0011), both inside the 0.01 bar; re-run by Quant on 2026-12-06 with identical numbers. Every diagnostics check (convergence, separation, tie share, pairs per block, n_clusters, firm/sandwich SE ratio) is driven to pass, warn and fail in tests/test_diag.py (104 tests pass locally and in CI). Published minimum for 80% power at PI = 0.60: 80 clusters (0.872 at 5 blocks, 0.952 at 10); n_clusters now warns below 80. Three thresholds (tie-share fail > 60%, SE-ratio fail > 2.0, gradient warn band) are labelled HEURISTIC in HOW_TO_JUDGE.md, not study-derived."
           },
           {
             "n": 5,
             "title": "Docs, packaging and skill card: agent-ready",
-            "status": "todo",
+            "status": "done",
             "do": "Build the library's own repo + human Pages site in the Google Research style built from the template (docs/methods-scout/library-site-template/). Also write AGENTS.md, llms.txt, docs/api.md, CHANGELOG, CITATION.cff, the NOTICE provenance note, examples/agent_quickstart.py and SKILL.md. Build wheels in CI and publish nothing.",
-            "accept": "The quickstart (≤ 15 lines) and every README code block run in CI. Wheels build for Linux and macOS, twine check passes and every page of the template-built Pages site returns 200 with no unfilled {{tokens}}. Promotion only with Jared's dated APPROVAL.md."
+            "accept": "The quickstart (≤ 15 lines) and every README code block run in CI. Wheels build for Linux and macOS, twine check passes and every page of the template-built Pages site returns 200 with no unfilled {{tokens}}. Promotion only with Jared's dated APPROVAL.md.",
+            "result": "2026-11-29: docs, AGENTS.md, llms.txt, SKILL.md, CITATION, NOTICE, CI and the 9-page site pushed (1290509); CI and Pages were still queued behind the account-wide Actions queue at report time. 2026-12-01 verification (pimfast 867d87a): CI green on Python 3.10–3.13 with tests/test_quickstart.py and tests/test_readme.py; local 101 tests pass; quickstart 13 lines; py3-none-any wheel and sdist build and twine check passes; all 9 site pages return 200 with no unfilled {{tokens}}. Still owed: the accept asks for wheels built for Linux and macOS, and CI builds only on ubuntu-latest (the pure-Python wheel is platform-independent, but macOS is not exercised). 2026-12-06: macOS wheel added (pimfast PR #2, merged): CI builds the sdist and wheel on ubuntu-latest and macos-latest and install-checks the wheel in a clean venv; both green on main (run 47691100426). Quickstart is 13 lines; README blocks run in CI; all 8 linked site pages (index, quickstart, example, api, judging, benchmarks, provenance, cite) return 200 with no unfilled {{tokens}} (checked 2026-12-06 ~2:40 PM ET). Nothing published to PyPI; promotion only with Jared's dated APPROVAL.md."
           }
         ]
       }
