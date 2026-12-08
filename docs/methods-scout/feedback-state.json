@@ -1,7 +1,7 @@
 {
   "version": 1,
   "repo": "jgridifier/research-lab",
-  "updated_at": "2026-12-07T19:50:00Z",
+  "updated_at": "2026-12-08T12:36:14Z",
   "issues": {
     "46": {
       "issue": 46,
@@ -166,7 +166,7 @@
         "repo": "https://github.com/jgridifier/ecotraj-py",
         "ticket": null,
         "finish": "Agent-ready library (finish-line spec in FEEDBACK.md)",
-        "updated_at": "2026-11-30T12:36:02Z",
+        "updated_at": "2026-12-08T12:36:14Z",
         "steps": [
           {
             "n": 1,
@@ -194,9 +194,10 @@
           {
             "n": 4,
             "title": "Release readiness",
-            "status": "todo",
+            "status": "done",
             "do": "Version 0.1.0, with the sdist and wheel built in CI.",
-            "accept": "twine check passes and the built wheel passes the non-R tests on 3.11 and 3.13."
+            "accept": "twine check passes and the built wheel passes the non-R tests on 3.11 and 3.13.",
+            "result": "2026-12-08: CI now has a package job (ecotraj-py PR #19, squash 8022edf, CI green) that builds the sdist and wheel (ecotrajpy-0.1.0), passes twine check on both, and runs the non-slow suite against the wheel installed in a clean venv (import checked from site-packages): 1,554 passed, 20 xfailed on Python 3.11 and on 3.13. No publish step, no token. Release-workflow PR #17 (trusted publishing) left open and untouched. Step 5 (PyPI) still waits on Jared's go."
           },
           {
             "n": 5,
