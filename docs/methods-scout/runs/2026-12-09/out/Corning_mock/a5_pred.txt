@@ -1,0 +1,10 @@
+Warning message:
+Collinearity detected in CWM-model.
+VIF and t-ratio's not available (NA).
+ 
+train eig: 0.0680969 
+Warning message:
+Collinearity detected in SNC-model.
+VIF and t-ratio's not available (NA).
+ 
+pred dim: 2 1052  range: 0.0001230854 0.001727088 

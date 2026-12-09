@@ -1,0 +1,126 @@
+{
+ "n_programs": 1840,
+ "years": [
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "tfidf_terms": 1798,
+ "svd_var_ratio": [
+  0.0036,
+  0.0383,
+  0.0368,
+  0.0355,
+  0.0334,
+  0.0316,
+  0.0286,
+  0.0277,
+  0.0267,
+  0.0257
+ ],
+ "top_terms": {
+  "X1": [
+   "package",
+   "minimum",
+   "work",
+   "current",
+   "run",
+   "level",
+   "option",
+   "compensation"
+  ],
+  "X2": [
+   "coverage",
+   "quiet",
+   "cut",
+   "failure",
+   "deferred maintenance",
+   "risk cut",
+   "theatrical failure",
+   "deferred"
+  ],
+  "X3": [
+   "year",
+   "funded",
+   "expect",
+   "backlog",
+   "funded minimum",
+   "expect longer",
+   "lapse",
+   "backlog control"
+  ],
+  "X4": [
+   "accept",
+   "slower",
+   "minimum point",
+   "slower delivery",
+   "piece scope",
+   "point",
+   "delivery",
+   "piece"
+  ],
+  "X5": [
+   "year managed",
+   "residue service",
+   "residue",
+   "overtime",
+   "freezing hiring",
+   "operational residue",
+   "hiring deferring",
+   "funded year"
+  ],
+  "X6": [
+   "capacity speed",
+   "enhanced add",
+   "level enhanced",
+   "rest",
+   "keeps defined",
+   "defined core",
+   "defers rest",
+   "defers"
+  ],
+  "X7": [
+   "training small",
+   "training",
+   "benefits non",
+   "travel training",
+   "limited travel",
+   "limited",
+   "non labor",
+   "labor limited"
+  ],
+  "X8": [
+   "day",
+   "work day",
+   "incentive compensation",
+   "incentive",
+   "day day",
+   "people run",
+   "salaries",
+   "salaries benefits"
+  ],
+  "X9": [
+   "sized",
+   "sized roster",
+   "request sized",
+   "roster compensation",
+   "engine request",
+   "engine",
+   "planning rate",
+   "labor cost"
+  ],
+  "X10": [
+   "option minimum",
+   "minimum thinner",
+   "investment option",
+   "package enhanced",
+   "recommend current",
+   "recommend",
+   "enhanced genuine",
+   "coherent alternative"
+  ]
+ },
+ "scrubbed_example": "It sits in Firm Functions, under Risk, and is classified in this request as a run package driven by regulation and risk profile. Most of the dollars are salaries, benefits and incentive compensation for the people who run this work day to day. Cuts below the minimum would, in our view, put a required control, permit or contractual commitment at risk. Without the current level, we would ration work and accept slower delivery; the minimum is the point below which we would have to stop doing a defined piece of the scope. Our recommendation is the current level. The three packages are designed so a reviewer can choose a pace without inventing a fourth option."
+}

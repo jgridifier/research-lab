@@ -1,0 +1,6 @@
+Corning_mock z1: douconca sqrt(eig) 0.004096286501  python |r| 0.004096286501  diff -4.67e-16
+Corning_mock z2: douconca sqrt(eig) 0.004079010559  python |r| 0.004079010559  diff -8.67e-19
+Corning_mock z3: douconca sqrt(eig) 0.007540444343  python |r| 0.007540444343  diff 3.89e-16
+MorganStanley_mock z1: douconca sqrt(eig) 0.002952769848  python |r| 0.002952769848  diff 5.38e-16
+MorganStanley_mock z2: douconca sqrt(eig) 0.005486871941  python |r| 0.005486871941  diff 8.14e-16
+MorganStanley_mock z3: douconca sqrt(eig) 0.000734092423  python |r| 0.000734092423  diff -1.28e-15

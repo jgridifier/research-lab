@@ -432,3 +432,29 @@ print(f"  implied w for a bank at (phi 1.5, y 0.55): {w_i:.3f}")
 c = _fu(2.0, w_i) - 0.55; b = 0.70 - _fu(2.0, w_i)
 print(f"  it moves to (phi 2.0, y 0.70): change 0.150 = along-curve {c:.3f} + off-curve {b:.3f}  (Wang-Hejazi split)")
 print("  a linear fit y = a + 0.02 phi would call the along-curve part 0.02 x 0.5 =", round(0.02*0.5, 3), "and the rest 'behaviour'")
+
+# ===================== dc-CA / fourth-corner (2026-12-09) =====================
+print("== dc-CA / fourth-corner (2026-12-09): 3 years x 4 programs toy")
+import itertools as _it
+_Y = np.array([[10, 5, 20, 15], [14, 6, 19, 15], [20, 8, 18, 14]], float)  # rows 2023-2025; cols A, B, C, D ($M)
+_t = np.array([2023., 2024., 2025.]); _z = np.array([1., 1., 0., 0.])          # z = description mentions AI
+_P = _Y / _Y.sum(); _pi = _P.sum(1); _pk = _P.sum(0)
+def _ws(v, w): m = (w * v).sum(); return (v - m) / np.sqrt((w * (v - m) ** 2).sum())
+_tt, _zz = _ws(_t, _pi), _ws(_z, _pk)
+_r = float(_tt @ _P @ _zz)
+_cwm = (_P @ _z) / _pi; _snc = (_t @ _P) / _pk
+print("  year totals", _Y.sum(1).tolist(), "-> site weights p_i+ =", np.round(_pi, 4).tolist())
+print("  CWM of z by year (share of spend on AI-mentioning programs) =", np.round(_cwm, 4).tolist())
+print("  SNC (spend-weighted mean year) by program A..D =", np.round(_snc, 4).tolist())
+print(f"  fourth-corner r = sum_ik p_ik t~_i z~_k = {_r:.4f}")
+print(f"  community route: sum_i p_i+ t~_i CWM(z~)_i = {float((_pi * _tt * ((_P @ _zz) / _pi)).sum()):.4f}; species route: sum_k p_+k z~_k SNC(t~)_k = {float((_pk * _zz * ((_tt @ _P) / _pk)).sum()):.4f}")
+_rs = [float(_ws(_t[list(p)], _pi) @ _P @ _zz) for p in _it.permutations(range(3))]
+print("  all 3! = 6 year permutations give r =", [round(x, 4) for x in _rs], "-> site-level p =", sum(abs(x) >= abs(_r) - 1e-12 for x in _rs), "/ 6")
+for n_ in (3, 4, 5, 6, 8):
+    print(f"  floor of the site-level p with n = {n_} years and one linear year gradient: 2/{n_}! = {2 / math.factorial(n_):.4f}")
+_rw = np.cumsum(np.random.default_rng(20261209).standard_normal((200000, 6)), axis=1)
+_tc = np.arange(6.) - 2.5; _rr = ((_rw - _rw.mean(1, keepdims=True)) @ _tc) / (np.linalg.norm(_rw - _rw.mean(1, keepdims=True), axis=1) * np.linalg.norm(_tc))
+print(f"  random walks of length 6 (200,000 draws, no trend): share with |corr(walk, year)| >= 0.9 = {float((np.abs(_rr) >= 0.9).mean()):.3f}; >= 0.95 = {float((np.abs(_rr) >= 0.95).mean()):.3f}")
+_perm6 = np.array(list(_it.permutations(range(6)))); _x = np.arange(6.)
+_rp = np.array([np.corrcoef(_x[p], _tc)[0, 1] for p in _perm6])
+print(f"  for comparison, year-permutation null: share of the 720 orderings of a perfectly linear series with |corr| >= 0.9 = {float((np.abs(_rp) >= 0.9 - 1e-12).mean()):.4f}")

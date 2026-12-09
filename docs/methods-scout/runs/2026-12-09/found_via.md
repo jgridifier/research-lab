@@ -1,0 +1,7 @@
+# Found-via log, scout 2026-12-09 (times America/New_York)
+
+- 2:24 PM ET — douconca 1.2.6.1 (double constrained correspondence analysis, ter Braak & van Rossum). Channel: CRAN package page https://cran.r-project.org/package=douconca (checked after recalling ter Braak's dc-CA/fourth-corner line of work in community ecology while hunting Q2 trait–environment methods); downloads from cranlogs (654, 2026-11-08..12-07).
+- ~2:26 PM ET — home-field evidence searches (web search): ter Braak, Šmilauer & Dray 2018 (EES 25:171–197, open access, abstract + §1–3 read via PDF); ter Braak & van Rossum 2025 (Ecol. Inform. 88:103143, open PDF edepot.wur.nl/692694 read, §4.1 Dune case reproduced); Peres-Neto, Dray & ter Braak 2017 Ecography 40:806–816 (abstract read); ter Braak, Peres-Neto & Dray 2017 PeerJ 5:e2885 (abstract + Table 1 read); ter Braak 2018 J. Veg. Sci. 29:801–811 "Simple parametric tests for trait–environment association" (abstract read) — WATCH item.
+- ~2:42 PM ET — WATCH: weimea 0.1.19 (Zelený; GitHub zdealveindy/weimea; CWM max test and modified test) — web search "weimea R package Zelený modified permutation test".
+- ~2:42 PM ET — WATCH: TraitEnvMLMWA (ter Braak; r-universe cajoterbraak; MLM3 and N2-weighted CWM/SNC regressions; MEE 10:1962–1971, 2019, abstract read) — web search "ter Braak 2019 MEE ... GLMM3".
+- ~2:42 PM ET — WATCH: gllvm fourth-corner latent variable models (Niku, Hui, Taskinen & Warton 2021, Environmetrics 32(6):e2683; abstract snippet read) — web search.

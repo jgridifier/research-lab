@@ -1,0 +1,27 @@
+Max test combining the community- and species- level tests 
+Model: dc_CA(formulaEnv = ~Moisture + Management, formulaTraits = ~F + R + N + L, response = abun, dataEnv = e, dataTraits = tr, verbose = FALSE) 
+mixing the species- (traits) and community- (environment) levels:
+
+      df ChiSquare traitP  envP Pr(>F)   
+dcCA1  1   0.34359  0.002 0.002  0.002 **
+dcCA2  1   0.21586  0.002 0.005  0.005 **
+dcCA3  1   0.00790  0.957 0.968  0.968   
+dcCA4  1   0.00007  1.000 1.000  1.000   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Max test combining the community- and species- level tests 
+Model: dc_CA(formulaEnv = ~Moisture + Management, formulaTraits = ~SLA + Height + LDMC + Seedmass + Lifespan, response = abun, dataEnv = e, dataTraits = tr, verbose = FALSE) 
+
+Taken from the species-level test:
+Residualized predictor permutation
+Permutation: free
+Number of permutations: 999
+
+         df ChiSquare       R2      F Pr(>F)  
+dcCA1     1   0.23379 0.241767 8.3155  0.046 *
+dcCA2     1   0.09752 0.100851 3.4687  0.446  
+dcCA3     1   0.01330 0.013751 0.4730  0.998  
+dcCA4     1   0.00387 0.003998 0.1375  1.000  
+Residual 22   0.61853                         
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1

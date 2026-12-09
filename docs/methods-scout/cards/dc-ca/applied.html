@@ -1,0 +1,58 @@
+<h4>Who plays what</h4>
+<div class="table-wrap"><table>
+<tr><th>Community ecology</th><th>Q2 (budget programs)</th><th>Fit of the analogy</th></tr>
+<tr><td>species</td><td>a program (budget line)</td><td>good</td></tr>
+<tr><td>site</td><td>a fiscal year (6 on the Corning-like book, 5 on the Morgan Stanley-like book)</td><td>weak: ecology uses tens to hundreds of sites; we have 5–6, and they are ordered in time</td></tr>
+<tr><td>abundance</td><td>actual spend (0 before a program starts or after it ends)</td><td>good: same units, many zeros handled naturally</td></tr>
+<tr><td>species traits</td><td>labels and description text (numeric sentences removed)</td><td>good: fixed attributes of the unit</td></tr>
+<tr><td>environment</td><td>year (linear + quadratic)</td><td>partial: any year-level driver (revenue, rates) would be a better environment; none is in the mocks</td></tr>
+<tr><td>trait–environment link</td><td>"programs of this kind gain share as the years go by"</td><td>good</td></tr>
+</table></div>
+
+<h4>Inputs and preprocessing</h4>
+<ul>
+<li>SYNTHETIC mock ZBB books on the box (<code>/workspace/q2-mock-zbb/output</code>, seed 20261113; Drive folder "Q2 mock ZBB datasets (synthetic, 2026-11-13)"): <code>history.csv</code> (actual spend by program and year) and <code>programs.csv</code> (labels, description). Corning-like: 1,079 programs, FY2020–25. Morgan Stanley-like: 1,840 programs, FY2021–25. The answer key (<code>ground_truth.json</code>) was used only for scoring.</li>
+<li>Abundance table: years × programs, actual spend in $M, missing years set to 0. No interpolation.</li>
+<li>Text: every description sentence containing a digit removed (they quote past actuals), TF-IDF on 1–2-grams (min_df 5; 1,554 and 1,798 terms), 10 LSA components, standardised.</li>
+<li>Labels: segment, function (52 and 57 levels), stated cost type, discretionary, intent, ZBB bucket, region, union share.</li>
+</ul>
+
+<h4>What we ran</h4>
+<ol>
+<li>Reproduced the package paper's Dune meadow case (section 4.1): CCA on moisture + management 0.9670 (paper 0.97, 73% of all five variables: ours 0.731); dc-CA with ecological traits 0.5674 (paper 0.57) and functional traits 0.3485 (paper 0.35); max test: two axes at p ≤ 0.005 for ecological traits, one axis at p = 0.046 for functional traits (paper: P &lt; 0.01 for both; P ≈ 0.05).</li>
+<li>Pre-registration before any fit on the mocks (<code>runs/2026-12-09/PREREG.md</code>), with deviations logged after the run.</li>
+<li>A1: dc-CA with labels, text, and both; max test by axis; OLS on per-program log slopes for comparison.</li>
+<li>A2: 500 random features per book, two kinds, six tests; my fourth-corner code matched douconca to 1.3e-15.</li>
+<li>A3: program scores (observed position in time vs feature-fitted) scored against the planted clusters and mismatches, against OLS slopes and their residuals.</li>
+<li>A4: leave-one-year-out stability of axis 1.</li>
+<li>A5: walk-forward last-year share change against no change, pooled OLS, pooled ARDL(1) and per-program SARIMAX(1,0,0).</li>
+</ol>
+
+<h4>How to read the main chart</h4>
+<p><img src="../fig/2026-12-09/dcca_axis1_corning.png" alt="dc-CA axis 1 on the Corning-like mock: year scores and the program features most correlated with the axis" style="max-width:100%"></p>
+<div class="callouts">
+<p><b>1.</b> Left panel: each dot is a fiscal year's position on axis 1. A rising line means axis 1 is a shift that builds over time (here it accelerates after FY2023).</p>
+<p><b>2.</b> Right panel: each bar is a program feature's correlation with axis 1. Teal bars to the right are features of programs that gain spend share as the years go by; amber bars to the left are features of programs that lose share.</p>
+<p><b>3.</b> Read the two panels together: "programs labelled AI / datacenter capacity, Digital / ERP and datacenter connectivity RD&amp;E took share, mostly in FY2024–25; run-intent, people-cost and mandatory programs gave it up."</p>
+<p><b>4.</b> The axis passed the max test (p = 0.003 at 6 years). On the 5-year Morgan Stanley-like book the same chart (<a href="../fig/2026-12-09/dcca_axis1_morganstanley.png">here</a>) has p = 0.083, so read it as a description, not a finding.</p>
+</div>
+
+<h4>What it means for a decision-maker</h4>
+<div class="plain"><p>If you chart "share of spend on programs whose description mentions X" by year and fit a trend line, you will find a "significant" trend for features that mean nothing a large part of the time (72% for a feature shared within a function, in our test). The same goes for the usual panel regression, even with errors clustered by program. This method only calls a feature important when the evidence holds up both across programs and across years, and on our mock books it kept false alarms near 5%. It also says honestly when you do not have enough years: with five years of history, no feature can pass, however clean the pattern looks. And on these books, the descriptions add almost nothing to the labels you already have for explaining where spend moved.</p></div>
+
+<h4>Where it breaks</h4>
+<ul>
+<li><b>Too few years.</b> The year-level test has a floor of \(2/n!\); with 5 years and a two-term time profile, the labels' axis stopped at p = 0.083, and the planted wealth-fee cluster at 0.40, while function-clustered OLS found it at 0.003.</li>
+<li><b>Free permutation is wrong for shared features.</b> If a feature is the same for every program in a function, permuting programs gives 58.8% / 16.8% false alarms. Permute at the level the feature varies.</li>
+<li><b>Year permutation ignores persistence.</b> Ordered, persistent years are not exchangeable; the toy shows random walks look like trends far more often than permuted years do.</li>
+<li><b>Mix only.</b> CA removes the book's total; it cannot say whether a group grew in dollars, only in share.</li>
+<li><b>One year can dominate.</b> Dropping FY2021 from the Morgan Stanley-like book changes the axis (|correlation| 0.40 with the full fit).</li>
+<li><b>No edge for hidden members</b> over OLS residuals, and no forecasting value (loses to pooled ARDL).</li>
+</ul>
+
+<h4>What we'd do next</h4>
+<ul>
+<li>A persistence-aware year-level null (the Math top pick), checked on mocks with planted random-walk drift.</li>
+<li>A term-by-term text screen conditioned on the labels, with block permutation and BH control (New use).</li>
+<li>Replace "year" with real year-level drivers (segment revenue, rates, headcount plans) once real books arrive; with real books, more years matter more than more programs.</li>
+</ul>

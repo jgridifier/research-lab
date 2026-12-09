@@ -1,0 +1,127 @@
+{
+ "n_programs": 1079,
+ "years": [
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "tfidf_terms": 1554,
+ "svd_var_ratio": [
+  0.0038,
+  0.0412,
+  0.0397,
+  0.0387,
+  0.0369,
+  0.0334,
+  0.0317,
+  0.0315,
+  0.0289,
+  0.028
+ ],
+ "top_terms": {
+  "X1": [
+   "package",
+   "minimum",
+   "work",
+   "current",
+   "run",
+   "level",
+   "compensation",
+   "day"
+  ],
+  "X2": [
+   "accumulation",
+   "theatrical",
+   "theatrical failure",
+   "quiet accumulation",
+   "projects thinning",
+   "cut theatrical",
+   "delayed",
+   "deferred maintenance"
+  ],
+  "X3": [
+   "accept slower",
+   "work accept",
+   "accept",
+   "stop doing",
+   "stop",
+   "defined piece",
+   "ration",
+   "level ration"
+  ],
+  "X4": [
+   "discretionary",
+   "zbb",
+   "levels",
+   "zbb sense",
+   "lower",
+   "lower current",
+   "sense",
+   "sense scale"
+  ],
+  "X5": [
+   "managed freezing",
+   "deferring",
+   "deferring projects",
+   "projects operational",
+   "service levels",
+   "freezing hiring",
+   "funded year",
+   "levels overtime"
+  ],
+  "X6": [
+   "add capacity",
+   "capacity speed",
+   "rest",
+   "recommended",
+   "level enhanced",
+   "enhanced add",
+   "recommended level",
+   "core defers"
+  ],
+  "X7": [
+   "non",
+   "limited travel",
+   "limited",
+   "non labor",
+   "small tools",
+   "entirely compensation",
+   "entirely",
+   "labor limited"
+  ],
+  "X8": [
+   "day",
+   "incentive",
+   "day day",
+   "incentive compensation",
+   "dollars salaries",
+   "benefits incentive",
+   "people run",
+   "compensation people"
+  ],
+  "X9": [
+   "minimum thinner",
+   "option minimum",
+   "package enhanced",
+   "enhanced genuine",
+   "coherent alternative",
+   "recommend current",
+   "recommend",
+   "alternative"
+  ],
+  "X10": [
+   "day",
+   "obligations",
+   "presented",
+   "presented mandatory",
+   "package floor",
+   "mandatory work",
+   "believe",
+   "policy permits"
+  ]
+ },
+ "scrubbed_example": "It sits in Automotive, under Ceramic Substrates (aftertreatment), and is classified in this request as a run package driven by light-vehicle production. Labor is the cost engine: the request is sized from a roster and a compensation planning rate, not from a vendor schedule. Light-vehicle aftertreatment volumes, especially on the ICE side, remain the volume driver, and we are not assuming a rebound. We have marked this mandatory: stepping below the minimum package would leave a regulatory, safety, or contractual gap we cannot absorb. Without the current level, we would ration work and accept slower delivery; the minimum is the point below which we would have to stop doing a defined piece of the scope. Our recommendation is the current level. The three packages are designed so a reviewer can choose a pace without inventing a fourth option."
+}
