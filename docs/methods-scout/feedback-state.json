@@ -1,7 +1,7 @@
 {
   "version": 1,
   "repo": "jgridifier/research-lab",
-  "updated_at": "2026-12-08T19:31:41Z",
+  "updated_at": "2026-12-09T19:47:15Z",
   "issues": {
     "46": {
       "issue": 46,
@@ -1311,6 +1311,26 @@
         "pick:math"
       ],
       "last_processed_at": "2026-12-08T19:31:40Z",
+      "notes": "",
+      "history": []
+    },
+    "128": {
+      "issue": 128,
+      "slug": "dc-ca",
+      "method": "Double constrained correspondence analysis (dc-CA, douconca)",
+      "scout_date": "2026-12-09",
+      "page": "2026-12-09.html",
+      "page_anchor": "#dc-ca",
+      "question": "Q2",
+      "status": "proposed",
+      "top_pick": "math",
+      "labels": [
+        "scout",
+        "scout:Q2",
+        "status:proposed",
+        "pick:math"
+      ],
+      "last_processed_at": "2026-12-09T19:47:14Z",
       "notes": "",
       "history": []
     }

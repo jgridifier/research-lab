@@ -1,0 +1,16 @@
+suppressMessages({library(douconca)})
+book <- commandArgs(TRUE)[1]; od <- file.path("out", book)
+Y <- read.csv(file.path(od,"Y.csv"), row.names=1, check.names=FALSE)
+T <- read.csv(file.path(od,"traits.csv"), row.names=1, stringsAsFactors=TRUE); names(T)[names(T)=="function"] <- "function."
+yrs <- as.integer(rownames(Y)); TT <- max(yrs)
+tr <- yrs < TT; Yt <- Y[tr,]; keep <- colSums(Yt) > 0
+E <- data.frame(t = yrs[tr] - min(yrs))
+LX <- as.formula(paste("~ segment + function. + stated_cost_type + stated_discretionary + stated_intent + zbb_bucket + region + union_share +", paste0("X",1:10, collapse="+")))
+Tk <- droplevels(T[keep,])
+m <- dc_CA(formulaEnv=~t, formulaTraits=LX, response=Yt[,keep], dataEnv=E, dataTraits=Tk, divideBySiteTotals=FALSE, verbose=FALSE)
+cat("train eig:", m$eigenvalues, "\n")
+newE <- data.frame(t = c(TT-1, TT) - min(yrs))
+pr <- predict(m, type="response", newdata=list(traits=Tk, env=newE))
+cat("pred dim:", dim(pr), " range:", range(pr), "\n")
+out <- data.frame(program_id=rownames(Tk), pred_prev=as.numeric(pr[1,]), pred_T=as.numeric(pr[2,]))
+write.csv(out, file.path(od,"a5_dcca_pred.csv"), row.names=FALSE)

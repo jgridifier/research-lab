@@ -1,0 +1,120 @@
+CCA(env only) constrained inertia: 0.09496801  total inertia: 0.1234031 
+L eig: 0.02115 0.00623  sum: 0.02738 
+X eig: 0.00784 0.00085  sum: 0.00869 
+LX eig: 0.02159 0.00682  sum: 0.02841 
+Warning messages:
+1: Collinearity detected in CWM-model.
+VIF and t-ratio's not available (NA).
+ 
+2: Collinearity detected in CWM-model.
+VIF and t-ratio's not available (NA).
+ 
+ratio LX/L: 1.037778  X/L: 0.3174015 
+'nperm' >= set of all permutations: complete enumeration.
+Set of permutations < 'minperm'. Generating entire set.
+'nperm' >= set of all permutations: complete enumeration.
+Set of permutations < 'minperm'. Generating entire set.
+Max test combining the community- and species- level tests 
+Model: dc_CA(formulaEnv = env, formulaTraits = ft, response = Yx, dataEnv = Ex, dataTraits = T, divideBySiteTotals = FALSE, verbose = FALSE) 
+
+Taken from the community-level test.
+Permutation: free
+Number of permutations: 119
+
+         df ChiSquare      R2      F Pr(>F)
+dcCA1     1 0.0078444 0.72342 7.2863 0.3333
+dcCA2     1 0.0008459 0.07801 0.7857 0.4417
+Residual  2 0.0021532                      
+'nperm' >= set of all permutations: complete enumeration.
+Set of permutations < 'minperm'. Generating entire set.
+'nperm' >= set of all permutations: complete enumeration.
+Set of permutations < 'minperm'. Generating entire set.
+Max test combining the community- and species- level tests 
+Model: dc_CA(formulaEnv = env, formulaTraits = ft, response = Yx, dataEnv = Ex, dataTraits = T, divideBySiteTotals = FALSE, verbose = FALSE) 
+
+Taken from the community-level test.
+Permutation: free
+Number of permutations: 119
+
+         df ChiSquare      R2      F  Pr(>F)  
+dcCA1     1 0.0211460 0.64169 7.5874 0.08333 .
+dcCA2     1 0.0062337 0.18917 2.2367 0.20833  
+Residual  2 0.0055740                         
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+'nperm' >= set of all permutations: complete enumeration.
+Set of permutations < 'minperm'. Generating entire set.
+'nperm' >= set of all permutations: complete enumeration.
+Set of permutations < 'minperm'. Generating entire set.
+Max test combining the community- and species- level tests 
+Model: dc_CA(formulaEnv = env, formulaTraits = ft, response = Yx, dataEnv = Ex, dataTraits = T, divideBySiteTotals = FALSE, verbose = FALSE) 
+
+Taken from the community-level test.
+Permutation: free
+Number of permutations: 119
+
+         df ChiSquare      R2      F  Pr(>F)  
+dcCA1     1 0.0215927 0.63167 7.4850 0.06667 .
+dcCA2     1 0.0068213 0.19955 2.3646 0.20833  
+Residual  2 0.0057696                         
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Warning message:
+Collinearity detected in SNC-model.
+VIF and t-ratio's not available (NA).
+ 
+ [1] "sites"                        "constraints_sites"           
+ [3] "regression"                   "t_values"                    
+ [5] "correlation"                  "intra_set_correlation"       
+ [7] "biplot"                       "species"                     
+ [9] "constraints_species"          "regression_traits"           
+[11] "t_values_traits"              "correlation_traits"          
+[13] "intra_set_correlation_traits" "biplot_traits"               
+[15] "centroids_traits"            
+[1] 1840    2
+[1] 1840    2
+           dcCA1      dcCA2
+2021 -0.65474727  0.2617593
+2022 -0.24341211 -0.2090577
+2023  0.07111399 -0.3451620
+2024  0.28883103 -0.1465538
+2025  0.40973900  0.3867670
+attr(,"meaning")
+[1] "linear combination of the environmental predictors and the covariates (making the ordination axes orthogonal to the covariates) in scaling 'symmetric' optimal for biplot displays, suboptimal for distance interpretation."
+drop 2021: |cor| 0.400  top5 sign agree 2/5  eig1 0.01397
+drop 2022: |cor| 0.986  top5 sign agree 5/5  eig1 0.02570
+drop 2023: |cor| 1.000  top5 sign agree 5/5  eig1 0.02698
+drop 2024: |cor| 0.998  top5 sign agree 5/5  eig1 0.02620
+drop 2025: |cor| 0.960  top5 sign agree 5/5  eig1 0.02271
+Warning messages:
+1: Collinearity detected in CWM-model.
+VIF and t-ratio's not available (NA).
+ 
+2: Collinearity detected in SNC-model.
+VIF and t-ratio's not available (NA).
+ 
+3: Collinearity detected in CWM-model.
+VIF and t-ratio's not available (NA).
+ 
+4: Collinearity detected in SNC-model.
+VIF and t-ratio's not available (NA).
+ 
+5: Collinearity detected in CWM-model.
+VIF and t-ratio's not available (NA).
+ 
+6: Collinearity detected in SNC-model.
+VIF and t-ratio's not available (NA).
+ 
+7: Collinearity detected in CWM-model.
+VIF and t-ratio's not available (NA).
+ 
+8: Collinearity detected in SNC-model.
+VIF and t-ratio's not available (NA).
+ 
+9: Collinearity detected in CWM-model.
+VIF and t-ratio's not available (NA).
+ 
+10: Collinearity detected in SNC-model.
+VIF and t-ratio's not available (NA).
+ 
+LOYO median |cor|: 0.9862989 

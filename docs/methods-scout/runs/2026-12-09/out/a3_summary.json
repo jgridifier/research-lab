@@ -1,0 +1,78 @@
+{
+ "Corning_mock": {
+  "n_common": 901,
+  "n_mem": 145,
+  "n_hidden": 65,
+  "n_dec": 6,
+  "dcca_observed_snc1": {
+   "auc_cluster": 0.8323024995438788,
+   "auc_hidden_members_vs_nonmembers": 0.8591778591778592,
+   "auc_growth_declining_neg": 0.7288640595903166
+  },
+  "dcca_fitted_lc1": {
+   "auc_cluster": 0.9291461412151067,
+   "auc_hidden_members_vs_nonmembers": 0.8986568986568987,
+   "auc_growth_declining_neg": 0.297951582867784
+  },
+  "dcca_residual": {
+   "auc_cluster": 0.49299397920087573,
+   "auc_hidden_members_vs_nonmembers": 0.5704721204721205,
+   "auc_growth_declining_neg": 0.8350093109869646
+  },
+  "ols_slope": {
+   "auc_cluster": 0.8706531654807517,
+   "auc_hidden_members_vs_nonmembers": 0.8795278795278796,
+   "auc_growth_declining_neg": 0.7392923649906891
+  },
+  "ols_fitted": {
+   "auc_cluster": 0.9787903667214013,
+   "auc_hidden_members_vs_nonmembers": 0.9798127798127798,
+   "auc_growth_declining_neg": 0.7867783985102421
+  },
+  "ols_residual": {
+   "auc_cluster": 0.5168217478562307,
+   "auc_hidden_members_vs_nonmembers": 0.5261497761497762,
+   "auc_growth_declining_neg": 0.6212290502793296
+  },
+  "corr_snc1_slope": 0.4504986023080738,
+  "corr_res1_slope_res": 0.3413109039552153
+ },
+ "MorganStanley_mock": {
+  "n_common": 1549,
+  "n_mem": 276,
+  "n_hidden": 132,
+  "n_dec": 26,
+  "dcca_observed_snc1": {
+   "auc_cluster": 0.28407163268326563,
+   "auc_hidden_members_vs_nonmembers": 0.2749767906877098,
+   "auc_growth_declining_neg": 0.5848275165412394
+  },
+  "dcca_fitted_lc1": {
+   "auc_cluster": 0.22462629643544293,
+   "auc_hidden_members_vs_nonmembers": 0.2116510747696922,
+   "auc_growth_declining_neg": 0.6456891762210213
+  },
+  "dcca_residual": {
+   "auc_cluster": 0.48632979268417637,
+   "auc_hidden_members_vs_nonmembers": 0.49175771858411294,
+   "auc_growth_declining_neg": 0.45393706752866314
+  },
+  "ols_slope": {
+   "auc_cluster": 0.28270546580598155,
+   "auc_hidden_members_vs_nonmembers": 0.26014068413911307,
+   "auc_growth_declining_neg": 0.6572554169402495
+  },
+  "ols_fitted": {
+   "auc_cluster": 0.22324305247219284,
+   "auc_hidden_members_vs_nonmembers": 0.19510104977504822,
+   "auc_growth_declining_neg": 0.6406131622809232
+  },
+  "ols_residual": {
+   "auc_cluster": 0.5037057276546331,
+   "auc_hidden_members_vs_nonmembers": 0.5143719203027922,
+   "auc_growth_declining_neg": 0.57740289913632
+  },
+  "corr_snc1_slope": 0.6641984106921047,
+  "corr_res1_slope_res": 0.4979344430989986
+ }
+}

@@ -1,0 +1,82 @@
+CCA(env only) constrained inertia: 0.1547231  total inertia: 0.2009697 
+L eig: 0.08436 0.00191  sum: 0.08626 
+X eig: 0.00815 3e-04  sum: 0.00845 
+LX eig: 0.08452 0.00215  sum: 0.08667 
+Warning messages:
+1: Collinearity detected in CWM-model.
+VIF and t-ratio's not available (NA).
+ 
+2: Collinearity detected in CWM-model.
+VIF and t-ratio's not available (NA).
+ 
+ratio LX/L: 1.004719  X/L: 0.0979647 
+'nperm' >= set of all permutations: complete enumeration.
+Set of permutations < 'minperm'. Generating entire set.
+'nperm' >= set of all permutations: complete enumeration.
+Set of permutations < 'minperm'. Generating entire set.
+Max test combining the community- and species- level tests 
+Model: dc_CA(formulaEnv = env, formulaTraits = ft, response = Yx, dataEnv = Ex, dataTraits = T, divideBySiteTotals = FALSE, verbose = FALSE) 
+mixing the species- (traits) and community- (environment) levels:
+
+      df ChiSquare traitP    envP  Pr(>F)  
+dcCA1  1 0.0081463  0.001 0.02222 0.02222 *
+dcCA2  1 0.0003044  0.992 0.47778 0.99200  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+'nperm' >= set of all permutations: complete enumeration.
+Set of permutations < 'minperm'. Generating entire set.
+'nperm' >= set of all permutations: complete enumeration.
+Set of permutations < 'minperm'. Generating entire set.
+Max test combining the community- and species- level tests 
+Model: dc_CA(formulaEnv = env, formulaTraits = ft, response = Yx, dataEnv = Ex, dataTraits = T, divideBySiteTotals = FALSE, verbose = FALSE) 
+mixing the species- (traits) and community- (environment) levels:
+
+      df ChiSquare traitP    envP   Pr(>F)   
+dcCA1  1  0.084358  0.001 0.00278 0.002778 **
+dcCA2  1  0.001905  0.965 0.45000 0.965000   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+'nperm' >= set of all permutations: complete enumeration.
+Set of permutations < 'minperm'. Generating entire set.
+'nperm' >= set of all permutations: complete enumeration.
+Set of permutations < 'minperm'. Generating entire set.
+Max test combining the community- and species- level tests 
+Model: dc_CA(formulaEnv = env, formulaTraits = ft, response = Yx, dataEnv = Ex, dataTraits = T, divideBySiteTotals = FALSE, verbose = FALSE) 
+mixing the species- (traits) and community- (environment) levels:
+
+      df ChiSquare traitP    envP   Pr(>F)   
+dcCA1  1  0.084524  0.001 0.00278 0.002778 **
+dcCA2  1  0.002145  0.984 0.41111 0.984000   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Warning message:
+Collinearity detected in SNC-model.
+VIF and t-ratio's not available (NA).
+ 
+ [1] "sites"                        "constraints_sites"           
+ [3] "regression"                   "t_values"                    
+ [5] "correlation"                  "intra_set_correlation"       
+ [7] "biplot"                       "species"                     
+ [9] "constraints_species"          "regression_traits"           
+[11] "t_values_traits"              "correlation_traits"          
+[13] "intra_set_correlation_traits" "biplot_traits"               
+[15] "centroids_traits"            
+[1] 1079    2
+[1] 1079    2
+           dcCA1       dcCA2
+2020 -0.65935718  0.35596872
+2021 -0.50895677 -0.01196954
+2022 -0.28045703 -0.21063959
+2023  0.02614202 -0.24004142
+2024  0.41084039 -0.10017504
+2025  0.87363808  0.20895955
+attr(,"meaning")
+[1] "linear combination of the environmental predictors and the covariates (making the ordination axes orthogonal to the covariates) in scaling 'symmetric' optimal for biplots, but unsuited for inter-site distances."
+drop 2020: |cor| 0.989  top5 sign agree 5/5  eig1 0.07014
+drop 2021: |cor| 0.997  top5 sign agree 5/5  eig1 0.06933
+drop 2022: |cor| 0.998  top5 sign agree 5/5  eig1 0.08171
+drop 2023: |cor| 1.000  top5 sign agree 5/5  eig1 0.10510
+drop 2024: |cor| 0.999  top5 sign agree 5/5  eig1 0.09969
+drop 2025: |cor| 0.989  top5 sign agree 5/5  eig1 0.07492
+There were 12 warnings (use warnings() to see them)
+LOYO median |cor|: 0.9974861 

@@ -96,9 +96,9 @@ R2: SCB 0.04  dd 0.16  both 0.2947  -> bits I1 = 0.0294  I2 = 0.1258  I12 = 0.25
 MMI: redundancy = min = 0.0294  unique SCB = 0.0  unique dd = 0.0963  synergy = I12 - max = 0.1261
 OLS standardized betas: SCB 0.842  dd -1.158 (SCB flips to positive);  commonality: unique SCB 0.1347  unique dd 0.2547  common -0.0947
 Idep (Kay & Ince 2018): unique SCB = 0.0248  unique dd = 0.1211  redundancy = 0.0046  synergy = 0.1013
-zero-synergy line b = a/c = 0.5 ; with b = 0.9 the weak source (SCB) has partial corr with T given dd =/workspace/rl-scout-1208/docs/methods-scout/cards/_toys/../../runs/2026-12-01/wsyn/wsynpy.py:49: RuntimeWarning: invalid value encountered in divide
+zero-synergy line b = a/c = 0.5 ; with b = 0.9 the weak source (SCB) has partial corr with T given dd =/workspace/rl-scout-1209/docs/methods-scout/cards/_toys/../../runs/2026-12-01/wsyn/wsynpy.py:49: RuntimeWarning: invalid value encountered in divide
   P = W / np.abs(W)
-/workspace/rl-scout-1208/docs/methods-scout/cards/_toys/../../runs/2026-12-01/wsyn/wsynpy.py:51: RuntimeWarning: Mean of empty slice
+/workspace/rl-scout-1209/docs/methods-scout/cards/_toys/../../runs/2026-12-01/wsyn/wsynpy.py:51: RuntimeWarning: Mean of empty slice
   v = np.nanmean(P, axis=0) if np.isnan(P).any() else P.mean(axis=0)
  0.401
 == Phase slope index (2026-11-24): two series, three neighbouring frequency bins; coherency C(f) = |C| e^{i phi}
@@ -148,3 +148,17 @@ trending series 0..11, circularly shifted by 4: [8, 9, 10, 11, 0, 1, 2, 3, 4, 5,
   implied w for a bank at (phi 1.5, y 0.55): 1.602
   it moves to (phi 2.0, y 0.70): change 0.150 = along-curve 0.061 + off-curve 0.089  (Wang-Hejazi split)
   a linear fit y = a + 0.02 phi would call the along-curve part 0.02 x 0.5 = 0.01 and the rest 'behaviour'
+== dc-CA / fourth-corner (2026-12-09): 3 years x 4 programs toy
+  year totals [50.0, 54.0, 60.0] -> site weights p_i+ = [0.3049, 0.3293, 0.3659]
+  CWM of z by year (share of spend on AI-mentioning programs) = [0.3, 0.3704, 0.4667]
+  SNC (spend-weighted mean year) by program A..D = [2024.2273, 2024.1579, 2023.9649, 2023.9773]
+  fourth-corner r = sum_ik p_ik t~_i z~_k = 0.1406
+  community route: sum_i p_i+ t~_i CWM(z~)_i = 0.1406; species route: sum_k p_+k z~_k SNC(t~)_k = 0.1406
+  all 3! = 6 year permutations give r = [0.1406, 0.0545, 0.0857, -0.0857, -0.0545, -0.1406] -> site-level p = 2 / 6
+  floor of the site-level p with n = 3 years and one linear year gradient: 2/3! = 0.3333
+  floor of the site-level p with n = 4 years and one linear year gradient: 2/4! = 0.0833
+  floor of the site-level p with n = 5 years and one linear year gradient: 2/5! = 0.0167
+  floor of the site-level p with n = 6 years and one linear year gradient: 2/6! = 0.0028
+  floor of the site-level p with n = 8 years and one linear year gradient: 2/8! = 0.0000
+  random walks of length 6 (200,000 draws, no trend): share with |corr(walk, year)| >= 0.9 = 0.201; >= 0.95 = 0.089
+  for comparison, year-permutation null: share of the 720 orderings of a perfectly linear series with |corr| >= 0.9 = 0.0167

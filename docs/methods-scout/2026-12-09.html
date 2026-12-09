@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methods scout · 2026-12-09 · research-lab</title>
+<meta name="description" content="Methods scout 2026-12-09, aimed at Q2: double constrained correspondence analysis (dc-CA) from community ecology links program features to shifts in the spend mix, with a max test that keeps random features from looking like trends.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/brief.css">
+<link rel="stylesheet" href="feedback.css">
+<!-- Methods Scout home-screen / PWA tags. Paste into <head> of every methods-scout page.
+     Paths are root-absolute so they resolve under https://jgridifier.github.io/research-lab/. -->
+<link rel="apple-touch-icon" sizes="180x180" href="/research-lab/methods-scout/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/research-lab/methods-scout/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/research-lab/methods-scout/icons/icon-192.png">
+<link rel="manifest" href="/research-lab/methods-scout/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Methods Scout">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0F2A23">
+</head>
+<body><main>
+<header class="mast">
+  <div class="date">Wednesday · December 9, 2026 · scheduled edition · aimed at Q2 · exotic · SYNTHETIC mock data</div>
+  <h1>Methods scout</h1>
+  <p class="dek">Picked methods are in build, so today scouts one new method. From community ecology: <em>double constrained correspondence analysis</em>, which ecologists use to ask which species traits explain how communities change along an environmental gradient. Here the species are budget programs, the traits are their labels and descriptions, and the gradient is time.</p>
+  <nav><a href="index.html">Queue</a><a href="archive.html">Archive</a><a href="board.html">Feedback board</a><a href="secret-sauce.html">Secret sauce</a><a href="https://github.com/jgridifier/research-lab/blob/main/docs/methods-scout/QUESTIONS.md">Research questions</a></nav>
+</header>
+
+<div class="ticker">
+  <span><b>●</b> Build: no step could move today. ebnm step 4 waits on your waiver call; the rest is PyPI release or promotion, which need your go.</span>
+  <span><b>●</b> Q2: on the mock books, the usual tests call random program features "significant trends" 11–72% of the time; dc-CA's max test keeps it at 1.6–5.6%.</span>
+  <span><b>●</b> Misses: descriptions add almost nothing over labels, no edge for hidden cluster members, and with 5 years the year-level test cannot reach 5%.</span>
+</div>
+
+<section class="tldr">
+<h2>The short version</h2>
+<ul>
+<li><b>Build progress first.</b> See the <a href="index.html#production">research-to-production tracker</a>. codyn (<a href="https://github.com/jgridifier/research-lab/issues/52">#52</a>), Lovell (<a href="https://github.com/jgridifier/research-lab/issues/53">#53</a>), DenseLines (<a href="https://github.com/jgridifier/research-lab/issues/56">#56</a>) and pim (<a href="https://github.com/jgridifier/research-lab/issues/63">#63</a>) have finished every build-plan step; only a PyPI release (your go) and promotion (your dated APPROVAL.md) remain. ebnm (<a href="https://github.com/jgridifier/research-lab/issues/55">#55</a>, ticket <a href="https://github.com/jgridifier/research-lab/issues/94">#94</a>) step 4 waits on your waiver call. ecotraj (#50) is excluded while PyPI waits on you. No new comments or 👍s since yesterday, so no new steps, tickets or links; nothing promoted or published.</li>
+<li><b>Double constrained correspondence analysis (dc-CA, douconca)</b> &middot; community ecology &middot; Q2.2–Q2.4 &middot; <span class="verdict interesting">interesting</span> &middot; home field: well established core (CCA, fourth-corner max test), dc-CA itself promising but thin on independent replication &middot; exotic-transfer. Top-pick avenue: Math (a persistence-aware year-level null).</li>
+</ul>
+</section>
+
+<section id="dc-ca">
+<div class="card teal"><div class="card-top"><span class="tag teal">Method · Q2</span><span class="verdict interesting">interesting</span></div>
+<h3><a href="m/dc-ca.html">Double constrained correspondence analysis: research card &rarr;</a></h3>
+<p>On the card: the usual "share of spend by feature, with a trend line" view next to the max test; the home-paper reproduction (Dune meadow, all four headline numbers matched); labels vs text model comparison; a 500-feature false-alarm study at two levels; the axis-1 shift and leave-one-year-out stability; scoring against the planted clusters and mismatches; walk-forward against no change, pooled OLS, ARDL and SARIMAX.</p>
+<figure><img src="fig/2026-12-09/dcca_false_alarms.png" alt="Share of 500 random features called significant at 5% by six tests, on both mock books, for program-level and function-level random features"></figure>
+<p class="found-via"><strong>Found via</strong> &middot; CRAN package page 2026-12-09 about 2:24 PM ET &rarr; <a href="https://cran.r-project.org/package=douconca">douconca 1.2.6.1</a> (ter Braak &amp; van Rossum; 654 downloads in 30 days), checked after recalling ter Braak's dc-CA and fourth-corner work while hunting Q2 trait–environment methods. Home-field papers via web search about 2:26 PM ET. X search (x connector) for douconca / fourth-corner returned no relevant posts. Novelty: exotic-transfer from community ecology.</p>
+<p><b>Data.</b> SYNTHETIC mock ZBB books only (seed 20261113; box copy of the Drive folder "Q2 mock ZBB datasets (synthetic, 2026-11-13)"): Corning-like 1,079 programs FY2020–25, Morgan Stanley-like 1,840 programs FY2021–25. Actual spend by program and year; labels and descriptions from <code>programs.csv</code>, with every numeric sentence removed from the text. The answer key was used only for scoring. Not either firm's budget.</p>
+<div class="table-wrap"><table>
+<tr><th>Test (computed; Corning-like / MS-like)</th><th>Usual tool</th><th>dc-CA</th></tr>
+<tr><td>Random per-program feature, false alarms at 5% (500 draws)</td><td>panel OLS HC1 11.2% / 2.8%; program-clustered 6.8% / 3.2%; CWM trend 37.8% / 15.2%</td><td>max test 3.6% / 2.0%</td></tr>
+<tr><td>Random feature shared within a function</td><td>HC1 66.0% / 61.6%; program-clustered 61.6% / 62.0%; function-clustered 10.6% / 7.0%; CWM trend 72.4% / 11.2%</td><td>max test, function permutation 5.6% / 1.6% (free permutation 58.8% / 16.8%)</td></tr>
+<tr><td>Does the text add to the labels?</td><td>OLS on log slopes: R² 0.461 → 0.470 (p = 0.15); 0.577 → 0.579 (p = 0.67)</td><td>explained inertia ×1.005 / ×1.038 (bar 1.10: miss); text alone max p 0.022 / 0.33</td></tr>
+<tr><td>Share of the time-tied mix change explained by labels</td><td>&mdash;</td><td>55.8% / 28.8% (of 77% / 77% of total inertia tied to time)</td></tr>
+<tr><td>Planted cluster as a feature</td><td>function-clustered OLS p &lt; 1e-13 / 0.003</td><td>max p 0.006 / 0.40 (5 years: year-level floor)</td></tr>
+<tr><td>Hidden cluster members (text silent), residual AUC</td><td>OLS residual 0.53 / 0.51</td><td>0.57 / 0.49 (pre-stated +0.03 on both: miss)</td></tr>
+<tr><td>Stability, leave one year out</td><td>&mdash;</td><td>median 0.997 / 0.986; dropping FY2021 (MS-like) 0.40</td></tr>
+<tr><td>Walk-forward RMSE, last-year log share change</td><td>no change 0.222 / 0.216; pooled OLS 0.248 / 0.228; ARDL(1) 0.198 / 0.197; SARIMAX 0.257 / 0.242</td><td>0.231 / 0.234 (miss)</td></tr>
+<tr><td>Home-paper reproduction (Dune meadow)</td><td colspan="2">CCA 0.967 (paper 0.97, 73%); dc-CA ecological traits 0.567 (0.57), functional 0.349 (0.35); tests: two axes p ≤ 0.005 vs one axis p = 0.046 (paper P &lt; 0.01; P ≈ 0.05)</td></tr>
+</table></div>
+<figure><img src="fig/2026-12-09/dcca_axis1_corning.png" alt="dc-CA axis 1 on the Corning-like mock: year scores and the features most correlated with the axis"></figure>
+<p class="small">Pre-registration: <a href="https://github.com/jgridifier/research-lab/blob/main/docs/methods-scout/runs/2026-12-09/PREREG.md">runs/2026-12-09/PREREG.md</a> (written at 2:28 PM ET after the home-paper replication and before any fit on the mocks; deviations logged at the end). Code and outputs: <a href="https://github.com/jgridifier/research-lab/tree/main/docs/methods-scout/runs/2026-12-09">runs/2026-12-09</a>.</p>
+<aside class="scout-respond" data-issue="128" data-slug="dc-ca">
+  <span class="scout-chip status-proposed">Proposed</span>
+  <a class="scout-respond-btn" href="https://github.com/jgridifier/research-lab/issues/128">Respond on GitHub</a>
+  <p class="scout-respond-hint">👍 go ahead · 👎 drop · or just comment what you think</p>
+</aside>
+</div>
+</section>
+
+<section>
+<div class="card"><div class="card-top"><span class="tag">Notes</span></div>
+<ul>
+<li><b>Question rotation.</b> Q3 was yesterday (12-08), Q1 on 12-07, Q2 last on 12-06, so Q2 has gone longest. Today builds on the 12-06 DD-SIMCA and 11-19 phylogenetic-signal findings that text carries little beyond labels, and tests that with a method that uses both levels of evidence.</li>
+<li><b>Not a repeat.</b> ade4 RLQ / fourth-corner has been on the watchlist since 2026-11-16 (not run); dc-CA is the regression-based successor that the douconca paper compares against RLQ.</li>
+<li><b>Jared's comments since yesterday.</b> None on any research-lab issue, and no new reactions. Nothing to act on.</li>
+<li><b>Deviations, labelled.</b> The first pass used douconca's default equal year weights; caught by the parity check and re-run spend-weighted as pre-registered (equal-weight results kept as a sensitivity, same conclusions). Stability uses trait correlations because the regression weights are aliased. The walk-forward uses a linear year gradient only. The "says growth, actually declining" AUCs are post hoc.</li>
+<li><b>Watchlist</b> (not run): the parametric max test (ter Braak 2018), weimea, TraitEnvMLMWA (MLM3), and fourth-corner latent variable models in gllvm. See <a href="https://github.com/jgridifier/research-lab/blob/main/docs/methods-scout/watchlist.md">watchlist.md</a>.</li>
+<li><b>Data Jared would need to supply.</b> Real program-level budgets and actuals with descriptions and labels for any firm, ideally more than 6 years, plus year-level drivers (segment revenue, rates, headcount plans) to use as the environment.</li>
+</ul>
+</div>
+</section>
+</main></body></html>

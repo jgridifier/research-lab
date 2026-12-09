@@ -1,0 +1,56 @@
+<h4>Notation</h4>
+<div class="table-wrap"><table>
+<tr><th>Symbol</th><th>Meaning in ecology</th><th>Here</th></tr>
+<tr><td>\(y_{ik}\ge0\)</td><td>abundance of species \(k\) at site \(i\)</td><td>actual spend of program \(k\) in fiscal year \(i\) (0 if it did not exist that year)</td></tr>
+<tr><td>\(p_{ik}=y_{ik}/y_{++}\)</td><td>share of the whole table</td><td>program-year share of all spend in the book</td></tr>
+<tr><td>\(p_{i+},\ p_{+k}\)</td><td>site and species weights</td><td>year's share of total spend; program's share of total spend</td></tr>
+<tr><td>\(\mathbf E\) (\(n\times q\))</td><td>environment of each site</td><td>year, as an orthogonal linear + quadratic polynomial (\(q=2\))</td></tr>
+<tr><td>\(\mathbf T\) (\(m\times p\))</td><td>traits of each species</td><td>labels (segment, function, cost type, discretionary, intent, ZBB bucket, region, union share) and 10 text components of the description</td></tr>
+<tr><td>\(x_i=\mathbf e_i^\top\mathbf b\)</td><td>environmental gradient (site score)</td><td>a "time profile": how far along the shift each year is</td></tr>
+<tr><td>\(u_k=\mathbf t_k^\top\mathbf c\)</td><td>trait composite (species score)</td><td>a feature score: which kinds of program gain share along that profile</td></tr>
+<tr><td>\(\mathrm{CWM}_i,\ \mathrm{SNC}_k\)</td><td>community-weighted mean trait; species niche centroid</td><td>spend-weighted mean feature in year \(i\); spend-weighted mean year (position on the gradient) of program \(k\)</td></tr>
+</table></div>
+
+<h4>Assumptions</h4>
+<ul>
+<li><b>Commensurate abundances.</b> Every cell is the same kind of amount (dollars); CA works on relative profiles, so overall growth of the book is removed and only the mix is analysed.</li>
+<li><b>Linear composites.</b> Traits and environment enter as linear combinations (factors as dummies); interactions or squares must be written into the formulas.</li>
+<li><b>Unimodal or monotone response along the composite.</b> CA's chi-square geometry is the weighted-averaging approximation to Gaussian species response curves (ter Braak 1986, Ecology 67:1167–1179; cited, not read). With 5–6 years the response is close to monotone, which is fine.</li>
+<li><b>Exchangeable units under each null.</b> The species-level test assumes programs are exchangeable given the model; the site-level test assumes years are. Neither holds outright here: programs in one function share text and shocks, and years are ordered and persistent (see the null section).</li>
+</ul>
+
+<h4>The estimator</h4>
+<p>dc-CA finds the trait composite and the environmental gradient with maximal fourth-corner correlation:</p>
+$$\max_{\mathbf b,\mathbf c}\ r(\mathbf b,\mathbf c)=\sum_{i,k}p_{ik}\,x_i\,u_k\quad\text{s.t.}\quad \sum_i p_{i+}x_i=\sum_k p_{+k}u_k=0,\ \ \sum_i p_{i+}x_i^2=\sum_k p_{+k}u_k^2=1,$$
+<p>with eigenvalue \(\lambda_1=r^2\); later axes repeat the problem orthogonal to earlier ones. douconca computes it in two steps (ter Braak et al. 2018, algorithm 3):</p>
+$$\text{(1) CCA of } \mathbf Y^\top \text{ on } \mathbf T \Rightarrow \mathrm{CWM}\text{s of the orthonormalised traits};\qquad \text{(2) weighted RDA of those CWMs on } \mathbf E.$$
+<p>The sum of eigenvalues is the "explained inertia": the part of the chi-square variation in the table that the traits and the environment explain together. It is on the same scale as the CCA of \(\mathbf Y\) on \(\mathbf E\) alone, so models can be compared (labels vs text).</p>
+
+<h4>Why it works, step by step</h4>
+<div class="step"><b>1. One correlation, two routes.</b> Write \(\tilde x_i\), \(\tilde u_k\) for the weighted-standardised scores. Summing first over programs,
+\(r=\sum_i p_{i+}\tilde x_i\big(\sum_k (p_{ik}/p_{i+})\tilde u_k\big)=\sum_i p_{i+}\tilde x_i\,\mathrm{CWM}_i(\tilde u)\): a weighted covariance of year profile and the year's mean feature. Summing first over years,
+\(r=\sum_k p_{+k}\tilde u_k\big(\sum_i (p_{ik}/p_{+k})\tilde x_i\big)=\sum_k p_{+k}\tilde u_k\,\mathrm{SNC}_k(\tilde x)\): a weighted covariance of the feature and each program's mean position in time. The same number is a year-level statistic and a program-level statistic.</div>
+<div class="step"><b>2. Why each route alone fails.</b> The CWM route has only \(n\) points (6 or 5 years), and every year's CWM is built from the same programs, so a random feature that happens to sit on growing programs gives a smooth CWM trend: the CWM regression treats that as \(n\) independent points. The SNC route has \(m\) points (1,000+ programs) and fails the other way, when programs inside a function share both the feature and their shocks. Peres-Neto, Dray &amp; ter Braak (2017) derive the bias and inflated type I error of each.</div>
+<div class="step"><b>3. Max test.</b> A trait–environment link needs both "the feature matters across programs" and "the environment matters across years". Testing each with its own permutation (programs, then years) and taking \(p=\max(p_{\text{species}},p_{\text{site}})\) controls type I error whichever of the two nulls is true (ter Braak, Cormont &amp; Dray 2012), because \(\Pr(\max\le\alpha)\le\min\{\Pr(p_{\text{species}}\le\alpha),\Pr(p_{\text{site}}\le\alpha)\}\le\alpha\) under either null.</div>
+
+<h4>The null and inference</h4>
+<p>douconca tests each axis by residualised-predictor permutation at the program level (999 permutations) and the year level (all \(n!\) orderings when \(n\le6\)), and reports the max. In our calibration study I used the single-trait fourth-corner statistic with the same logic, and for features shared within a function I permuted whole functions (blocks), not programs. Two limits follow from the year side:</p>
+<ul>
+<li><b>Floor.</b> With one linear year gradient, an ordering and its reverse give the same \(|r|\), so the smallest possible year-level p is \(2/n!\): 0.083 at 4 years, 0.017 at 5, 0.0028 at 6. With two year terms and 5 years the attained floor on the Morgan Stanley-like book was 0.083.</li>
+<li><b>Exchangeability.</b> Permuting years treats a persistent drift as if it could have happened in any order. A trendless random walk of 6 steps correlates with time at \(|r|\ge0.9\) 20.1% of the time, against 1.7% for orderings of a straight line (toy below). The year-level permutation is therefore too lenient for persistent mix drift; this is today's Math avenue.</li>
+</ul>
+<p>No multiple-testing correction across the five pre-registered analyses; each is read against its own pre-stated bar.</p>
+
+<div class="toy"><b>Toy (from <code>cards/_toys/toys.py</code>).</b> Three years (2023–25), four programs; A and B mention AI (\(z=1\)), C and D do not. Spend ($M): A 10, 14, 20; B 5, 6, 8; C 20, 19, 18; D 15, 15, 14. Year totals 50, 54, 60, so year weights 0.3049, 0.3293, 0.3659.
+<ul>
+<li>CWM of \(z\) (share of spend on AI-mentioning programs): 0.300, 0.370, 0.467.</li>
+<li>SNC (spend-weighted mean year): A 2024.23, B 2024.16, C 2023.96, D 2023.98.</li>
+<li>Fourth-corner \(r=0.1406\) by the cell sum, by the CWM route (0.1406) and by the SNC route (0.1406).</li>
+<li>All 3! = 6 year orderings give \(r\) = 0.1406, 0.0545, 0.0857, −0.0857, −0.0545, −0.1406, so the year-level p is 2/6 = 0.33: three years can never show significance, however clean the shift.</li>
+<li>Floors \(2/n!\): 0.3333 (3 years), 0.0833 (4), 0.0167 (5), 0.0028 (6).</li>
+<li>Random walks of length 6 with no trend (200,000 draws): \(|r(\text{walk},\text{year})|\ge0.9\) in 20.1%, \(\ge0.95\) in 8.9%. Orderings of a straight line: 1.67% reach 0.9.</li>
+</ul></div>
+
+<div class="diff"><b>How it differs from the standard tool.</b> The usual finance answer is a panel regression of log spend on program and year effects plus feature × time, with robust or clustered SEs, or a chart of a feature's spend-weighted share by year with a trend line. Both put all the evidence on one level: the panel treats 5,000+ program-years as nearly independent (clustering by program fixes serial correlation, not features shared across programs), and the trend line treats 6 yearly means as independent. dc-CA puts the test on both levels at once, and builds composites (many features, many time terms) instead of testing one feature × one slope at a time. It also does not model level growth at all: it is a method for shifts in the mix.</div>
+
+<p class="cite">ter Braak, Šmilauer &amp; Dray (2018), "Algorithms and biplots for double constrained correspondence analysis", <i>Environ. Ecol. Stat.</i> 25:171–197, doi:10.1007/s10651-017-0395-x (abstract and sections 1–3 read; the two-step algorithm and \(\lambda=r^2\) followed). ter Braak &amp; van Rossum (2025), <i>Ecol. Inform.</i> 88:103143, doi:10.1016/j.ecoinf.2025.103143 (read; section 4.1 reproduced). Max test: ter Braak, Cormont &amp; Dray (2012), <i>Ecology</i> 93:1525–1526 (cited from the two papers above; not read). Equation numbers not checked.</p>

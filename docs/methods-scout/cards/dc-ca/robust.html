@@ -1,0 +1,27 @@
+<p><b>Grade: well established core; dc-CA itself promising but thin on independent replication.</b> Canonical correspondence analysis (1986) is one of the most used ordination methods in community ecology, and the fourth-corner max test has repeated simulation evidence for type I control. dc-CA as a named, packaged method is recent (full algorithms 2018, package 2024–25), and the evidence for it beyond its authors' case studies is a set of applications that I saw cited but did not read.</p>
+<h4>What we read</h4>
+<ul>
+<li><b>ter Braak, Šmilauer &amp; Dray (2018)</b>, <i>Environ. Ecol. Stat.</i> 25:171–197 (open access; abstract and sections 1–3 read). Defines dc-CA as maximising the fourth-corner correlation between a trait composite and an environmental gradient, gives three algorithms (SVD, transition formulae, CCA + RDA) and the biplot rules. Traces the method to Lebreton, Sabatier and co-workers; Kleyer et al. (2012) and Lavorel et al. (1999) used it as "double CCA".</li>
+<li><b>ter Braak &amp; van Rossum (2025)</b>, <i>Ecol. Inform.</i> 88:103143 (open PDF read). Three case studies (Dune meadow; Wisconsin understorey, 185 species × 189 sites, against a 67-term GLMM; Amazonian and Atlantic forest trees across six regions). States that RLQ, fourth-corner, CWM regression and GLMMs "all suffered from overoptimism, in particular inflated type I error rates" unless tested by the max test or a GLMM with both random-effect sets.</li>
+<li><b>Peres-Neto, Dray &amp; ter Braak (2017)</b>, <i>Ecography</i> 40:806–816 (abstract read): CWM and SNC correlations have inconsistent estimates and "unacceptable significance rates" when only one side structures the data; the fourth-corner with the max test fixes this and has more power.</li>
+<li><b>ter Braak, Peres-Neto &amp; Dray (2017)</b>, <i>PeerJ</i> 5:e2885 (abstract and Table 1 read): site-based resampling of GLM trait models gives type I error up to 90% at nominal 5%; the max test controls it (0.047 vs 0.417 in one Gaussian scenario, n = m = 30).</li>
+<li><b>ter Braak (2018)</b>, <i>J. Veg. Sci.</i> 29:801–811 (abstract read): a parametric max test (CWM regression + SNC regression, max p) controls type I error with equal or higher power than permutation versions; the weighted version is inflated.</li>
+</ul>
+<h4>Replications and benchmarks</h4>
+<ul>
+<li>We reproduced the package paper's section 4.1 numbers exactly to two decimals (0.97, 73%, 0.57, 0.35) and its test pattern (two axes vs one), with douconca 1.2.6.1 and vegan 2.7.5. The paper's data uses moisture as numeric; treating it as a factor gives 1.14 instead.</li>
+<li>Our own A2 calibration study (500 random features × 2 kinds × 2 mock books) agrees with the home-field simulations: CWM-only and site-only tests inflate, the max test holds, but only if the permutation respects how the feature is shared.</li>
+<li>Independent applications cited in the 2025 paper (not read): ground beetles (Gobbi et al. 2022), macroinvertebrates (Peng et al. 2021); Pinho et al. (2021, 2024) are cited for model comparison and variation partitioning (topics not checked further).</li>
+</ul>
+<h4>Failure modes and critiques</h4>
+<ul>
+<li>The max test can lose power (ter Braak 2019; cited in the 2025 paper) and is slightly inflated when both a missing trait and a missing environmental variable matter (PeerJ 2017).</li>
+<li>The 2025 paper notes that functional traits often explain only one dimension; more dimensions need other traits.</li>
+<li>All home-field work assumes many sites; none of what I read treats sites as a short, ordered time series.</li>
+</ul>
+<h4>Implementation maintenance</h4>
+<ul>
+<li>douconca 1.2.6.1 on CRAN (published 2026-11-10; GPL-3; ter Braak &amp; van Rossum, Biometris, Wageningen; GitHub Biometris/douconca; 654 downloads 2026-11-08..12-07). Built on vegan; has <code>anova</code>, <code>predict</code>, <code>scores</code> and plotting; tests use tinytest.</li>
+<li>Related: ade4 (<code>rlq</code>, <code>fourthcorner</code>; on our watchlist since 2026-11-16), weimea (Zelený; GitHub), TraitEnvMLMWA (ter Braak; r-universe).</li>
+</ul>
+<p><b>Found via.</b> CRAN package page, 2026-12-09 about 2:24 PM ET: <a href="https://cran.r-project.org/package=douconca">cran.r-project.org/package=douconca</a>, checked after recalling ter Braak's dc-CA and fourth-corner work while hunting Q2 trait–environment methods. Home-field papers via web search about 2:26 PM ET. Novelty: exotic-transfer (community ecology → budgeting).</p>

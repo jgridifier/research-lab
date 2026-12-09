@@ -1,0 +1,95 @@
+{
+ "issue": 128,
+ "name": "Double constrained correspondence analysis (dc-CA, douconca)",
+ "title": "Which program features really move with the money over time?",
+ "field": "community ecology (trait–environment analysis; ter Braak, Šmilauer & Dray 2018; douconca)",
+ "what": "Ecology's trait–environment ordination: links program features to how spend shares shift across years, tested at both the program and year level.",
+ "verdict": "Interesting",
+ "grade": "well established core (CCA, fourth-corner max test); dc-CA itself promising but thin on independent replication",
+ "pick_eff": "M",
+ "pick_line": "A persistence-aware year-level null, so a 5–6-year drift in program mix is not mistaken for a trend.",
+ "data": "SYNTHETIC mock ZBB books: Corning-like 1,079 programs FY2020–25; Morgan Stanley-like 1,840 programs FY2021–25",
+ "one": "Random budget features look like trends 11–72% of the time; dc-CA's max test keeps false alarms near 5%.",
+ "novelty": "exotic-transfer",
+ "picture": {
+  "type": "images",
+  "la": "Usual view: yearly spend-weighted mean of a random boilerplate feature; 72% of 500 draws look like significant trends",
+  "a": "../fig/2026-12-09/dcca_std_cwm.png",
+  "lb": "dc-CA's max test, with permutation at the level the feature varies: 5.6% and 1.6% false alarms; the usual tests 11–72%",
+  "b": "../fig/2026-12-09/dcca_false_alarms.png"
+ },
+ "findings": [
+  {
+   "h": "The usual tests call random budget features 'significant trends' up to 72% of the time; the max test stays near 5%.",
+   "t": "500 random features per book, tested against the time shift in spend (Corning-like / Morgan Stanley-like). Feature drawn per program: panel OLS with HC1 SEs 11.2% / 2.8%, program-clustered 6.8% / 3.2%, weighted-mean (CWM) trend 37.8% / 15.2%, dc-CA max test 3.6% / 2.0%. Feature shared by all programs in a function (like boilerplate text): HC1 66.0% / 61.6%, program-clustered 61.6% / 62.0%, function-clustered 10.6% / 7.0%, CWM trend 72.4% / 11.2%, max test with free permutation 58.8% / 16.8%, max test permuting functions 5.6% / 1.6%.",
+   "note": "Pre-stated: promising if the max test rejects ≤ 7% on both feature kinds while panel OLS (HC1) or the CWM trend rejects > 10%: met on both books. The free-permutation max test fails for shared features, so the permutation must match the level the feature varies at. Fourth-corner parity with douconca: |Δr| ≤ 1.3e-15. Computed.",
+   "chart": {
+    "type": "hbars",
+    "title": "False alarms at 5%, function-level random feature, Corning-like book",
+    "max": 0.8,
+    "rows": [
+     ["panel OLS, HC1", 0.66, "amber", "66.0%"],
+     ["panel OLS, program-clustered", 0.616, "amber", "61.6%"],
+     ["weighted-mean trend (CWM)", 0.724, "amber", "72.4%"],
+     ["panel OLS, function-clustered", 0.106, "muted", "10.6%"],
+     ["max test, free permutation", 0.588, "muted", "58.8%"],
+     ["dc-CA max test, function permutation", 0.056, "teal", "5.6%"]
+    ]
+   }
+  },
+  {
+   "h": "About 77% of the change in program mix is tied to time; labels explain 56% / 29% of it, the text almost nothing extra.",
+   "t": "Year-constrained CCA (year + year²) explains 0.155 of 0.201 total inertia (Corning-like) and 0.095 of 0.123 (Morgan Stanley-like): 77% and 77%. dc-CA with labels (segment, function, cost type, discretionary, intent, ZBB bucket, region, union share) captures 0.0863 and 0.0274 of that (55.8% and 28.8%). Adding 10 text components from the descriptions (numeric sentences removed) moves it to 0.0867 and 0.0284 (×1.005, ×1.038). Text alone: 0.0085 and 0.0087, max-test p = 0.022 (Corning-like) and 0.33. OLS on per-program log slopes agrees: R² 0.461 → 0.470 (nested F p = 0.15) and 0.577 → 0.579 (p = 0.67).",
+   "note": "Pre-stated: 'text adds' if inertia rises ≥ 10% and the text-only axis 1 has max-test p ≤ 0.05: miss on both books. The two methods agree here. Computed.",
+   "miss": true,
+   "chart": {
+    "type": "hbars",
+    "title": "Share of the time-tied mix change explained",
+    "max": 0.7,
+    "rows": [
+     ["labels, Corning-like", 0.558, "teal", "55.8%"],
+     ["labels + text, Corning-like", 0.560, "teal", "56.0%"],
+     ["text only, Corning-like", 0.055, "muted", "5.5%"],
+     ["labels, MS-like", 0.288, "amber", "28.8%"],
+     ["labels + text, MS-like", 0.299, "amber", "29.9%"],
+     ["text only, MS-like", 0.092, "muted", "9.2%"]
+    ]
+   }
+  },
+  {
+   "h": "Axis 1 is the AI and datacenter shift on the Corning-like book, and it is stable; it does not find hidden members better than OLS.",
+   "t": "Top features on axis 1 (inter-set correlation): AI / datacenter capacity 0.45, Digital / ERP 0.40, Datacenter connectivity RD&E 0.33, intent run −0.24. Leave-one-year-out: median |correlation| of the feature profile 0.997 and 0.986, but dropping FY2021 on the Morgan Stanley-like book drops it to 0.40. Planted AI-demand members (145 of 901 programs with ≥ 4 years): AUC of the feature-fitted score 0.93 (OLS fitted slope 0.98). Members whose text does not reveal the cluster (65): residual AUC 0.57 vs OLS residual 0.53; on the Morgan Stanley-like book (wealth-fee cluster, 132 hidden) 0.49 vs 0.51.",
+   "note": "Pre-stated: promising if the dc-CA residual beats the OLS residual by ≥ 0.03 AUC for hidden members on both books: miss (passes on one). Post hoc, 'says growth, actually declining': 0.84 vs 0.62 on 6 programs, 0.45 vs 0.58 on 26, so no conclusion. Computed.",
+   "miss": true,
+   "chart": {
+    "type": "hbars",
+    "title": "AUC, hidden cluster members (text does not say so)",
+    "max": 1.0,
+    "rows": [
+     ["dc-CA residual, Corning-like", 0.57, "teal", "0.57"],
+     ["OLS residual, Corning-like", 0.526, "muted", "0.53"],
+     ["dc-CA residual, MS-like", 0.492, "teal", "0.49"],
+     ["OLS residual, MS-like", 0.514, "muted", "0.51"]
+    ]
+   }
+  },
+  {
+   "h": "With 5 years the year-level test cannot reach 5%, and the forecast loses to ARDL.",
+   "t": "Morgan Stanley-like book (5 years): labels axis 1 has program-level p = 0.001 but year-level p = 0.083 (120 orderings of 5 years), so max p = 0.083. The planted wealth-fee cluster used as a feature: max p = 0.40, while function-clustered panel OLS gives p = 0.003. Corning-like (6 years): planted AI-demand cluster detected, max p = 0.006. Walk-forward last-year log share change (920 and 1,548 programs): RMSE no change 0.222 / 0.216, pooled OLS 0.248 / 0.228, pooled ARDL(1) 0.198 / 0.197, SARIMAX(1,0,0) 0.257 / 0.242, dc-CA rank 1 0.231 / 0.234; dc-CA − ARDL MSE +0.014 (90% CI 0.011 to 0.016) and +0.016 (0.013 to 0.018).",
+   "note": "Pre-stated: power check (planted cluster p ≤ 0.05) passes on one book; walk-forward dc-CA ≤ ARDL: miss. Forecasting is not what this method is for. Computed.",
+   "miss": true,
+   "chart": {
+    "type": "hbars",
+    "title": "Walk-forward RMSE, last-year log share change, Corning-like (lower is better)",
+    "max": 0.3,
+    "rows": [
+     ["no change", 0.222, "muted", "0.222"],
+     ["pooled OLS", 0.248, "muted", "0.248"],
+     ["pooled ARDL(1)", 0.198, "amber", "0.198"],
+     ["SARIMAX(1,0,0)", 0.257, "amber", "0.257"],
+     ["dc-CA rank 1", 0.231, "teal", "0.231"]
+    ]
+   }
+  }
+ ]
+}
