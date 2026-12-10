@@ -3,7 +3,10 @@
 **For:** Jared (jgridifier) · **Author:** Quant · QR · research only.
 **Definition (Jared, 2:38 PM):** line-by-line compliance is an information-structuring and reasoning method. Does A **support** B? Is C **covered** by A? Legal research, made rigorous with statistics.
 
+**Framing (Jared, Dec 10, 3:24 PM):** the methods are general and judge-agnostic. Each takes outputs from *any* judge (an LLM, an NLI model, rules or humans); an LLM is one example, not a requirement. Users wrap the package with LLM helpers later. Every method now has its own page: see the [methods grid](index.html#methods).
+
 **Formal object:**
+
 - A bipartite (or richer) graph between a *requirement side* R (regulation lines, framework controls, threats, contract obligations) and an *evidence side* E (policies, controls, clauses, procedures).
 - Each edge carries a judgment, supports / covers / contradicts / silent, with a calibrated probability.
 - A requirement is a **gap** when no evidence covers it with enough confidence.
@@ -19,26 +22,26 @@ The earlier SEC financial line-item work stays live as a side track: `../w1-data
 
 | # | Method | Home field | Score |
 |---|---|---|---|
-| 1 | Conformal risk control for "covered" sets | Distribution-free statistics | **5** |
-| 2 | Partial / unbalanced OT alignment of requirements ↔ controls | Applied math / OT | **5** |
-| 3 | Dawid–Skene / Bayesian annotator models to fuse judges | Epidemiology / crowdsourcing | **5** |
-| 4 | Prediction-powered inference for coverage rates | Statistics | **5** |
-| 5 | Statistical stopping for screening (TAR recall guarantees) | Systematic reviews / e-discovery | **5** |
-| 6 | Conformal factuality for claim-level support | Conformal + NLP | 4 |
-| 7 | Document-level NLI aggregation (SummaC, ContractNLI spans) | Summarisation / contracts | 4 |
-| 8 | Unified alignment scoring (AlignScore) | Factual consistency | 3 |
-| 9 | Calibration (temperature, isotonic) of NLI/LLM judges | ML | 4 |
-| 10 | Selective classification with a risk–coverage guarantee | ML | 4 |
-| 11 | FDR-controlled gap detection (BH, e-BH) | Multiple testing | 4 |
-| 12 | Item response theory over requirements × judges | Psychometrics | 4 |
-| 13 | Data programming / label models (weak-judge fusion) | Weak supervision | 3 |
-| 14 | Submodular / weighted set cover for minimal control sets | Combinatorial optimisation | 4 |
-| 15 | Abstract and bipolar argumentation frameworks | AI & law / logic | 4 |
-| 16 | Probabilistic soft logic (hinge-loss MRFs) for rule + score fusion | Statistical relational learning | 4 |
-| 17 | Normative / deontic compliance frameworks, LegalRuleML | AI & law | 3 |
-| 18 | Sparse OT rationales for text matching | NLP / OT | 4 |
-| 19 | Shapley attribution of which clause drives a verdict | XAI / game theory | 3 |
-| 20 | Fellegi–Sunter record linkage for control crosswalks | Census statistics | 3 |
+| 1 | [Conformal risk control for "covered" sets](../m/crc.html) | Distribution-free statistics | **5** |
+| 2 | [Partial / unbalanced OT alignment of requirements ↔ controls](../m/partial-ot.html) | Applied math / OT | **5** |
+| 3 | [Dawid–Skene / Bayesian annotator models to fuse judges](../m/dawid-skene.html) | Epidemiology / crowdsourcing | **5** |
+| 4 | [Prediction-powered inference for coverage rates](../m/ppi.html) | Statistics | **5** |
+| 5 | [Statistical stopping for screening (TAR recall guarantees)](../m/stopping.html) | Systematic reviews / e-discovery | **5** |
+| 6 | [Conformal factuality for claim-level support](../m/conformal-factuality.html) | Conformal + NLP | 4 |
+| 7 | [Document-level NLI aggregation (SummaC, ContractNLI spans)](../m/nli-aggregation.html) | Summarisation / contracts | 4 |
+| 8 | [Unified alignment scoring (AlignScore)](../m/alignscore.html) | Factual consistency | 3 |
+| 9 | [Calibration (temperature, isotonic) of NLI/LLM judges](../m/calibration.html) | ML | 4 |
+| 10 | [Selective classification with a risk–coverage guarantee](../m/selective.html) | ML | 4 |
+| 11 | [FDR-controlled gap detection (BH, e-BH)](../m/fdr-gaps.html) | Multiple testing | 4 |
+| 12 | [Item response theory over requirements × judges](../m/irt.html) | Psychometrics | 4 |
+| 13 | [Data programming / label models (weak-judge fusion)](../m/data-programming.html) | Weak supervision | 3 |
+| 14 | [Submodular / weighted set cover for minimal control sets](../m/submodular-cover.html) | Combinatorial optimisation | 4 |
+| 15 | [Abstract and bipolar argumentation frameworks](../m/argumentation.html) | AI & law / logic | 4 |
+| 16 | [Probabilistic soft logic (hinge-loss MRFs) for rule + score fusion](../m/psl.html) | Statistical relational learning | 4 |
+| 17 | [Normative / deontic compliance frameworks, LegalRuleML](../m/normative-types.html) | AI & law | 3 |
+| 18 | [Sparse OT rationales for text matching](../m/sparse-ot-rationales.html) | NLP / OT | 4 |
+| 19 | [Shapley attribution of which clause drives a verdict](../m/shapley-clauses.html) | XAI / game theory | 3 |
+| 20 | [Fellegi–Sunter record linkage for control crosswalks](../m/fellegi-sunter.html) | Census statistics | 3 |
 
 ### Method cards
 
@@ -195,6 +198,10 @@ The earlier SEC financial line-item work stays live as a side track: `../w1-data
 - `judgefuse`: Dawid–Skene / IRT / calibration / selective classification for any judge stack.
 - `auditstats`: PPI coverage rates, e-BH gap lists and screening stopping rules.
 
-## 5. Questions for Jared (preferences only)
-1. Which domain should come first after the security-framework proxy: contracts (ContractNLI), financial regulation text (ObliQA-style), or your internal policies (needs private data, kept off GitHub)?
-2. Can LLM judges be used as one input to the fusion, given that the statistics layer stays transparent? Or should we stay non-LLM for now?
+## 5. Decisions (answered by Jared, Dec 10)
+1. **Focus:** line-by-line means **compliance** (does A support B? is C covered by A?). The SEC financial line-item work stays live as a side track and is no longer the main track.
+2. **Data:** no GPL-licensed data for now (FEVER's GPL-3.0 tag, FinDKG and the Schreyer journal-entry set are out).
+3. **Routines:** the earlier research checks and mandates stay paused.
+4. **LLM judges:** approved as one input. The methods stay judge-agnostic: they take outputs from any judge (LLM, NLI model, rules, humans) and add calibration, fusion, coverage guarantees, stopping rules and rationales around them.
+
+Still open (preference only): which domain after the security-framework proxy: contracts (ContractNLI), financial-regulation text (ObliQA-style), or internal policies (private, kept off GitHub)?

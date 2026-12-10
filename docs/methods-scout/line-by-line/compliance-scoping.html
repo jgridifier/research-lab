@@ -18,13 +18,14 @@ strong{font-weight:600}hr{border:0}footer{max-width:860px;margin:48px auto;paddi
 <main><h1>Line-by-line compliance: methods-scout scoping (Dec 10, 2026, re-scope)</h1>
 <p><strong>For:</strong> Jared (jgridifier) · <strong>Author:</strong> Quant · QR · research only.
 <strong>Definition (Jared, 2:38 PM):</strong> line-by-line compliance is an information-structuring and reasoning method. Does A <strong>support</strong> B? Is C <strong>covered</strong> by A? Legal research, made rigorous with statistics.</p>
+<p><strong>Framing (Jared, Dec 10, 3:24 PM):</strong> the methods are general and judge-agnostic. Each takes outputs from <em>any</em> judge (an LLM, an NLI model, rules or humans); an LLM is one example, not a requirement. Users wrap the package with LLM helpers later. Every method now has its own page: see the <a href="index.html#methods">methods grid</a>.</p>
 <p><strong>Formal object:</strong>
 - A bipartite (or richer) graph between a <em>requirement side</em> R (regulation lines, framework controls, threats, contract obligations) and an <em>evidence side</em> E (policies, controls, clauses, procedures).
 - Each edge carries a judgment, supports / covers / contradicts / silent, with a calibrated probability.
 - A requirement is a <strong>gap</strong> when no evidence covers it with enough confidence.
 - The statistics layer sits on top of any scorer (TF-IDF, NLI, LLM judges, rules) and provides calibration, aggregation, coverage guarantees and FDR control.</p>
 <p><strong>How citations were checked:</strong> fetched on Dec 10, 2026. arXiv titles matched on the abstract page; DOIs were resolved through Crossref with title, venue and year matching. Nothing is cited from memory alone.</p>
-<p>The earlier SEC financial line-item work stays live as a side track: <a href="../w1-data-reconciliation.html">financial line items (side track)</a>.</p>
+<p>The earlier SEC financial line-item work stays live as a side track: <a href="w1-data-reconciliation.html">financial line items (side track)</a>.</p>
 <hr />
 <h2>1. Method shortlist (20)</h2>
 <table>
@@ -39,121 +40,121 @@ strong{font-weight:600}hr{border:0}footer{max-width:860px;margin:48px auto;paddi
 <tbody>
 <tr>
 <td>1</td>
-<td>Conformal risk control for "covered" sets</td>
+<td><a href="m/crc.html">Conformal risk control for "covered" sets</a></td>
 <td>Distribution-free statistics</td>
 <td><strong>5</strong></td>
 </tr>
 <tr>
 <td>2</td>
-<td>Partial / unbalanced OT alignment of requirements ↔ controls</td>
+<td><a href="m/partial-ot.html">Partial / unbalanced OT alignment of requirements ↔ controls</a></td>
 <td>Applied math / OT</td>
 <td><strong>5</strong></td>
 </tr>
 <tr>
 <td>3</td>
-<td>Dawid–Skene / Bayesian annotator models to fuse judges</td>
+<td><a href="m/dawid-skene.html">Dawid–Skene / Bayesian annotator models to fuse judges</a></td>
 <td>Epidemiology / crowdsourcing</td>
 <td><strong>5</strong></td>
 </tr>
 <tr>
 <td>4</td>
-<td>Prediction-powered inference for coverage rates</td>
+<td><a href="m/ppi.html">Prediction-powered inference for coverage rates</a></td>
 <td>Statistics</td>
 <td><strong>5</strong></td>
 </tr>
 <tr>
 <td>5</td>
-<td>Statistical stopping for screening (TAR recall guarantees)</td>
+<td><a href="m/stopping.html">Statistical stopping for screening (TAR recall guarantees)</a></td>
 <td>Systematic reviews / e-discovery</td>
 <td><strong>5</strong></td>
 </tr>
 <tr>
 <td>6</td>
-<td>Conformal factuality for claim-level support</td>
+<td><a href="m/conformal-factuality.html">Conformal factuality for claim-level support</a></td>
 <td>Conformal + NLP</td>
 <td>4</td>
 </tr>
 <tr>
 <td>7</td>
-<td>Document-level NLI aggregation (SummaC, ContractNLI spans)</td>
+<td><a href="m/nli-aggregation.html">Document-level NLI aggregation (SummaC, ContractNLI spans)</a></td>
 <td>Summarisation / contracts</td>
 <td>4</td>
 </tr>
 <tr>
 <td>8</td>
-<td>Unified alignment scoring (AlignScore)</td>
+<td><a href="m/alignscore.html">Unified alignment scoring (AlignScore)</a></td>
 <td>Factual consistency</td>
 <td>3</td>
 </tr>
 <tr>
 <td>9</td>
-<td>Calibration (temperature, isotonic) of NLI/LLM judges</td>
+<td><a href="m/calibration.html">Calibration (temperature, isotonic) of NLI/LLM judges</a></td>
 <td>ML</td>
 <td>4</td>
 </tr>
 <tr>
 <td>10</td>
-<td>Selective classification with a risk–coverage guarantee</td>
+<td><a href="m/selective.html">Selective classification with a risk–coverage guarantee</a></td>
 <td>ML</td>
 <td>4</td>
 </tr>
 <tr>
 <td>11</td>
-<td>FDR-controlled gap detection (BH, e-BH)</td>
+<td><a href="m/fdr-gaps.html">FDR-controlled gap detection (BH, e-BH)</a></td>
 <td>Multiple testing</td>
 <td>4</td>
 </tr>
 <tr>
 <td>12</td>
-<td>Item response theory over requirements × judges</td>
+<td><a href="m/irt.html">Item response theory over requirements × judges</a></td>
 <td>Psychometrics</td>
 <td>4</td>
 </tr>
 <tr>
 <td>13</td>
-<td>Data programming / label models (weak-judge fusion)</td>
+<td><a href="m/data-programming.html">Data programming / label models (weak-judge fusion)</a></td>
 <td>Weak supervision</td>
 <td>3</td>
 </tr>
 <tr>
 <td>14</td>
-<td>Submodular / weighted set cover for minimal control sets</td>
+<td><a href="m/submodular-cover.html">Submodular / weighted set cover for minimal control sets</a></td>
 <td>Combinatorial optimisation</td>
 <td>4</td>
 </tr>
 <tr>
 <td>15</td>
-<td>Abstract and bipolar argumentation frameworks</td>
+<td><a href="m/argumentation.html">Abstract and bipolar argumentation frameworks</a></td>
 <td>AI &amp; law / logic</td>
 <td>4</td>
 </tr>
 <tr>
 <td>16</td>
-<td>Probabilistic soft logic (hinge-loss MRFs) for rule + score fusion</td>
+<td><a href="m/psl.html">Probabilistic soft logic (hinge-loss MRFs) for rule + score fusion</a></td>
 <td>Statistical relational learning</td>
 <td>4</td>
 </tr>
 <tr>
 <td>17</td>
-<td>Normative / deontic compliance frameworks, LegalRuleML</td>
+<td><a href="m/normative-types.html">Normative / deontic compliance frameworks, LegalRuleML</a></td>
 <td>AI &amp; law</td>
 <td>3</td>
 </tr>
 <tr>
 <td>18</td>
-<td>Sparse OT rationales for text matching</td>
+<td><a href="m/sparse-ot-rationales.html">Sparse OT rationales for text matching</a></td>
 <td>NLP / OT</td>
 <td>4</td>
 </tr>
 <tr>
 <td>19</td>
-<td>Shapley attribution of which clause drives a verdict</td>
+<td><a href="m/shapley-clauses.html">Shapley attribution of which clause drives a verdict</a></td>
 <td>XAI / game theory</td>
 <td>3</td>
 </tr>
 <tr>
 <td>20</td>
-<td>Fellegi–Sunter record linkage for control crosswalks</td>
+<td><a href="m/fellegi-sunter.html">Fellegi–Sunter record linkage for control crosswalks</a></td>
 <td>Census statistics</td>
 <td>3</td>
 </tr>
@@ -393,8 +394,11 @@ strong{font-weight:600}hr{border:0}footer{max-width:860px;margin:48px auto;paddi
 <li><code>judgefuse</code>: Dawid–Skene / IRT / calibration / selective classification for any judge stack.</li>
 <li><code>auditstats</code>: PPI coverage rates, e-BH gap lists and screening stopping rules.</li>
 </ul>
-<h2>5. Questions for Jared (preferences only)</h2>
+<h2>5. Decisions (answered by Jared, Dec 10)</h2>
 <ol>
-<li>Which domain should come first after the security-framework proxy: contracts (ContractNLI), financial regulation text (ObliQA-style), or your internal policies (needs private data, kept off GitHub)?</li>
-<li>Can LLM judges be used as one input to the fusion, given that the statistics layer stays transparent? Or should we stay non-LLM for now?</li>
-</ol></main><footer>Quant · QR · research scoping for Jared (jgridifier). Citations verified by fetch / Crossref on Dec 10, 2026.</footer></body></html>
+<li><strong>Focus:</strong> line-by-line means <strong>compliance</strong> (does A support B? is C covered by A?). The SEC financial line-item work stays live as a side track and is no longer the main track.</li>
+<li><strong>Data:</strong> no GPL-licensed data for now (FEVER's GPL-3.0 tag, FinDKG and the Schreyer journal-entry set are out).</li>
+<li><strong>Routines:</strong> the earlier research checks and mandates stay paused.</li>
+<li><strong>LLM judges:</strong> approved as one input. The methods stay judge-agnostic: they take outputs from any judge (LLM, NLI model, rules, humans) and add calibration, fusion, coverage guarantees, stopping rules and rationales around them.</li>
+</ol>
+<p>Still open (preference only): which domain after the security-framework proxy: contracts (ContractNLI), financial-regulation text (ObliQA-style), or internal policies (private, kept off GitHub)?</p></main><footer>Quant · QR · research scoping for Jared (jgridifier). Citations verified by fetch / Crossref on Dec 10, 2026. Updated 3:30 PM ET: judge-agnostic framing, decisions answered, per-method pages.</footer></body></html>
