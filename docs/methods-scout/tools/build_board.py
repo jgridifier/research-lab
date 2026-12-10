@@ -65,7 +65,7 @@ def _head() -> str:
   <div class="date">Methods scout · feedback</div>
   <h1>Feedback board</h1>
   <p class="dek">One GitHub issue per scouted method. Tap a card, then react or leave a short comment. A daily scan reads the replies.</p>
-  <nav><a href="index.html">All editions</a><a href="secret-sauce.html">Secret sauce</a><a href="https://github.com/jgridifier/research-lab/blob/main/docs/methods-scout/QUESTIONS.md">Research questions</a><a href="https://github.com/jgridifier/research-lab/blob/main/docs/methods-scout/FEEDBACK.md">How this works</a></nav>
+  <nav><a href="index.html">All editions</a><a href="secret-sauce.html">Secret sauce</a><a href="line-by-line/index.html">Line-by-line</a><a href="https://github.com/jgridifier/research-lab/blob/main/docs/methods-scout/QUESTIONS.md">Research questions</a><a href="https://github.com/jgridifier/research-lab/blob/main/docs/methods-scout/FEEDBACK.md">How this works</a></nav>
 </header>
 """
 
