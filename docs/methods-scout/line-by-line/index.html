@@ -33,7 +33,7 @@
 <h2>Wave 1</h2>
 <table><tr><th>Run</th><th>Method × data</th><th>Status</th></tr>
 <tr><td>C1</td><td>Unbalanced OT + breadth prior + conformal risk control × CTID ATT&amp;CK ↔ 800-53 r5</td><td><span class="ok">Passes 7/7</span>. Review list shrinks from 79 to 20 controls at a 20% miss rate; text signal small; gap detection not yet working.</td></tr>
-<tr><td>C2</td><td>Dawid–Skene fusion of calibrated judges + selective classification × ContractNLI</td><td>Scoped</td></tr>
+<tr><td>C2</td><td><a href="c2-judge-fusion.html">Judge-agnostic fusion + calibration + conformal + PPI × ContractNLI</a></td><td>Ran: real judges 4/8, simulation 4/4. Guarantees hold with any judge; today's open judges too weak to fuse.</td></tr>
 <tr><td>C3</td><td>Prediction-powered coverage rates + systematic-review stopping rule</td><td>Scoped</td></tr></table>
 <h2>Financial line items (side track)</h2>
 <p class="small">The first reading of "line-by-line" (financial and XBRL line items) answered a different question. It stays live for reference.</p>
