@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Line-by-line · methods scout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../assets/brief.css">
+<link rel="stylesheet" href="../scout-cards.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<!-- Methods Scout home-screen / PWA tags. Paste into <head> of every methods-scout page.
+     Paths are root-absolute so they resolve under https://jgridifier.github.io/research-lab/. -->
+<link rel="apple-touch-icon" sizes="180x180" href="/research-lab/methods-scout/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/research-lab/methods-scout/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/research-lab/methods-scout/icons/icon-192.png">
+<link rel="manifest" href="/research-lab/methods-scout/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Methods Scout">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0F2A23">
+
+<style>.pz h2{margin-top:2rem}.pz table{border-collapse:collapse;width:100%;font-size:.92rem}.pz th,.pz td{border:1px solid #dadce0;padding:.4rem .55rem;text-align:left;vertical-align:top}.pz th{background:#f1f3f4}.ok{color:#188038;font-weight:600}.no{color:#c5221f;font-weight:600}.pz img{max-width:100%}</style></head><body>
+<header class="topbar"><a class="brand" href="../index.html">Methods scout</a>
+<span><a href="../index.html">Queue</a> · <a href="index.html">Line-by-line</a> · <a href="../archive.html">Archive</a></span></header>
+<div class="pz">
+<p class="crumb"><a href="../index.html">← Queue</a></p>
+<section class="hero"><p class="kicker">Methods scout · new push · 2026-12-10</p>
+<h1>Line-by-line</h1>
+<p class="lede">Exotic, paper-backed methods for financial line items and the knowledge graphs that tie them together: reconcile, localise errors, map charts of accounts, attribute and forecast. We use the same scout loop (pre-register, reproduce, nulls, walk-forward), pointed at a new problem.</p></section>
+<h2>Start here</h2>
+<ul>
+<li><a href="scoping.html"><b>Scoping</b></a>: 19 methods from other fields (process engineering, OT, microbiome, census linkage, I-O economics), 13 line-item datasets, 7 knowledge and document graphs, and a first wave of 3 runs.</li>
+<li><a href="w1-data-reconciliation.html"><b>W1 research card: data reconciliation + gross-error detection on SEC filings</b></a> (run 2026-12-10).</li>
+<li><a href="runs/2026-12-10-w1/README.md">W1 run folder</a> (<a href="runs/2026-12-10-w1/PREREG.md">PREREG</a>, <a href="runs/2026-12-10-w1/code/w1.py">code</a>, <a href="runs/2026-12-10-w1/outputs/summary.json">summary.json</a>)</li>
+</ul>
+<h2>Wave 1 status</h2>
+<table><tr><th>Run</th><th>Method × data</th><th>Status</th></tr>
+<tr><td>W1</td><td>Calc-linkbase data reconciliation (Crowe 1996) + conformal FDR (Bates et al. 2023) × SEC FS&amp;N Aug–Oct 2026</td><td><span class="no">Ran: fails C1/C2/C3/C6</span>. Detection 99.8% with 0 false flags; localisation is limited by a shallow graph (74% ties). Next: magnitude prior + cross-period links.</td></tr>
+<tr><td>W2</td><td>Fused Gromov–Wasserstein mapping of filer extension trees to US-GAAP</td><td>Scoped, not registered</td></tr>
+<tr><td>W3</td><td>PhILR + MinT on the Monthly Treasury Statement</td><td>Scoped, not registered</td></tr></table>
+</div>
+<footer class="pf">Line-by-line push (started 2026-12-10). Public SEC data only; no private rows are published. Research only, not investment advice.</footer>
+</body></html>

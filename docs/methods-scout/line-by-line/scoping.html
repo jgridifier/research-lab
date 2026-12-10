@@ -1,0 +1,510 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Line-by-line analysis — methods-scout scoping</title><style>body{margin:0;background:#fff;color:#202124;font-family:'Google Sans Text','Roboto',Arial,sans-serif;font-size:17px;line-height:1.7}
+header{background:#f8f9fa;border-bottom:1px solid #dadce0;padding:48px 24px 32px}
+header .in,main{max-width:860px;margin:0 auto}
+.kicker{color:#1a73e8;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+header h1{font-family:'Google Sans',Arial,sans-serif;font-weight:400;font-size:40px;line-height:1.2;margin:8px 0}
+main{padding:24px}
+h1{display:none}h2{font-family:'Google Sans',Arial,sans-serif;font-weight:400;font-size:28px;margin-top:48px;border-top:1px solid #e8eaed;padding-top:24px}
+h3{font-family:'Google Sans',Arial,sans-serif;font-weight:500;font-size:21px;margin-top:32px}
+a{color:#1a73e8;text-decoration:none;word-break:break-word}a:hover{text-decoration:underline}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0;display:block;overflow-x:auto}
+th{background:#f1f3f4;text-align:left;font-weight:500}th,td{border:1px solid #dadce0;padding:8px 10px;vertical-align:top}
+code{background:#f1f3f4;padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:#202124;color:#e8eaed;padding:16px;border-radius:8px;overflow-x:auto}pre code{background:none;color:inherit}
+strong{font-weight:600}hr{border:0}footer{max-width:860px;margin:48px auto;padding:0 24px 48px;color:#5f6368;font-size:14px}</style></head><body>
+<header><div class="in"><div style="font-size:14px;margin-bottom:12px"><a href="index.html">← Line-by-line</a> · <a href="../index.html">Methods scout</a></div><div class="kicker">Methods-scout · Scoping · Dec 10, 2026</div><h1>Exotic methods for line-by-line financial analysis</h1>
+<div style="color:#5f6368">Reconciliation, mapping, attribution and anomaly detection on line items and their knowledge graphs. Research only. Part of the <a href="index.html">Line-by-line</a> section of Methods scout.</div></div></header>
+<main><h1>Line-by-line analysis: methods-scout scoping (Dec 10, 2026)</h1>
+<p><strong>For:</strong> Jared (jgridifier) · <strong>Author:</strong> Quant · QR · <strong>Status:</strong> research scoping; W1 has since run (see the W1 card).
+<strong>What we mean by "line-by-line":</strong> financial and ledger line items: GL and journal lines, P&amp;L and balance-sheet lines, budget lines (ZBB), and filing lines (XBRL, regulatory reports). The goals are to explain, reconcile, attribute, flag anomalies in, forecast, and map those lines into a hierarchy. Knowledge graphs describe how the lines relate (calculation linkbases, account trees, cost-centre trees). Reading the literature didn't point to another meaning. "Line-by-line" in audit and FP&amp;A means exactly this.</p>
+<p><strong>How citations were checked:</strong> every paper below was fetched on Dec 10, 2026. arXiv abstract pages returned 200 with a matching title, and DOIs were resolved through the Crossref API with title, venue and year matching. I fixed two IDs I had remembered wrong before writing: Mémoli's DOI and the Lahr &amp; de Mesnard DOI. One work, Hariri et al., is cited only as its arXiv version.</p>
+<hr />
+<h2>0. Feasibility check already done today (real data)</h2>
+<p>I downloaded the SEC Financial Statement &amp; Notes file <code>2026_10_notes.zip</code> (92 MB zipped, 644 MB unzipped). It contains sub, tag, dim, ren, <strong>cal</strong>, pre, num and txt. Then I checked every complete calculation-linkbase relation, parent = Σ weight·child, on non-dimensional USD facts:
+- 141,562 calc arcs in 1,215 filings; 424k USD facts without dimensions.
+- <strong>73,518 complete parent/children checks in 1,165 filings. 97.8% balance within max($1, 1 bp). 1,605 checks in 313 filings do not.</strong> The median gap is $1M, which is mostly rounding at a scale of −6. The 90th percentile is $193M, and those are real inconsistencies or mis-wired arcs.
+- Gotcha: in <code>cal.tsv</code> the column named <code>negative</code> actually holds the arc <strong>weight</strong> (+1/−1), not a boolean flag.
+- Output: <code>feasibility_2026_10.txt</code>. In short, there is a <strong>free, large, monthly-refreshed, real line-item dataset with a built-in knowledge graph (the calc linkbase) and natural ground truth (arithmetic consistency).</strong></p>
+<hr />
+<h2>1. Method shortlist (19)</h2>
+<p>Score: 1–5 for fit × edge × testability on line items. Home field is in brackets.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Method (citation)</th>
+<th>Home field</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Data reconciliation + gross-error detection</td>
+<td>Chemical process engineering</td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>MinT hierarchical forecast reconciliation (+ geometric view)</td>
+<td>Forecasting</td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Fused Gromov–Wasserstein matching of account trees (+ low-rank linear-time GW)</td>
+<td>Shape matching / OT</td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Conformal outlier p-values + BH</td>
+<td>Statistics (conformal)</td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Tree-Wasserstein / tree-sliced OT on account hierarchies</td>
+<td>OT / ML</td>
+<td>4</td>
+</tr>
+<tr>
+<td>6</td>
+<td>PhILR tree-based isometric log-ratio balances</td>
+<td>Microbiome / geology</td>
+<td>4</td>
+</tr>
+<tr>
+<td>7</td>
+<td>RAS biproportional balancing = entropic OT (Sinkhorn)</td>
+<td>Input–output economics</td>
+<td>4</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Unbalanced OT for partial reconciliation</td>
+<td>Applied math / OT</td>
+<td>4</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Fellegi–Sunter record linkage (Splink, fastLink)</td>
+<td>Census statistics</td>
+<td>4</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Shapley Flow / Asymmetric Shapley on line-item graphs</td>
+<td>XAI</td>
+<td>4</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Rule mining on KGs (AnyBURL, AMIE)</td>
+<td>Knowledge-base completion</td>
+<td>4</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Tree-based aggregation of rare features</td>
+<td>Microbiome / text</td>
+<td>4</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Graph trend filtering / graph signal processing</td>
+<td>Signal processing</td>
+<td>3</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Offline change-point detection</td>
+<td>Signal processing</td>
+<td>3</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Process mining (multilevel, financial audit)</td>
+<td>BPM / audit</td>
+<td>3</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Hierarchical classification for taxonomy mapping</td>
+<td>ML / bioinformatics</td>
+<td>3</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Benford significant-digit law</td>
+<td>Probability / forensic accounting</td>
+<td>3 (baseline)</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Isolation Forest / Extended IF</td>
+<td>Anomaly detection</td>
+<td>3 (baseline)</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Deep autoencoders for journal entries (Schreyer et al.)</td>
+<td>Deep learning / audit</td>
+<td>2 (contrast only)</td>
+</tr>
+</tbody>
+</table>
+<h3>Method cards</h3>
+<p><strong>1. Data reconciliation and gross-error detection.</strong> Crowe, C.M. (1996). <em>Data reconciliation: progress and challenges.</em> Journal of Process Control 6(2–3). <a href="https://doi.org/10.1016/0959-1524(96)00012-1">https://doi.org/10.1016/0959-1524(96)00012-1</a> · [Chemical process engineering: plant mass and energy balances]
+- <em>Math:</em> min_x (y−x)ᵀΣ⁻¹(y−x) s.t. Ax = 0, which gives x̂ = y − ΣAᵀ(AΣAᵀ)⁻¹Ay. Global test: γ = rᵀ(AΣAᵀ)⁻¹r ~ χ²_m with r = Ay. The measurement test z_j = (y_j − x̂_j)/sd points to the line that is most likely wrong.
+- <em>Line-by-line use:</em> A is the calc linkbase (or GL roll-ups). It flags which reported line breaks the arithmetic, gives the minimum-variance corrected values, and yields a p-value per filing.
+- <em>Secret sauce:</em> A is a sparse tree/DAG incidence matrix, so AΣAᵀ is sparse with near-tree structure. A sparse Cholesky or a tree-elimination solve is O(n) per filing. A Rust kernel can batch 100k filings a minute. Σ can be learned per tag from history (heteroscedastic, decimals-aware: rounding variance = (10^−dcml)²/12).
+- <em>Thin-data risk:</em> low. Many filings have only 2–3 children per parent, so a single error is hard to localise when the degrees of freedom are low. Those cases need to be reported as "not identifiable".</p>
+<p><strong>2. MinT forecast reconciliation.</strong> Wickramasuriya, S.L., Athanasopoulos, G., Hyndman, R.J. (2019). <em>Optimal forecast reconciliation for hierarchical and grouped time series through trace minimization.</em> JASA 114(526). <a href="https://doi.org/10.1080/01621459.2018.1448825">https://doi.org/10.1080/01621459.2018.1448825</a> · Companion: Panagiotelis, A. et al. (2021). <em>Forecast reconciliation: A geometric view with new insights on bias correction.</em> IJF 37(1). <a href="https://doi.org/10.1016/j.ijforecast.2020.06.004">https://doi.org/10.1016/j.ijforecast.2020.06.004</a> · [Forecasting]
+- <em>Math:</em> ỹ = S(SᵀW⁻¹S)⁻¹SᵀW⁻¹ŷ, where S is the summing matrix and W is the shrunk covariance of base-forecast errors. Reconciliation is an oblique projection onto the coherent subspace.
+- <em>Use:</em> coherent line-item forecasts for P&amp;L, budget or Treasury lines, so that totals equal the sum of their lines.
+- <em>Sauce:</em> method 1 is the same projection with measurement noise in place of forecast error, so one sparse-projection kernel serves both. The edge is a tree-structured W solve plus a shrinkage target taken from the taxonomy.
+- <em>Risk:</em> W⁻¹ is unstable with short histories (annual filings), so shrinkage is required. Use monthly data where possible.</p>
+<p><strong>3. Fused Gromov–Wasserstein (FGW) for matching account trees.</strong> Vayer, T., Chapel, L., Flamary, R., Tavenard, R., Courty, N. (2019). <em>Optimal Transport for structured data with application on graphs.</em> ICML. <a href="https://arxiv.org/abs/1805.09114">https://arxiv.org/abs/1805.09114</a> · Base: Mémoli, F. (2011). <em>Gromov–Wasserstein distances and the metric approach to object matching.</em> FoCM 11. <a href="https://doi.org/10.1007/s10208-011-9093-5">https://doi.org/10.1007/s10208-011-9093-5</a> · Peyré, Cuturi, Solomon (2016). ICML. <a href="https://proceedings.mlr.press/v48/peyre16.html">https://proceedings.mlr.press/v48/peyre16.html</a> · Speed: Scetbon, Peyré, Cuturi (2022). <em>Linear-time Gromov-Wasserstein distances using low rank couplings and costs.</em> ICML. <a href="https://arxiv.org/abs/2106.01128">https://arxiv.org/abs/2106.01128</a> · [Shape matching / OT]
+- <em>Math:</em> min_T (1−α)Σ T_ij d(f_i, g_j) + α Σ |C¹_ik − C²_jl|² T_ij T_kl over couplings T ∈ Π(p, q). C holds tree distances inside each chart of accounts, and f, g are line features (amount profile, label tokens).
+- <em>Use:</em> map firm A's chart of accounts or custom XBRL extensions to firm B's, to the standard taxonomy, or to its own prior period, without needing labels.
+- <em>Sauce:</em> on trees, C¹ has an O(n) representation via LCA depths. Low-rank couplings bring GW to linear time. A Rust tree-distance + entropic GW kernel would be the edge, and this is Jared's strongest interest.
+- <em>Risk:</em> the problem is non-convex, so it needs multiple restarts. Small trees (≤ 10 lines) are ambiguous.</p>
+<p><strong>4. Conformal outlier p-values.</strong> Bates, S., Candès, E., Lei, L., Romano, Y., Sesia, M. (2023). <em>Testing for outliers with conformal p-values.</em> Annals of Statistics 51(1). <a href="https://arxiv.org/abs/2104.08279">https://arxiv.org/abs/2104.08279</a> · [Statistics]
+- <em>Math:</em> p_j = (1 + #{i ∈ calib: s_i ≥ s_j})/(n+1). These calibration-conditional p-values are PRDS, so Benjamini–Hochberg controls FDR across all flagged lines.
+- <em>Use:</em> any line score (a reconciliation residual, an OT transport cost, IF depth) becomes an FDR-controlled list of flags, which is audit-grade.
+- <em>Sauce:</em> scoring is a sorted-array lookup, O(log n) per line. Calibration can be stratified by line type.
+- <em>Risk:</em> it needs exchangeable clean calibration lines, and contamination makes it conservative.</p>
+<p><strong>5. Tree-(sliced) Wasserstein.</strong> Le, T., Yamada, M., Fukumizu, K., Cuturi, M. (2019). <em>Tree-Sliced Variants of Wasserstein Distances.</em> NeurIPS. <a href="https://arxiv.org/abs/1902.00342">https://arxiv.org/abs/1902.00342</a> · [OT / ML]
+- <em>Math:</em> W_T(μ, ν) = Σ_e w_e |μ(Γ_e) − ν(Γ_e)|, a closed form where Γ_e is the subtree below edge e.
+- <em>Use:</em> the account tree is the ground metric. Distance between two periods' expense mixes, where moving cost between sibling lines costs less than moving it across divisions. It also gives an exact edge-level decomposition of change, a natural "flow attribution".
+- <em>Sauce:</em> exact in O(n), embeds into L1, and supports nearest-neighbour search on millions of ledgers.
+- <em>Risk:</em> it depends on the edge weights chosen, so run sensitivity checks.</p>
+<p><strong>6. PhILR (tree-ilr).</strong> Silverman, J.D., Washburne, A.D., Mukherjee, S., David, L.A. (2017). <em>A phylogenetic transform enhances analysis of compositional microbiota data.</em> eLife 6:e21887. <a href="https://doi.org/10.7554/eLife.21887">https://doi.org/10.7554/eLife.21887</a> · Egozcue, J.J. et al. (2003). <em>Isometric logratio transformations for compositional data analysis.</em> Math. Geology 35. <a href="https://doi.org/10.1023/A:1023818214614">https://doi.org/10.1023/A:1023818214614</a> · [Microbiome / geology]
+- <em>Math:</em> for each internal node with child subtrees of sizes r and s, b = √(rs/(r+s)) · ln(g(x₊)/g(x₋)), with g the geometric mean. The tree gives an orthonormal basis of the simplex.
+- <em>Use:</em> line-item mix (share of opex by account) mapped to unconstrained coordinates, one per roll-up node, so "the mix moved inside Tech vs Ops" is a single coordinate.
+- <em>Sauce:</em> O(n) per ledger through a post-order traversal, with a principled zero-handling pseudo-count.
+- <em>Risk:</em> zeros are common, and the results depend on how they are replaced.</p>
+<p><strong>7. RAS / biproportional matrix balancing.</strong> Lahr, M., de Mesnard, L. (2004). <em>Biproportional Techniques in Input-Output Analysis: Table Updating and Structural Analysis.</em> Economic Systems Research 16(2). <a href="https://doi.org/10.1080/0953531042000219259">https://doi.org/10.1080/0953531042000219259</a> · Equivalence: Cuturi, M. (2013). <em>Sinkhorn Distances.</em> NeurIPS. <a href="https://arxiv.org/abs/1306.0895">https://arxiv.org/abs/1306.0895</a> · [Input–output economics]
+- <em>Math:</em> X = diag(r) A diag(s) with alternating row and column scaling. This is exactly the entropic-OT/KL projection onto matrices with given margins.
+- <em>Use:</em> balance a cost-centre × account matrix to known control totals (budget roll-forward, allocations, intercompany).
+- <em>Sauce:</em> the same Sinkhorn kernel as the OT libraries, using sparse and log-domain stabilisation.
+- <em>Risk:</em> zeros stay zero, and conflicting margins make it infeasible (see #8).</p>
+<p><strong>8. Unbalanced OT.</strong> Chizat, L., Peyré, G., Schmitzer, B., Vialard, F.-X. (2018). <em>Scaling algorithms for unbalanced optimal transport problems.</em> Math. Comp. 87. <a href="https://arxiv.org/abs/1607.05816">https://arxiv.org/abs/1607.05816</a> · [Applied math]
+- <em>Math:</em> min_T ⟨C, T⟩ + ε KL(T) + τ KL(T1 | p) + τ KL(Tᵀ1 | q), so the marginals only have to hold approximately.
+- <em>Use:</em> match the two sides of a reconciliation (intercompany, bank vs ledger, period-over-period lines) while tolerating unmatched mass. The unmatched mass becomes the reconciliation-break report.
+- <em>Sauce:</em> a scaling algorithm only slightly more expensive than Sinkhorn. On the date × amount grid C is banded, so a sparse kernel applies.
+- <em>Risk:</em> τ needs tuning, so cross-validate it on planted breaks.</p>
+<p><strong>9. Probabilistic record linkage.</strong> Fellegi, I.P., Sunter, A.B. (1969). <em>A Theory for Record Linkage.</em> JASA 64(328). <a href="https://doi.org/10.1080/01621459.1969.10501049">https://doi.org/10.1080/01621459.1969.10501049</a> · Linacre, R. et al. (2022). <em>Splink.</em> IJPDS 7(3). <a href="https://doi.org/10.23889/ijpds.v7i3.1794">https://doi.org/10.23889/ijpds.v7i3.1794</a> · Enamorado, Fifield, Imai (2019). <em>Using a probabilistic model to assist merging of large-scale administrative records.</em> APSR 113(2). <a href="https://doi.org/10.1017/S0003055418000783">https://doi.org/10.1017/S0003055418000783</a> · [Census statistics]
+- <em>Math:</em> match weight = Σ_k log(m_k/u_k) over agreement patterns, with m and u estimated by EM.
+- <em>Use:</em> vendor and payee deduplication, matching budget lines to actuals, linking line labels across years.
+- <em>Sauce:</em> blocking plus bit-packed comparison vectors in Rust. Combine with #8, using FS weights as the OT cost.
+- <em>Risk:</em> the conditional-independence assumption fails for correlated fields.</p>
+<p><strong>10. Shapley Flow / Asymmetric Shapley.</strong> Wang, J., Wiens, J., Lundberg, S. (2021). <em>Shapley Flow: A Graph-based Approach to Interpreting Model Predictions.</em> AISTATS. <a href="https://arxiv.org/abs/2010.14592">https://arxiv.org/abs/2010.14592</a> · Frye, C., Rowat, C., Feige, I. (2020). <em>Asymmetric Shapley values.</em> NeurIPS. <a href="https://arxiv.org/abs/1910.06358">https://arxiv.org/abs/1910.06358</a> · Lundberg et al. (2018) TreeSHAP. <a href="https://arxiv.org/abs/1802.03888">https://arxiv.org/abs/1802.03888</a> · [XAI]
+- <em>Math:</em> credit is assigned to edges of a graph, the line-item DAG, so attributions are consistent along every source-to-sink path. Asymmetric SV restricts orderings to respect the causal or hierarchical order.
+- <em>Use:</em> answers "why did EPS / opex move?" with attribution that respects the roll-up (parent = Σ children) instead of the flat attributions Jared found weak in Oaxaca–Blinder.
+- <em>Sauce:</em> on additive trees the exact Shapley values have closed forms (no sampling), with an O(n) tree DP.
+- <em>Risk:</em> results depend on the baseline; report several.</p>
+<p><strong>11. Rule mining on knowledge graphs.</strong> Meilicke, C., Chekol, M.W., Ruffinelli, D., Stuckenschmidt, H. (2019). <em>Anytime Bottom-Up Rule Learning for Knowledge Graph Completion.</em> IJCAI. <a href="https://doi.org/10.24963/ijcai.2019/435">https://doi.org/10.24963/ijcai.2019/435</a> · Galárraga, L. et al. (2013). <em>AMIE: association rule mining under incomplete evidence in ontological knowledge bases.</em> WWW. <a href="https://doi.org/10.1145/2488388.2488425">https://doi.org/10.1145/2488388.2488425</a> · [Knowledge-base completion]
+- <em>Math:</em> Horn rules such as h(X, Y) ← b₁(X, Z) ∧ b₂(Z, Y), scored by confidence and PCA confidence. Predictions are aggregated over rules.
+- <em>Use:</em> transparent completion of the line-item KG: predict missing calc arcs, a custom tag's standard parent, or which lines should co-move. It is an interpretable, non-neural alternative to KG embeddings.
+- <em>Sauce:</em> bottom-up path sampling is embarrassingly parallel, so a Rust port with bitset joins would work well.
+- <em>Risk:</em> sparse relations produce low-support rules, so use minimum-support thresholds.</p>
+<p><strong>12. Tree-based aggregation of rare features.</strong> Yan, X., Bien, J. (2021). <em>Rare Feature Selection in High Dimensions.</em> JASA 116(534). <a href="https://doi.org/10.1080/01621459.2020.1796677">https://doi.org/10.1080/01621459.2020.1796677</a> (arXiv <a href="https://arxiv.org/abs/1803.06675">https://arxiv.org/abs/1803.06675</a>) · [Microbiome / text]
+- <em>Math:</em> β = Aγ, where A maps tree nodes to leaves, plus a penalty λ(α‖γ‖₁ + (1−α)‖β‖₁). The penalty learns which subtrees of rare lines to merge.
+- <em>Use:</em> rare GL accounts or custom tags in a driver or EBM model are aggregated automatically to the right roll-up level.
+- <em>Sauce:</em> the lasso path on a tree-structured design with sparse A.
+- <em>Risk:</em> a small n relative to the number of nodes makes the results unstable.</p>
+<p><strong>13. Graph trend filtering / GSP.</strong> Wang, Y.-X., Sharpnack, J., Smola, A., Tibshirani, R.J. (2016). <em>Trend Filtering on Graphs.</em> JMLR 17. <a href="https://arxiv.org/abs/1410.7690">https://arxiv.org/abs/1410.7690</a> · Shuman, D.I. et al. (2013). IEEE SPM. <a href="https://arxiv.org/abs/1211.0053">https://arxiv.org/abs/1211.0053</a> · [Signal processing]
+- <em>Math:</em> min ½‖y − β‖² + λ‖Δ^(k+1)β‖₁ with Δ the graph difference operator, so the smooth part is denoised and the rest is localised as jumps.
+- <em>Use:</em> YoY changes smoothed over the account graph. Lines whose change departs from their neighbours get flagged.
+- <em>Sauce:</em> on trees, k = 0 is solvable exactly in O(n log n) with DP.
+- <em>Risk:</em> λ must be selected; use a SURE or CV path.</p>
+<p><strong>14. Change-point detection.</strong> Truong, C., Oudre, L., Vayatis, N. (2020). <em>Selective review of offline change point detection methods.</em> Signal Processing 167. <a href="https://arxiv.org/abs/1801.00718">https://arxiv.org/abs/1801.00718</a> · [Signal processing]
+- <em>Math:</em> min Σ_segments c(y_{a:b}) + β·#cp, solved with PELT/BinSeg.
+- <em>Use:</em> restatements, reclassifications and regime breaks in a line's history.
+- <em>Sauce:</em> PELT is linear on average and can run in batches across lines.
+- <em>Risk:</em> annual filing series are short.</p>
+<p><strong>15. Process mining for audits.</strong> Werner, M., Gehrke, N. (2015). <em>Multilevel Process Mining for Financial Audits.</em> IEEE TSC 8(6). <a href="https://doi.org/10.1109/TSC.2015.2457907">https://doi.org/10.1109/TSC.2015.2457907</a> · van der Aalst, W. (2016). <em>Process Mining: Data Science in Action.</em> Springer. <a href="https://doi.org/10.1007/978-3-662-49851-4">https://doi.org/10.1007/978-3-662-49851-4</a> · [BPM / audit]
+- <em>Math:</em> discover a Petri net from event logs, then compute conformance (fitness) via alignments.
+- <em>Use:</em> trace journal entries back to the business process (PO → GR → invoice → payment) and flag lines with non-conforming paths.
+- <em>Sauce:</em> alignment search with A<em> plus caching. The pm4py ecosystem is Python, so a Rust port is open territory.
+- </em>Risk:* needs event logs. BPI 2019 is the main public one.</p>
+<p><strong>16. Hierarchical classification.</strong> Silla, C.N., Freitas, A.A. (2011). <em>A survey of hierarchical classification across different application domains.</em> DMKD 22. <a href="https://doi.org/10.1007/s10618-010-0175-9">https://doi.org/10.1007/s10618-010-0175-9</a> · [ML / bioinformatics]
+- <em>Use:</em> map free-text line labels to a taxonomy, either as a local classifier per node or globally. Transparent (TF-IDF + linear) per node. <em>Risk:</em> deep nodes have few labels.</p>
+<p><strong>17. Benford's law.</strong> Hill, T.P. (1995). <em>A Statistical Derivation of the Significant-Digit Law.</em> Statistical Science 10(4). <a href="https://doi.org/10.1214/ss/1177009869">https://doi.org/10.1214/ss/1177009869</a>
+- P(d) = log₁₀(1 + 1/d). Used as a baseline feature for per-ledger digit tests. Weak on small n and on capped or threshold-driven amounts.</p>
+<p><strong>18. Isolation Forest / Extended IF.</strong> Liu, F.T., Ting, K.M., Zhou, Z.-H. (2008). ICDM. <a href="https://doi.org/10.1109/ICDM.2008.17">https://doi.org/10.1109/ICDM.2008.17</a> · Hariri, S., Carrasco Kind, M., Brunner, R.J. <em>Extended Isolation Forest.</em> <a href="https://arxiv.org/abs/1811.02141">https://arxiv.org/abs/1811.02141</a>
+- Anomaly score 2^(−E[h(x)]/c(n)). The standard baseline that every new detector must beat.</p>
+<p><strong>19. Deep autoencoders on journal entries (contrast only).</strong> Schreyer, M., Sattarov, T., Borth, D., Dengel, A., Reimer, B. (2017). <em>Detection of Anomalies in Large Scale Accounting Data using Deep Autoencoder Networks.</em> <a href="https://arxiv.org/abs/1709.05254">https://arxiv.org/abs/1709.05254</a>
+- Reconstruction error as the anomaly score. Kept only as a neural contrast baseline, consistent with Jared's preference for transparent designs.</p>
+<hr />
+<h2>2. Datasets</h2>
+<h3>2a. Line-item datasets</h3>
+<p>Fetch status is as of Dec 10, 2026. For SEC, the box needs a declared User-Agent of the form <code>Name email</code>; with it, every request returned 200.</p>
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>URL</th>
+<th>Licence</th>
+<th>Size / history</th>
+<th>Granularity</th>
+<th>Hierarchy?</th>
+<th>Fit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SEC Financial Statement &amp; Notes data sets</strong></td>
+<td><a href="https://www.sec.gov/data-research/sec-markets-data/financial-statement-notes-data-sets">https://www.sec.gov/data-research/sec-markets-data/financial-statement-notes-data-sets</a></td>
+<td>US government work, public (SEC dissemination; fair-access UA rules)</td>
+<td>Jan 2009 – Nov 2026; quarterly, then monthly zips; ~90 MB/month zipped (Oct 2026 = 644 MB unzipped)</td>
+<td>Every tagged fact in every statement and note, per filing</td>
+<td><strong>Yes</strong>: per-filing <code>cal.tsv</code> (calc arcs with ±1 weights) and <code>pre.tsv</code> (presentation tree)</td>
+<td><strong>Primary #1</strong></td>
+</tr>
+<tr>
+<td>SEC Financial Statement data sets (face statements only)</td>
+<td><a href="https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets">https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets</a></td>
+<td>Public</td>
+<td>2009 Q1 onward; 2026q3.zip = 65 MB</td>
+<td>Face statements</td>
+<td>pre only</td>
+<td>Lighter variant</td>
+</tr>
+<tr>
+<td>FFIEC CDR bulk Call Reports + Fed MDRM dictionary</td>
+<td><a href="https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx">https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx</a> · <a href="https://www.federalreserve.gov/apps/mdrm/">https://www.federalreserve.gov/apps/mdrm/</a></td>
+<td>Public</td>
+<td>Quarterly, ~2001 onward</td>
+<td>Bank × MDRM line item</td>
+<td>Schedules and line numbers; edit checks act as constraints</td>
+<td>Strong for reconciliation; descriptive only (standing Y-9C rule)</td>
+</tr>
+<tr>
+<td><strong>US Treasury Monthly Treasury Statement (Fiscal Data)</strong></td>
+<td><a href="https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/">https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/</a></td>
+<td>Public (US government)</td>
+<td>Monthly, ~2015 onward via API</td>
+<td>Receipts and outlays by classification line</td>
+<td><strong>Yes</strong>: classification parent/child levels in tables</td>
+<td><strong>Primary #2</strong> (forecast reconciliation)</td>
+</tr>
+<tr>
+<td>USAspending award data archive</td>
+<td><a href="https://www.usaspending.gov/download_center/award_data_archive">https://www.usaspending.gov/download_center/award_data_archive</a></td>
+<td>Public</td>
+<td>FY2001 onward, multi-GB/year</td>
+<td>Transaction lines</td>
+<td>Agency → sub-agency → federal account → object class / program activity</td>
+<td>Linkage and anomaly work</td>
+</tr>
+<tr>
+<td>UK HM Treasury OSCAR II</td>
+<td><a href="https://www.gov.uk/government/publications/oscar-ii-publishing-data-from-the-database-september-2026">https://www.gov.uk/government/publications/oscar-ii-publishing-data-from-the-database-september-2026</a></td>
+<td>Open Government Licence (gov.uk standard; confirm on the page)</td>
+<td>Releases through Sep 2026</td>
+<td>Department × segment × economic line</td>
+<td>Yes (segment / COFOG / economic category)</td>
+<td>Second hierarchy for GW matching against US</td>
+</tr>
+<tr>
+<td>City of Chicago data portal (budget appropriations)</td>
+<td><a href="https://data.cityofchicago.org/">https://data.cityofchicago.org/</a></td>
+<td>City data terms</td>
+<td>Annual budgets, ~2011 onward</td>
+<td>Fund × department × appropriation account</td>
+<td>Yes</td>
+<td>Small, clean ZBB-style test set</td>
+</tr>
+<tr>
+<td>City of LA open budget</td>
+<td><a href="https://openbudget.lacity.org/">https://openbudget.lacity.org/</a></td>
+<td>City open data</td>
+<td>Multiple years</td>
+<td>Department × program × account</td>
+<td>Yes</td>
+<td>ZBB alternative</td>
+</tr>
+<tr>
+<td>BPI Challenge 2019 (purchase-to-pay event log)</td>
+<td><a href="https://data.4tu.nl/articles/dataset/BPI_Challenge_2019/12715853">https://data.4tu.nl/articles/dataset/BPI_Challenge_2019/12715853</a></td>
+<td><strong>CC BY 4.0</strong> (verified)</td>
+<td>1 XES file, 729 MB; 2018</td>
+<td>PO line items with event traces</td>
+<td>Item / company / vendor</td>
+<td>Process mining (#15)</td>
+</tr>
+<tr>
+<td>Schreyer et al. synthetic-style journal entries <code>fraud_dataset_v1.csv</code></td>
+<td><a href="https://github.com/GitiHubi/deepAI">https://github.com/GitiHubi/deepAI</a> (data/)</td>
+<td><strong>GPL-3.0</strong> (repo, verified)</td>
+<td>23 MB CSV</td>
+<td>Journal-entry lines with labelled anomalies</td>
+<td>Accounts are categorical; no tree</td>
+<td>Labelled anomaly benchmark (only one with labels)</td>
+</tr>
+<tr>
+<td>PaySim (synthetic mobile-money)</td>
+<td><a href="https://www.kaggle.com/datasets/ealaxi/paysim1">https://www.kaggle.com/datasets/ealaxi/paysim1</a></td>
+<td>Kaggle page (licence not checked)</td>
+<td>~6M transactions</td>
+<td>Transactions, not GL</td>
+<td>None</td>
+<td>Fallback only</td>
+</tr>
+<tr>
+<td>IMF data portal (GFS)</td>
+<td><a href="https://data.imf.org/">https://data.imf.org/</a></td>
+<td>IMF terms</td>
+<td>Annual and quarterly</td>
+<td>Government finance classification</td>
+<td>Yes (GFSM tree)</td>
+<td>Cross-country tree matching</td>
+</tr>
+<tr>
+<td>NYC Checkbook</td>
+<td><a href="https://www.checkbooknyc.com/">https://www.checkbooknyc.com/</a></td>
+<td>NYC open data</td>
+<td>FY2010 onward</td>
+<td>Spending lines</td>
+<td>Agency → expense category</td>
+<td><strong>Fetch got a 403 from the box</strong>; not verified</td>
+</tr>
+</tbody>
+</table>
+<h3>2b. Knowledge graphs and document graphs (scope addition)</h3>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>URL</th>
+<th>Licence</th>
+<th>What it gives</th>
+<th>Fit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>US-GAAP XBRL taxonomy 2024</strong> (calc, presentation and definition linkbases)</td>
+<td><a href="https://xbrl.fasb.org/us-gaap/2024/us-gaap-2024.zip">https://xbrl.fasb.org/us-gaap/2024/us-gaap-2024.zip</a> (200)</td>
+<td>FASB taxonomy terms (free to download and use; FASB copyright)</td>
+<td>The standard calculation and presentation graph</td>
+<td>The reference tree for GW mapping (#3) and the prior for reconciliation (#1)</td>
+</tr>
+<tr>
+<td>FIBO ontology (EDM Council)</td>
+<td><a href="https://github.com/edmcouncil/fibo">https://github.com/edmcouncil/fibo</a> · <a href="https://spec.edmcouncil.org/fibo/">https://spec.edmcouncil.org/fibo/</a></td>
+<td><strong>MIT</strong> (verified)</td>
+<td>OWL ontology of financial instruments, entities and contracts; active (last push Oct 27, 2026)</td>
+<td>Semantic layer: line → instrument / contract type</td>
+</tr>
+<tr>
+<td>Wikidata (company subgraphs: parent org, subsidiaries, industry, tickers)</td>
+<td><a href="https://www.wikidata.org/wiki/Wikidata:Licensing">https://www.wikidata.org/wiki/Wikidata:Licensing</a></td>
+<td><strong>CC0</strong> (verified page)</td>
+<td>Corporate ownership graph</td>
+<td>Entity-level KG for intercompany and consolidation linking</td>
+</tr>
+<tr>
+<td>FinDKG</td>
+<td><a href="https://github.com/xiaohui-victor-li/FinDKG">https://github.com/xiaohui-victor-li/FinDKG</a> · paper SSRN <a href="https://doi.org/10.2139/ssrn.4608445">https://doi.org/10.2139/ssrn.4608445</a></td>
+<td><strong>GPL-3.0</strong> (verified)</td>
+<td>Temporal financial KG built from news by an LLM (the codebase is neural, KGTransformer)</td>
+<td>Data only; test transparent rule mining (#11) on a temporal KG</td>
+</tr>
+<tr>
+<td>FinQA</td>
+<td><a href="https://github.com/czyssrs/FinQA">https://github.com/czyssrs/FinQA</a> · Chen et al. (2021) EMNLP <a href="https://arxiv.org/abs/2109.00122">https://arxiv.org/abs/2109.00122</a></td>
+<td><strong>MIT</strong> (repo, verified)</td>
+<td>~8k QA over earnings-report tables and text, with programs</td>
+<td>Table-line ↔ text graph; check whether reconciliation helps verify numeric reasoning</td>
+</tr>
+<tr>
+<td>TAT-QA</td>
+<td><a href="https://github.com/NExTplusplus/TAT-QA">https://github.com/NExTplusplus/TAT-QA</a> · Zhu et al. (2021) ACL <a href="https://arxiv.org/abs/2105.07624">https://arxiv.org/abs/2105.07624</a></td>
+<td><strong>CC BY 4.0</strong> (README, verified)</td>
+<td>Hybrid table + text QA from financial reports</td>
+<td>Same; arithmetic-chain line graphs</td>
+</tr>
+<tr>
+<td>FinanceBench / DocFinQA</td>
+<td><a href="https://github.com/patronus-ai/financebench">https://github.com/patronus-ai/financebench</a> (arXiv 2311.11944) · DocFinQA arXiv 2401.06915</td>
+<td>No licence detected for FinanceBench via the GitHub API; DocFinQA not checked</td>
+<td>Long-document filing QA</td>
+<td>Optional; licence needs checking before use</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommended primaries:</strong>
+1. <strong>SEC Financial Statement &amp; Notes data sets + the US-GAAP taxonomy graph.</strong> Real line items for every SEC filer, monthly since 2009, with a per-filing calc graph and an arithmetic ground truth already measured at 97.8% / 2.2%.
+2. <strong>US Treasury Monthly Treasury Statement.</strong> A clean monthly hierarchy with long history, the right shape for hierarchical forecasting and compositional (mix) work, and free of the corporate-reporting quirks.</p>
+<hr />
+<h2>3. First wave: three pre-registrable scout runs</h2>
+<h3>Run W1 (executable today): calc-linkbase data reconciliation vs naive checks on SEC FS&amp;N</h3>
+<p><strong>Data / download:</strong></p>
+<pre><code class="language-bash">mkdir -p /workspace/line-by-line/data &amp;&amp; cd /workspace/line-by-line/data
+UA=&quot;Gridley Research admin@gridleyresearch.com&quot;   # SEC fair-access UA: &quot;Name email&quot;
+for m in 2026_08 2026_09 2026_10; do
+  curl -s -A &quot;$UA&quot; -o ${m}_notes.zip https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/${m}_notes.zip
+  unzip -o -q ${m}_notes.zip sub.tsv tag.tsv cal.tsv num.tsv -d $m
+done
+</code></pre>
+<p>(<code>2026_10</code> is already on the box; the 2026_08 and 2026_09 URLs returned 200 on Dec 10, 2026.)</p>
+<p><strong>Method (#1 + #4):</strong>
+- For each filing, keep the non-dimensional USD facts in one context (ddate, qtrs).
+- Build A from <code>cal.tsv</code>, using the <code>negative</code> column as the weight.
+- Set Σ_jj = (0.5·10^−dcml)²/3, the rounding variance from <code>num.dcml</code>, plus a learned per-tag scale.
+- Compute the WLS reconciliation x̂, the global χ² test per filing, the measurement-test z per line, and the conformal p-value of max|z|, calibrated on filings that balance. Apply BH at q = 0.05 across filings.</p>
+<p><strong>Experiment (planted-error ground truth, 2 parts):</strong>
+- (a) <strong>Localisation:</strong> take filings that balance completely and plant one error per filing, using four types: a digit transposition, a sign flip, a ×1000 scale slip, and a dropped child. Task: name the wrong line.
+- (b) <strong>Real breaks:</strong> run on the 1,605 naturally inconsistent checks and hand-label a random 50.</p>
+<p><strong>Baselines:</strong>
+- B0: the naive rule "every line in the violated equation is suspect", taken in random order.
+- B1: rank the parent first, or the largest-magnitude child.
+- B2: Isolation Forest on line features (|value|, log-ratio vs the prior-period value of the same tag where available).
+- B3: a per-filing Benford first-digit χ².</p>
+<p><strong>Nulls:</strong>
+- N1: the same pipeline on clean filings with no planted error. False-flag rate ≤ 5% at BH q = 0.05.
+- N2: a permuted A (calc arcs reassigned at random within the filing, sizes kept). Localisation should collapse to B0.
+- N3: a rounding-only null (perturb values within ±0.5·10^−dcml). It must not flag.</p>
+<p><strong>Success criteria (pre-register):</strong>
+- Top-1 localisation accuracy ≥ 0.80 on single planted errors, averaged over the four types.
+- At least 0.25 absolute above B1, and IF (B2) beaten on every type.
+- Filing-level FDR ≤ 0.05 on N1, and N2 accuracy within 0.05 of B0.
+- Run time for all filings in one month under 60 s single-threaded in Python. That threshold sets the target the Rust kernel must beat by ≥ 20×.
+- Report the share of "non-identifiable" equations, those with a single child or 2-way symmetry.</p>
+<p><strong>Walk-forward:</strong> learn per-tag Σ scales on Aug and Sep, test on Oct. No Oct facts are used in calibration.</p>
+<h3>Run W2: Fused-GW mapping of filer extension trees to the US-GAAP graph</h3>
+<ul>
+<li><strong>Data:</strong> FS&amp;N <code>pre.tsv</code> / <code>cal.tsv</code> / <code>tag.tsv</code> (the custom tags are those with <code>custom=1</code>) plus the 2024 US-GAAP taxonomy linkbases.</li>
+<li><strong>Ground truth:</strong> tags that a filer used as custom one year and replaced with a standard tag the next year, matched by ptag/position in the presentation tree. The answer comes from the filer's own later choice.</li>
+<li><strong>Method:</strong> #3 FGW, with C = tree (LCA) distance in the presentation/calc graph and features = label TF-IDF plus the value's sign and scale. Low-rank GW provides the speed.</li>
+<li><strong>Baselines:</strong> label-only TF-IDF + Hungarian; Splink-style Fellegi–Sunter on label tokens (#9); AnyBURL rules (#11).</li>
+<li><strong>Nulls:</strong> shuffled tree structure with features kept, which shows whether the structure carries information; random coupling.</li>
+<li><strong>Success:</strong> top-1 mapping accuracy ≥ 10 points above label-only, with the shuffled-tree null erasing ≥ 80% of that gain. Stable across 3 fiscal years.</li>
+</ul>
+<h3>Run W3: tree-ilr (PhILR) + MinT on the Monthly Treasury Statement</h3>
+<ul>
+<li><strong>Data:</strong> MTS outlays by classification, monthly from 2015 (Fiscal Data API).</li>
+<li><strong>Method:</strong> base forecasts (ETS/ARIMA) per line, reconciled with MinT-shrink (#2). Mix change is analysed in PhILR balances (#6), and month-over-month mix shift is decomposed with tree-Wasserstein (#5).</li>
+<li><strong>Baselines:</strong> bottom-up, top-down, OLS reconciliation, and unreconciled base forecasts.</li>
+<li><strong>Nulls:</strong> a random hierarchy (shuffled S) and a seasonal-naïve model.</li>
+<li><strong>Walk-forward:</strong> expanding window, forecast origins 2019–2026, horizons 1–12, no same-month leakage.</li>
+<li><strong>Success:</strong> MinT beats bottom-up on total and on line-level MASE in ≥ 60% of origins, the Diebold–Mariano p &lt; 0.05 at the top level, and the random-hierarchy null loses the gain.</li>
+</ul>
+<hr />
+<h2>4. Secret-sauce library candidates (if the runs win)</h2>
+<ul>
+<li><strong><code>reconfast</code>:</strong> sparse calc-graph WLS reconciliation, χ²/measurement tests and conformal FDR flags, with a Rust tree-elimination solver (W1).</li>
+<li><strong><code>treegw</code>:</strong> tree-metric FGW/low-rank GW plus exact tree-Wasserstein, aimed at chart-of-accounts mapping (W2). This is the OT showcase.</li>
+<li><strong><code>coherent</code>:</strong> a MinT + PhILR + tree-W toolkit sharing the same sparse projection core as reconfast (W3).</li>
+</ul>
+<h2>5. Open questions for Jared (preferences only)</h2>
+<ol>
+<li>Do you want a public-filings focus first (SEC/Treasury), or should we put public-sector budgets (OSCAR/Chicago, closer to ZBB) first?</li>
+<li>Is GPL-3.0 data (Schreyer journal entries, FinDKG) acceptable for benchmarking, given that the libraries would be permissively licensed? The data would only be read, never vendored.</li>
+<li>Should the routines paused under the earlier mandates stay paused until W1 reports, or should the daily scout move over to this topic?</li>
+</ol></main><footer>Quant · QR · research scoping for Jared (jgridifier). Citations verified by fetch / Crossref on Dec 10, 2026. Not investment advice.</footer></body></html>

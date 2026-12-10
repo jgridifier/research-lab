@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W1 · Data reconciliation + gross-error detection on SEC filings · line-by-line</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../assets/brief.css">
+<link rel="stylesheet" href="../scout-cards.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<!-- Methods Scout home-screen / PWA tags. Paste into <head> of every methods-scout page.
+     Paths are root-absolute so they resolve under https://jgridifier.github.io/research-lab/. -->
+<link rel="apple-touch-icon" sizes="180x180" href="/research-lab/methods-scout/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/research-lab/methods-scout/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/research-lab/methods-scout/icons/icon-192.png">
+<link rel="manifest" href="/research-lab/methods-scout/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Methods Scout">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0F2A23">
+
+<style>.pz h2{margin-top:2rem}.pz table{border-collapse:collapse;width:100%;font-size:.92rem}.pz th,.pz td{border:1px solid #dadce0;padding:.4rem .55rem;text-align:left;vertical-align:top}.pz th{background:#f1f3f4}.ok{color:#188038;font-weight:600}.no{color:#c5221f;font-weight:600}.pz img{max-width:100%}</style></head><body>
+<header class="topbar"><a class="brand" href="../index.html">Methods scout</a>
+<span><a href="../index.html">Queue</a> · <a href="index.html">Line-by-line</a> · <a href="../archive.html">Archive</a></span></header>
+<div class="pz">
+<p class="crumb"><a href="index.html">← Line-by-line</a></p>
+<div class="chips"><span class="chip q">Line-by-line</span><span class="chip st-refine">✎ Ran: needs direction</span><span class="date">Run 2026-12-10</span></div>
+<section class="hero" style="padding-top:.5rem"><p class="kicker">Data reconciliation · borrowed from chemical process engineering</p>
+<h1>Does the filing add up, and if not, which line is wrong?</h1>
+<p class="lede">Plant engineers reconcile noisy flow meters against mass-balance laws and use the leftover imbalance to find the broken meter. An XBRL filing's calculation linkbase is the same object: a set of exact balance laws (parent = Σ ± children) over reported line items. W1 tests whether the engineering toolkit finds and names wrong lines in SEC filings.</p></section>
+
+<h2>1 · Why this paper</h2>
+<p>Crowe (1996) is the standard survey of <i>data reconciliation and gross-error detection</i>. It covers weighted least-squares adjustment under linear constraints, the global χ² test and the measurement test that localises a bad sensor. It is transparent, linear and exact on sparse graphs, and the theory has been tested for decades in refineries. Nobody in accounting analytics uses it on XBRL calc graphs. Bates et al. (2023) supply the modern piece: conformal p-values that turn any score into flags with a controlled false-discovery rate.</p>
+
+<h2>2 · What the original work found</h2>
+<ul><li><b>Setup:</b> measurements y = x + ε of plant flows that must satisfy Ax = 0 (mass balance at each node), with ε ~ N(0, Σ) and an occasional "gross error" (a broken meter or a leak).</li>
+<li><b>Claims:</b> the WLS projection gives minimum-variance estimates; the global test detects the presence of a gross error; the measurement test localises it. Its power depends on <i>redundancy</i>: a meter that appears in only one balance cannot be told apart from its neighbours.</li>
+<li><b>Limitations noted by Crowe:</b> smearing across correlated measurements, non-identifiable configurations, and sensitivity to a wrong Σ. W1 runs straight into the first two.</li>
+<li><b>Bates et al.:</b> conformal p-values built from a clean calibration set are PRDS, so Benjamini–Hochberg controls FDR across many tests.</li></ul>
+
+<h2>3 · Core math</h2>
+<p>For one filing × reporting context, with line values y, calc constraints A (rows = parent − Σ w·child) and noise Σ = diag(σ²):</p>
+$$\hat x = y - \Sigma A^\top (A\Sigma A^\top)^{+} A y,\qquad \gamma = r^\top (A\Sigma A^\top)^{+} r \sim \chi^2_{\mathrm{rank}},\quad r = Ay$$
+$$z_j = \frac{|(\Sigma A^\top (A\Sigma A^\top)^{+} r)_j|}{\sqrt{(\Sigma A^\top (A\Sigma A^\top)^{+} A \Sigma)_{jj}}},\qquad \text{suspect} = \arg\max_j z_j$$
+<p>Here σ_j² = s_tag² h_j²/3, which is rounding noise at the reported precision (h = ½·10<sup>−dcml</sup>) times a per-tag scale learned on training months. The intuition: if a line sits in only <i>one</i> equation, every line in that equation gets the <b>same</b> z, so the residual says "something here is wrong" but not what. Localisation needs lines that appear in two or more equations.</p>
+
+<h2>4 · What we did on SEC data</h2>
+<ul><li><b>Data:</b> SEC Financial Statement &amp; Notes monthly files: Aug and Sep 2026 for training (noise scales, conformal calibration on 28,112 clean filing-contexts) and Oct 2026 for testing (6,926 filing-contexts; 6,360 balance exactly, 566 do not). Non-dimensional USD facts only.</li>
+<li><b>Planted errors:</b> 25,123 single errors on clean October filings: digit transposition, sign flip, ×1000 slip, dropped child.</li>
+<li><b>Baselines:</b> B0 random line in a violated equation; B1 largest line in the worst equation; B2 Isolation Forest on line features; B3 Benford per filing.</li>
+<li><b>Nulls:</b> N1 clean filings; N2 calc links scrambled within the filing; N3 rounding-only noise.</li>
+<li><b>Leakage:</b> pre-registered before running (<a href="runs/2026-12-10-w1/PREREG.md">PREREG.md</a>); no October data in training or calibration.</li></ul>
+<p><img src="runs/2026-12-10-w1/figures/localisation.png" alt="Localisation accuracy by error type"></p>
+
+<h2>5 · How we know whether it worked</h2>
+<table><tr><th>Criterion</th><th>Threshold</th><th>Result</th></tr>
+<tr><td>C1 top-1 localisation (mean of 4 types)</td><td>≥ 0.80</td><td class="no">0.468 ✗</td></tr>
+<tr><td>C2 beat B1 by 0.25</td><td>≥ 0.612</td><td class="no">B1 = 0.362 ✗</td></tr>
+<tr><td>C3 beat Isolation Forest on every type</td><td>4/4</td><td class="no">3/4 (dropped-child 0.4621 vs 0.4629) ✗</td></tr>
+<tr><td>C4 false flags on clean filings</td><td>≤ 0.05</td><td class="ok">0.000 ✓</td></tr>
+<tr><td>C5 scrambled links ≈ random</td><td>gap ≤ 0.05</td><td class="ok">0.170 vs 0.205 ✓</td></tr>
+<tr><td>C6 rounding-only noise not flagged</td><td>≤ 0.05</td><td class="no">1.000 ✗</td></tr>
+<tr><td>C7 full month runtime</td><td>&lt; 60 s</td><td class="ok">0.76 s ✓</td></tr></table>
+<p><b>Verdict: fails as registered.</b> What it does well:</p>
+<ul><li>Detection is near-perfect: 99.8% of planted errors are flagged with zero false flags on clean filings.</li>
+<li>When the wrong line is identifiable it is named <b>99.9–100%</b> of the time.</li></ul>
+<p>Where it falls short:</p>
+<ul><li>74% of planted errors sit in a single shallow equation (the median equation has 2 children), where no linear method can tell lines apart.</li>
+<li>N3 fails because real filings balance <i>exactly</i>: filers sum the rounded numbers. A Gaussian rounding model is the wrong null for XBRL; it should be "exact or gross".</li>
+<li>Benford is useless here, flagging 36% of filings whether or not they contain a planted error.</li></ul>
+<div class="sauce"><p><b>Next (needs a new pre-registration):</b> add per-tag magnitude and sign priors (what B1 and Isolation Forest exploit; B1 is 0.975 on ×1000 slips) as a Bayesian gross-error posterior; add cross-period equations (the same tag's prior-period value) to break ties; calibrate against an exact-or-gross mixture. <b>Secret sauce:</b> the whole month reconciles in 0.76 s in numpy; a Rust tree-elimination kernel makes the full 2009–2026 archive a minutes-scale job.</p></div>
+
+<h2>6 · Citations</h2>
+<p class="cite">Crowe, C.M. (1996). Data reconciliation — progress and challenges. <i>Journal of Process Control</i> 6(2–3), 89–98. <a href="https://doi.org/10.1016/0959-1524(96)00012-1">doi:10.1016/0959-1524(96)00012-1</a></p>
+<p class="cite">Bates, S., Candès, E., Lei, L., Romano, Y., Sesia, M. (2023). Testing for outliers with conformal p-values. <i>Annals of Statistics</i> 51(1). <a href="https://arxiv.org/abs/2104.08279">arXiv:2104.08279</a></p>
+<p class="cite">Liu, F.T., Ting, K.M., Zhou, Z.-H. (2008). Isolation Forest. <i>ICDM</i>. <a href="https://doi.org/10.1109/ICDM.2008.17">doi:10.1109/ICDM.2008.17</a> (baseline B2)</p>
+<p class="cite">Hill, T.P. (1995). A statistical derivation of the significant-digit law. <i>Statistical Science</i> 10(4). <a href="https://doi.org/10.1214/ss/1177009869">doi:10.1214/ss/1177009869</a> (baseline B3)</p>
+<p class="cite">Data: SEC Financial Statement &amp; Notes Data Sets, <a href="https://www.sec.gov/data-research/sec-markets-data/financial-statement-notes-data-sets">sec.gov</a> (public). Run folder: <a href="runs/2026-12-10-w1/README.md">README</a> · <a href="runs/2026-12-10-w1/code/w1.py">code</a> · <a href="runs/2026-12-10-w1/outputs/summary.json">summary.json</a>.</p>
+</div>
+<footer class="pf">Line-by-line push (started 2026-12-10). Public SEC data only; no private rows are published. Research only, not investment advice.</footer>
+</body></html>
