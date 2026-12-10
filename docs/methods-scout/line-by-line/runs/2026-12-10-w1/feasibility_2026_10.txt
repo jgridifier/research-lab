@@ -1,0 +1,5 @@
+Source: SEC FS&N 2026_10_notes.zip (filings accepted Oct 2026)
+cal arcs 141562 | filings with cal 1215 | USD no-dim facts 424104
+complete parent=sum(children) checks 73518 | filings 1165 | median children 2.0
+share consistent within max($1,1bp): 0.9782 | inconsistent checks: 1605 in 313 filings
+inconsistent |diff| quantiles ($): {0.25: 526146.0, 0.5: 1000000.0, 0.9: 193491100.0}
