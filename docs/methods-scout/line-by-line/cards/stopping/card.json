@@ -1,0 +1,34 @@
+{
+ "n": 5,
+ "slug": "stopping",
+ "name": "Statistical stopping rules for review",
+ "field": "systematic reviews and e-discovery (technology-assisted review)",
+ "role": "Stop review",
+ "score": 5,
+ "status": "Scoped",
+ "status_note": "planned for run C3",
+ "title": "When can a reviewer stop reading a ranked list and still claim 95% recall?",
+ "what": "A hypergeometric test, run on a random sample of the unreviewed remainder, that rejects “we have missed more than 5% of the relevant items” at a stated confidence.",
+ "verdict": "Gives a defensible stopping point when a human reviews judge-ranked candidates.",
+ "data": "Planned: simulated reviews on C1/C2 rankings; toy below uses exact hypergeometric numbers.",
+ "one": "A test that says when a reviewer may stop, with a stated recall guarantee.",
+ "related": [
+  4,
+  1,
+  10,
+  14
+ ],
+ "why": "Review of “which clauses support this requirement” ends when someone decides they have seen enough. Systematic-review screening faces the same question and Callaghan and Müller-Hansen (2020) turn it into a hypothesis test on a random sample of the unseen documents, showing that heuristic stopping rules give inconsistent recall.",
+ "cites": [
+  [
+   "Callaghan, M.W., Müller-Hansen, F. (2020). Statistical stopping criteria for automated screening in systematic reviews. Systematic Reviews 9.",
+   "https://doi.org/10.1186/s13643-020-01521-4",
+   "full text partly read"
+  ],
+  [
+   "Cormack, G.V., Grossman, M.R. (2016). Engineering Quality and Reliability in Technology-Assisted Review. SIGIR.",
+   "https://doi.org/10.1145/2911451.2911510",
+   "title and venue verified"
+  ]
+ ]
+}

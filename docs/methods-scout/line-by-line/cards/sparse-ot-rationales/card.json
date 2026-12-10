@@ -1,0 +1,29 @@
+{
+ "n": 18,
+ "slug": "sparse-ot-rationales",
+ "name": "Sparse optimal-transport rationales",
+ "field": "NLP interpretability (optimal transport)",
+ "role": "Verifiable rationales",
+ "score": 4,
+ "status": "Scoped",
+ "status_note": "",
+ "title": "Show exactly which policy sentences back which requirement sentences, and only those",
+ "what": "Constrained optimal transport between two texts yields a sparse alignment of sentences that serves as a readable justification.",
+ "verdict": "A rationale made of aligned spans, which anyone can check.",
+ "data": "Planned; toy exact.",
+ "one": "A sparse OT alignment between requirement and policy sentences as a verifiable rationale.",
+ "related": [
+  2,
+  7,
+  19,
+  8
+ ],
+ "why": "A free-text rationale from a judge can sound right without being supported. Swanson, Yu and Lei (2020) use OT to jointly select and align text pieces as a justification, and introduce constrained variants that give highly sparse alignments with controllable sparsity, trained without alignment annotations; reported high fidelity while preserving accuracy.",
+ "cites": [
+  [
+   "Swanson, K., Yu, L., Lei, T. (2020). Rationalizing Text Matching: Learning Sparse Alignments via Optimal Transport. ACL.",
+   "https://arxiv.org/abs/2005.13111",
+   "abstract read"
+  ]
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "n": 13,
+ "slug": "data-programming",
+ "name": "Data programming (weak-supervision label models)",
+ "field": "weak supervision",
+ "role": "Weak labels",
+ "score": 3,
+ "status": "Scoped",
+ "status_note": "",
+ "title": "Turn keyword rules, crosswalk lookups and judge outputs into probabilistic labels, no gold needed",
+ "what": "A generative label model that learns each labelling function’s accuracy from their agreements and outputs denoised probabilistic labels.",
+ "verdict": "Creates calibration and training data from any pile of rules and judges.",
+ "data": "Planned; toy simulated.",
+ "one": "Denoise many noisy rules and judges into one probabilistic label without gold.",
+ "related": [
+  3,
+  9,
+  12,
+  10
+ ],
+ "why": "Gold labels are the bottleneck. Ratner et al. (2016) represent weak-supervision strategies as labelling functions, which can be noisy and conflict, and model the labelling process generatively to denoise the training set; for us the labelling functions are regexes, crosswalk tables, and any judge.",
+ "cites": [
+  [
+   "Ratner, A., De Sa, C., Wu, S., Selsam, D., Ré, C. (2016). Data Programming: Creating Large Training Sets, Quickly. NeurIPS.",
+   "https://arxiv.org/abs/1605.07723",
+   "abstract read"
+  ]
+ ]
+}

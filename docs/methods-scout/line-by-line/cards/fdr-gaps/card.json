@@ -1,0 +1,39 @@
+{
+ "n": 11,
+ "slug": "fdr-gaps",
+ "name": "FDR-controlled gap detection",
+ "field": "multiple testing (BH, e-values, conformal p-values)",
+ "role": "Gap list",
+ "score": 4,
+ "status": "Tried in C1 (exploratory, weak)",
+ "status_note": "C1 E1: AUROC 0.52 on CTID non-mappable techniques; the statistics are sound, the signal was not there.",
+ "title": "A list of uncovered requirements with a controlled share of false alarms",
+ "what": "Turns per-requirement “no adequate coverage” scores into p-values or e-values and flags a gap list controlling the false discovery rate.",
+ "verdict": "A gap list a regulator-facing team can defend.",
+ "data": "C1 exploratory; toy simulated.",
+ "one": "Flag gaps with the proportion of false alarms controlled at q.",
+ "related": [
+  2,
+  1,
+  10,
+  12
+ ],
+ "why": "“Which requirements have no control?” is a multiple-testing problem over hundreds of lines; flagging by eye or by a fixed score produces unknown false alarms. Benjamini and Hochberg (1995) give the standard FDR procedure; Bates et al. (2023) build conformal p-values that are positively dependent and permit exact FDR control; Wang and Ramdas (2022) give e-BH, which controls FDR under any dependence.",
+ "cites": [
+  [
+   "Benjamini, Y., Hochberg, Y. (1995). Controlling the False Discovery Rate. JRSS B 57(1).",
+   "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x",
+   "title and venue verified"
+  ],
+  [
+   "Bates, S., Candès, E., Lei, L., Romano, Y., Sesia, M. (2023). Testing for outliers with conformal p-values. Ann. Stat. 51(1).",
+   "https://arxiv.org/abs/2104.08279",
+   "abstract read"
+  ],
+  [
+   "Wang, R., Ramdas, A. (2022). False discovery rate control with e-values. JRSS B 84(3).",
+   "https://doi.org/10.1111/rssb.12489",
+   "title and venue verified; abstract read on arXiv 2009.02824"
+  ]
+ ]
+}

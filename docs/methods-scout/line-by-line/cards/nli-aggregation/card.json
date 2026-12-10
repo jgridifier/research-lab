@@ -1,0 +1,34 @@
+{
+ "n": 7,
+ "slug": "nli-aggregation",
+ "name": "Document-level NLI aggregation",
+ "field": "summarisation consistency and contract review",
+ "role": "Long-document evidence",
+ "score": 4,
+ "status": "Scoped",
+ "status_note": "planned for run C2",
+ "title": "Judge a long policy sentence by sentence, then aggregate with evidence spans",
+ "what": "Scores every (claim sentence, policy sentence) pair with an NLI-style judge, then aggregates by max over policy sentences per claim sentence and pools across claims.",
+ "verdict": "Handles long documents and returns the evidence sentence that supports each claim.",
+ "data": "Planned: ContractNLI (CC BY 4.0, 607 contracts); toy simulated.",
+ "one": "Sentence-pair NLI matrix, max over evidence, pooled over claims, with spans.",
+ "related": [
+  8,
+  18,
+  19,
+  6
+ ],
+ "why": "Policies and contracts are long, and a judge that reads a whole document at once is expensive and imprecise. Laban et al. (2022) show that NLI models fail on documents because of a granularity mismatch and succeed once documents are segmented into sentences and sentence-pair scores are aggregated. Koreeda and Manning (2021) built ContractNLI, the closest public analogue to “does clause A support B”, with entailed / contradicted / not-mentioned labels and evidence spans.",
+ "cites": [
+  [
+   "Laban, P., Schnabel, T., Bennett, P.N., Hearst, M.A. (2022). SummaC: Re-Visiting NLI-based Models for Inconsistency Detection in Summarization. TACL 10.",
+   "https://arxiv.org/abs/2111.09525",
+   "abstract read"
+  ],
+  [
+   "Koreeda, Y., Manning, C.D. (2021). ContractNLI: A Dataset for Document-level Natural Language Inference for Contracts. Findings of EMNLP.",
+   "https://arxiv.org/abs/2110.01799",
+   "abstract read"
+  ]
+ ]
+}

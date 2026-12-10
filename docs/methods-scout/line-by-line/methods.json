@@ -1,0 +1,202 @@
+[
+ {
+  "n": 1,
+  "slug": "crc",
+  "name": "Conformal risk control",
+  "field": "distribution-free statistics (conformal prediction)",
+  "role": "Coverage guarantee",
+  "score": 5,
+  "status": "Run (C1)",
+  "one": "Any judge’s scores become a covering list with a guaranteed average miss rate."
+ },
+ {
+  "n": 2,
+  "slug": "partial-ot",
+  "name": "Partial / unbalanced optimal transport",
+  "field": "applied mathematics (optimal transport)",
+  "role": "Alignment and gap",
+  "score": 5,
+  "status": "Run (C1)",
+  "one": "Soft many-to-many alignment; unmatched mass is the coverage gap."
+ },
+ {
+  "n": 3,
+  "slug": "dawid-skene",
+  "name": "Dawid–Skene judge fusion",
+  "field": "epidemiology and crowdsourcing (observer error models)",
+  "role": "Fuse judges",
+  "score": 5,
+  "status": "Scoped",
+  "one": "Learns each judge’s error rates and fuses all judges into one posterior."
+ },
+ {
+  "n": 4,
+  "slug": "ppi",
+  "name": "Prediction-powered inference",
+  "field": "statistics (semi-supervised inference)",
+  "role": "Estimate coverage rates",
+  "score": 5,
+  "status": "Scoped",
+  "one": "A valid confidence interval for the covered share, using judge outputs plus a small audit."
+ },
+ {
+  "n": 5,
+  "slug": "stopping",
+  "name": "Statistical stopping rules for review",
+  "field": "systematic reviews and e-discovery (technology-assisted review)",
+  "role": "Stop review",
+  "score": 5,
+  "status": "Scoped",
+  "one": "A test that says when a reviewer may stop, with a stated recall guarantee."
+ },
+ {
+  "n": 6,
+  "slug": "conformal-factuality",
+  "name": "Conformal factuality (claim back-off)",
+  "field": "conformal prediction × language models",
+  "role": "Claim filter",
+  "score": 4,
+  "status": "Scoped",
+  "one": "Back off to the sub-claims that clear a conformal threshold for correctness."
+ },
+ {
+  "n": 7,
+  "slug": "nli-aggregation",
+  "name": "Document-level NLI aggregation",
+  "field": "summarisation consistency and contract review",
+  "role": "Long-document evidence",
+  "score": 4,
+  "status": "Scoped",
+  "one": "Sentence-pair NLI matrix, max over evidence, pooled over claims, with spans."
+ },
+ {
+  "n": 8,
+  "slug": "alignscore",
+  "name": "Unified alignment scoring (AlignScore)",
+  "field": "factual-consistency evaluation (NLP)",
+  "role": "Cheap second judge",
+  "score": 3,
+  "status": "Scoped",
+  "one": "A unified alignment scorer that is small enough to run on CPU as one input to fusion."
+ },
+ {
+  "n": 9,
+  "slug": "calibration",
+  "name": "Calibrating judge confidence",
+  "field": "machine learning (probability calibration)",
+  "role": "Calibrate",
+  "score": 4,
+  "status": "Used in C1 (isotonic)",
+  "one": "Turns raw judge confidence into real probabilities, measured by calibration error."
+ },
+ {
+  "n": 10,
+  "slug": "selective",
+  "name": "Selective classification (risk–coverage)",
+  "field": "machine learning (reject option)",
+  "role": "Escalate or abstain",
+  "score": 4,
+  "status": "Scoped",
+  "one": "Pick a threshold so auto-decided items have a bounded error rate; escalate the rest."
+ },
+ {
+  "n": 11,
+  "slug": "fdr-gaps",
+  "name": "FDR-controlled gap detection",
+  "field": "multiple testing (BH, e-values, conformal p-values)",
+  "role": "Gap list",
+  "score": 4,
+  "status": "Tried in C1 (exploratory, weak)",
+  "one": "Flag gaps with the proportion of false alarms controlled at q."
+ },
+ {
+  "n": 12,
+  "slug": "irt",
+  "name": "Item response theory for judges and requirements",
+  "field": "psychometrics",
+  "role": "Evaluate judges and items",
+  "score": 4,
+  "status": "Scoped",
+  "one": "Estimate judge ability and item difficulty from a judges × items matrix."
+ },
+ {
+  "n": 13,
+  "slug": "data-programming",
+  "name": "Data programming (weak-supervision label models)",
+  "field": "weak supervision",
+  "role": "Weak labels",
+  "score": 3,
+  "status": "Scoped",
+  "one": "Denoise many noisy rules and judges into one probabilistic label without gold."
+ },
+ {
+  "n": 14,
+  "slug": "submodular-cover",
+  "name": "Submodular and weighted set cover",
+  "field": "combinatorial optimisation",
+  "role": "Select evidence",
+  "score": 4,
+  "status": "Scoped",
+  "one": "Greedy selection of controls or passages under a diminishing-returns coverage objective."
+ },
+ {
+  "n": 15,
+  "slug": "argumentation",
+  "name": "Abstract and bipolar argumentation frameworks",
+  "field": "AI and law (formal argumentation)",
+  "role": "Reason about exceptions",
+  "score": 4,
+  "status": "Scoped",
+  "one": "Exceptions and supports as a graph; the verdict is what survives attack."
+ },
+ {
+  "n": 16,
+  "slug": "psl",
+  "name": "Probabilistic soft logic (hinge-loss MRFs)",
+  "field": "statistical relational learning",
+  "role": "Consistency across the hierarchy",
+  "score": 4,
+  "status": "Scoped",
+  "one": "Soft rules over a requirement hierarchy fix inconsistent judge scores through convex optimisation."
+ },
+ {
+  "n": 17,
+  "slug": "normative-types",
+  "name": "Normative compliance typing and LegalRuleML",
+  "field": "AI and law (deontic logic)",
+  "role": "Evidence shape",
+  "score": 3,
+  "status": "Scoped",
+  "one": "Classifies obligations so the right evidence shape and deterministic checks apply."
+ },
+ {
+  "n": 18,
+  "slug": "sparse-ot-rationales",
+  "name": "Sparse optimal-transport rationales",
+  "field": "NLP interpretability (optimal transport)",
+  "role": "Verifiable rationales",
+  "score": 4,
+  "status": "Scoped",
+  "one": "A sparse OT alignment between requirement and policy sentences as a verifiable rationale."
+ },
+ {
+  "n": 19,
+  "slug": "shapley-clauses",
+  "name": "Shapley attribution of clauses",
+  "field": "explainable AI (cooperative game theory)",
+  "role": "Attribute the verdict",
+  "score": 3,
+  "status": "Scoped",
+  "one": "Exact credit assignment over the clauses that support a verdict."
+ },
+ {
+  "n": 20,
+  "slug": "fellegi-sunter",
+  "name": "Fellegi–Sunter record linkage for crosswalks",
+  "field": "census statistics (record linkage)",
+  "role": "Candidate linking",
+  "score": 3,
+  "status": "Scoped",
+  "one": "A transparent match-weight scorer for candidate crosswalk links, estimated without labels."
+ }
+]

@@ -30,6 +30,33 @@
 <li><a href="c1-ot-coverage.html"><b>C1 research card: OT + conformal coverage, ATT&amp;CK → NIST 800-53</b></a> (run 2026-12-10; passes 7/7, two narrowly).</li>
 <li><a href="compliance/runs/2026-12-10-c1/README.md">C1 run folder</a> (<a href="compliance/runs/2026-12-10-c1/PREREG.md">PREREG</a>, <a href="compliance/runs/2026-12-10-c1/code/c1.py">code</a>, <a href="compliance/runs/2026-12-10-c1/outputs/summary.json">summary.json</a>)</li>
 </ul>
+<!--METHODS-GRID-->
+<h2 id="methods">Methods (20)</h2>
+<p>Each method is judge-agnostic: it takes outputs from <em>any</em> judge (an LLM, an NLI model, rules or humans) and adds calibration, fusion, coverage guarantees, stopping rules or rationales around it. An LLM is one example, not a requirement; users can wrap the package with LLM helpers later. Each page covers why the paper, what it found, the math, a worked example with a judge, the secret-sauce angle, how we would know it worked, and verified citations. Score is the scoping score (1–5). Status: <span class="ok">Run</span> = used in a pre-registered run; Scoped = not yet run.</p>
+<table><thead><tr><th>#</th><th>Method</th><th>Home field</th><th>Role in the pipeline</th><th>Score</th><th>Status</th></tr></thead><tbody>
+<tr><td>1</td><td><a href="m/crc.html">Conformal risk control</a></td><td>distribution-free statistics (conformal prediction)</td><td>Coverage guarantee</td><td>5</td><td><span class="ok">Run (C1)</span></td></tr>
+<tr><td>2</td><td><a href="m/partial-ot.html">Partial / unbalanced optimal transport</a></td><td>applied mathematics (optimal transport)</td><td>Alignment and gap</td><td>5</td><td><span class="ok">Run (C1)</span></td></tr>
+<tr><td>3</td><td><a href="m/dawid-skene.html">Dawid–Skene judge fusion</a></td><td>epidemiology and crowdsourcing (observer error models)</td><td>Fuse judges</td><td>5</td><td>Scoped</td></tr>
+<tr><td>4</td><td><a href="m/ppi.html">Prediction-powered inference</a></td><td>statistics (semi-supervised inference)</td><td>Estimate coverage rates</td><td>5</td><td>Scoped</td></tr>
+<tr><td>5</td><td><a href="m/stopping.html">Statistical stopping rules for review</a></td><td>systematic reviews and e-discovery (technology-assisted review)</td><td>Stop review</td><td>5</td><td>Scoped</td></tr>
+<tr><td>6</td><td><a href="m/conformal-factuality.html">Conformal factuality (claim back-off)</a></td><td>conformal prediction × language models</td><td>Claim filter</td><td>4</td><td>Scoped</td></tr>
+<tr><td>7</td><td><a href="m/nli-aggregation.html">Document-level NLI aggregation</a></td><td>summarisation consistency and contract review</td><td>Long-document evidence</td><td>4</td><td>Scoped</td></tr>
+<tr><td>8</td><td><a href="m/alignscore.html">Unified alignment scoring (AlignScore)</a></td><td>factual-consistency evaluation (NLP)</td><td>Cheap second judge</td><td>3</td><td>Scoped</td></tr>
+<tr><td>9</td><td><a href="m/calibration.html">Calibrating judge confidence</a></td><td>machine learning (probability calibration)</td><td>Calibrate</td><td>4</td><td>Used in C1 (isotonic)</td></tr>
+<tr><td>10</td><td><a href="m/selective.html">Selective classification (risk–coverage)</a></td><td>machine learning (reject option)</td><td>Escalate or abstain</td><td>4</td><td>Scoped</td></tr>
+<tr><td>11</td><td><a href="m/fdr-gaps.html">FDR-controlled gap detection</a></td><td>multiple testing (BH, e-values, conformal p-values)</td><td>Gap list</td><td>4</td><td>Tried in C1 (exploratory, weak)</td></tr>
+<tr><td>12</td><td><a href="m/irt.html">Item response theory for judges and requirements</a></td><td>psychometrics</td><td>Evaluate judges and items</td><td>4</td><td>Scoped</td></tr>
+<tr><td>13</td><td><a href="m/data-programming.html">Data programming (weak-supervision label models)</a></td><td>weak supervision</td><td>Weak labels</td><td>3</td><td>Scoped</td></tr>
+<tr><td>14</td><td><a href="m/submodular-cover.html">Submodular and weighted set cover</a></td><td>combinatorial optimisation</td><td>Select evidence</td><td>4</td><td>Scoped</td></tr>
+<tr><td>15</td><td><a href="m/argumentation.html">Abstract and bipolar argumentation frameworks</a></td><td>AI and law (formal argumentation)</td><td>Reason about exceptions</td><td>4</td><td>Scoped</td></tr>
+<tr><td>16</td><td><a href="m/psl.html">Probabilistic soft logic (hinge-loss MRFs)</a></td><td>statistical relational learning</td><td>Consistency across the hierarchy</td><td>4</td><td>Scoped</td></tr>
+<tr><td>17</td><td><a href="m/normative-types.html">Normative compliance typing and LegalRuleML</a></td><td>AI and law (deontic logic)</td><td>Evidence shape</td><td>3</td><td>Scoped</td></tr>
+<tr><td>18</td><td><a href="m/sparse-ot-rationales.html">Sparse optimal-transport rationales</a></td><td>NLP interpretability (optimal transport)</td><td>Verifiable rationales</td><td>4</td><td>Scoped</td></tr>
+<tr><td>19</td><td><a href="m/shapley-clauses.html">Shapley attribution of clauses</a></td><td>explainable AI (cooperative game theory)</td><td>Attribute the verdict</td><td>3</td><td>Scoped</td></tr>
+<tr><td>20</td><td><a href="m/fellegi-sunter.html">Fellegi–Sunter record linkage for crosswalks</a></td><td>census statistics (record linkage)</td><td>Candidate linking</td><td>3</td><td>Scoped</td></tr>
+</tbody></table>
+<p class="small">Pipeline order, roughly: calibrate (9) → fuse judges (3, 13, 8, 12) → align and cover (2, 1, 14, 20, 7) → test claims and structure (6, 15, 16, 17) → gap list and review budget (11, 10, 5) → report rates (4) → explain (18, 19). Scoping memo: <a href="compliance-scoping.html">compliance-scoping.html</a>.</p>
+<!--/METHODS-GRID-->
 <h2>Wave 1</h2>
 <table><tr><th>Run</th><th>Method × data</th><th>Status</th></tr>
 <tr><td>C1</td><td>Unbalanced OT + breadth prior + conformal risk control × CTID ATT&amp;CK ↔ 800-53 r5</td><td><span class="ok">Passes 7/7</span>. Review list shrinks from 79 to 20 controls at a 20% miss rate; text signal small; gap detection not yet working.</td></tr>

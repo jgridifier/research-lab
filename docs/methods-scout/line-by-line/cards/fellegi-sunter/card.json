@@ -1,0 +1,39 @@
+{
+ "n": 20,
+ "slug": "fellegi-sunter",
+ "name": "Fellegi–Sunter record linkage for crosswalks",
+ "field": "census statistics (record linkage)",
+ "role": "Candidate linking",
+ "score": 3,
+ "status": "Scoped",
+ "status_note": "",
+ "title": "Which control IDs plausibly correspond: an m/u match weight on cheap features",
+ "what": "Scores a candidate pair of items by the sum of log-likelihood ratios of agreeing or disagreeing on cheap fields, with parameters estimated by EM.",
+ "verdict": "A transparent first-pass linker that sends only uncertain pairs to expensive judges.",
+ "data": "Planned; toy exact.",
+ "one": "A transparent match-weight scorer for candidate crosswalk links, estimated without labels.",
+ "related": [
+  2,
+  3,
+  13,
+  1
+ ],
+ "why": "Crosswalk construction is record linkage: are control X in framework A and control Y in framework B “the same”? Fellegi and Sunter (1969) gave the likelihood-ratio theory behind probabilistic linkage; Linacre et al. (2022) present Splink, which scales it, and Enamorado, Fifield and Imai (2019) give a fast EM implementation with applications to administrative records.",
+ "cites": [
+  [
+   "Fellegi, I.P., Sunter, A.B. (1969). A Theory for Record Linkage. JASA 64(328).",
+   "https://doi.org/10.1080/01621459.1969.10501049",
+   "title and venue verified"
+  ],
+  [
+   "Linacre, R., Lindsay, S., Manassis, T., Slade, Z., Hepworth, T., et al. (2022). Splink: Free software for probabilistic record linkage at scale. IJPDS 7(3).",
+   "https://doi.org/10.23889/ijpds.v7i3.1794",
+   "title and venue verified"
+  ],
+  [
+   "Enamorado, T., Fifield, B., Imai, K. (2019). Using a Probabilistic Model to Assist Merging of Large-Scale Administrative Records. APSR 113(2).",
+   "https://doi.org/10.1017/S0003055418000783",
+   "page fetched (200)"
+  ]
+ ]
+}

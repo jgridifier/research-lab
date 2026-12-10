@@ -1,0 +1,34 @@
+{
+ "n": 3,
+ "slug": "dawid-skene",
+ "name": "Dawid–Skene judge fusion",
+ "field": "epidemiology and crowdsourcing (observer error models)",
+ "role": "Fuse judges",
+ "score": 5,
+ "status": "Scoped",
+ "status_note": "planned input to run C2",
+ "title": "Several imperfect judges, one calibrated verdict, and each judge’s error rates for free",
+ "what": "An EM model that learns each judge’s confusion matrix from agreement patterns alone and returns a posterior probability of the true verdict per item.",
+ "verdict": "Fuses any mix of judges (LLM, NLI, rules, humans) without gold labels.",
+ "data": "Planned: ContractNLI (CC BY 4.0); toy below is simulated.",
+ "one": "Learns each judge’s error rates and fuses all judges into one posterior.",
+ "related": [
+  9,
+  12,
+  13,
+  10
+ ],
+ "why": "Dawid and Skene (1979) modelled clinicians’ repeated diagnoses without knowing the true condition; Passonneau and Carpenter (2014) argued for these models in linguistic annotation, where they outperform majority vote and give per-annotator and per-item quality estimates. A compliance stack has exactly this setting: several imperfect “annotators” (an LLM, an NLI model, a keyword rule, a junior reviewer) and few gold labels.",
+ "cites": [
+  [
+   "Dawid, A.P., Skene, A.M. (1979). Maximum likelihood estimation of observer error-rates using the EM algorithm. Applied Statistics 28(1).",
+   "https://doi.org/10.2307/2346806",
+   "title and venue verified"
+  ],
+  [
+   "Passonneau, R.J., Carpenter, B. (2014). The Benefits of a Model of Annotation. TACL 2.",
+   "https://doi.org/10.1162/tacl_a_00185",
+   "title and venue verified"
+  ]
+ ]
+}

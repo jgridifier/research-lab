@@ -1,0 +1,29 @@
+{
+ "n": 8,
+ "slug": "alignscore",
+ "name": "Unified alignment scoring (AlignScore)",
+ "field": "factual-consistency evaluation (NLP)",
+ "role": "Cheap second judge",
+ "score": 3,
+ "status": "Scoped",
+ "status_note": "",
+ "title": "A small, fast alignment model as an independent judge of “does this text back that claim”",
+ "what": "A single trained alignment function scoring how well one text piece is supported by another, applied by chunking the context and scoring claim sentences.",
+ "verdict": "An independent, cheap scorer to fuse with other judges and to check generated rationales.",
+ "data": "Planned: ContractNLI and CTID text pairs; toy simulated.",
+ "one": "A unified alignment scorer that is small enough to run on CPU as one input to fusion.",
+ "related": [
+  7,
+  3,
+  9,
+  18
+ ],
+ "why": "Fusion (#3) gains most from judges whose errors are independent. Zha et al. (2023) train one 355M-parameter alignment model on 4.7M examples from seven tasks and report that it matches or outperforms metrics based on ChatGPT and GPT-4 on 22 evaluation datasets, so it is a plausible inexpensive, non-LLM-centric judge, and a check on whether a generated rationale is actually supported.",
+ "cites": [
+  [
+   "Zha, Y., Yang, Y., Li, R., Hu, Z. (2023). AlignScore: Evaluating Factual Consistency with a Unified Alignment Function. ACL.",
+   "https://arxiv.org/abs/2305.16739",
+   "abstract read"
+  ]
+ ]
+}

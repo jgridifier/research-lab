@@ -1,0 +1,29 @@
+{
+ "n": 19,
+ "slug": "shapley-clauses",
+ "name": "Shapley attribution of clauses",
+ "field": "explainable AI (cooperative game theory)",
+ "role": "Attribute the verdict",
+ "score": 3,
+ "status": "Scoped",
+ "status_note": "",
+ "title": "Which clause actually carries the verdict, with credit that adds up",
+ "what": "Assigns each clause its average marginal contribution to the verdict’s support score over all orders of adding clauses.",
+ "verdict": "Fair credit for evidence clauses; pairs with the argument graph and rationales.",
+ "data": "Planned; toy exact.",
+ "one": "Exact credit assignment over the clauses that support a verdict.",
+ "related": [
+  15,
+  18,
+  7,
+  14
+ ],
+ "why": "Jared prefers Shapley-based attribution to Oaxaca–Blinder in practice. Lundberg and Lee (2017) unify several attribution methods under additive feature attribution and show that Shapley values are the unique solution satisfying desirable properties. Here the “features” are clauses and the “model” is the support score of any judge or aggregator.",
+ "cites": [
+  [
+   "Lundberg, S., Lee, S.-I. (2017). A Unified Approach to Interpreting Model Predictions. NeurIPS.",
+   "https://arxiv.org/abs/1705.07874",
+   "title verified on arXiv"
+  ]
+ ]
+}
