@@ -1,0 +1,34 @@
+{
+ "n": 12,
+ "slug": "irt",
+ "name": "Item response theory for judges and requirements",
+ "field": "psychometrics",
+ "role": "Evaluate judges and items",
+ "score": 4,
+ "status": "Scoped",
+ "status_note": "",
+ "title": "Which requirements are intrinsically hard, which judges are strong, and which gold set to build",
+ "what": "A logistic model of whether judge \\(k\\) gets item \\(i\\) right, with a judge ability and an item difficulty and discrimination.",
+ "verdict": "Diagnoses judges and items so the audit set and the fusion weights are chosen on evidence.",
+ "data": "Planned: judges × requirements matrix; toy simulated.",
+ "one": "Estimate judge ability and item difficulty from a judges × items matrix.",
+ "related": [
+  3,
+  4,
+  9,
+  13
+ ],
+ "why": "Lalor et al. (2016) argue that NLP test items are not equal in difficulty and discriminating power and use IRT to build a gold-standard set for textual entailment and to place systems on a human scale; Polo et al. (2024) use IRT-style analysis in tinyBenchmarks to reproduce full-benchmark results from about 100 curated examples. For compliance it tells us which requirements need a human.",
+ "cites": [
+  [
+   "Lalor, J.P., Wu, H., Yu, H. (2016). Building an Evaluation Scale using Item Response Theory. EMNLP.",
+   "https://arxiv.org/abs/1605.08889",
+   "abstract read"
+  ],
+  [
+   "Polo, F.M., et al. (2024). tinyBenchmarks: evaluating LLMs with fewer examples. ICML.",
+   "https://arxiv.org/abs/2402.14992",
+   "abstract read"
+  ]
+ ]
+}

@@ -41,9 +41,9 @@ $$\hat\lambda=\sup\Big\{\lambda:\ \tfrac{n}{n+1}\,\widehat{\mathrm{FNR}}_{\text{
 
 <h2>4 · What we did</h2>
 <ul><li><b>Data:</b> CTID Mappings Explorer (ATT&amp;CK 16.1 ↔ NIST 800-53 r5, Apache-2.0): 469 techniques, 109 controls, 5,263 "mitigates" links (base rate 10.4%). Text comes from ATT&amp;CK STIX descriptions and the 800-53 OSCAL statement + guidance. The experts' mapping comments are never used.</li>
-<li><b>Leakage control:</b> grouped 50/50 technique split (sub-techniques stay with their parent) over 5 seeds. TF-IDF, the breadth prior, ε/τ, calibration and the conformal threshold are all learned on the fit half only. Pre-registered first (<a href="runs/2026-12-10-c1/PREREG.md">PREREG.md</a>).</li>
+<li><b>Leakage control:</b> grouped 50/50 technique split (sub-techniques stay with their parent) over 5 seeds. TF-IDF, the breadth prior, ε/τ, calibration and the conformal threshold are all learned on the fit half only. Pre-registered first (<a href="compliance/runs/2026-12-10-c1/PREREG.md">PREREG.md</a>).</li>
 <li><b>Baselines:</b> B1 TF-IDF cosine threshold (with the same CRC), B2 BM25 + Hungarian, B3 popularity prior, B4 cosine × prior. <b>Nulls:</b> N1 shuffled labels, N2 shuffled text.</li></ul>
-<p><img src="runs/2026-12-10-c1/figures/c1_results.png" alt="C1 results"></p>
+<p><img src="compliance/runs/2026-12-10-c1/figures/c1_results.png" alt="C1 results"></p>
 
 <h2>5 · How we know whether it worked</h2>
 <table><tr><th>Criterion</th><th>Threshold</th><th>Result</th></tr>
@@ -65,7 +65,7 @@ $$\hat\lambda=\sup\Big\{\lambda:\ \tfrac{n}{n+1}\,\widehat{\mathrm{FNR}}_{\text{
 <p class="cite">Chapel, L., Alaya, M.Z., Gasso, G. (2020). Partial Optimal Transport with Applications on Positive-Unlabeled Learning. <i>NeurIPS</i>. <a href="https://arxiv.org/abs/2002.08276">arXiv:2002.08276</a></p>
 <p class="cite">Angelopoulos, A.N., Bates, S., Fisch, A., Lei, L., Schuster, T. (2022). Conformal Risk Control. <a href="https://arxiv.org/abs/2208.02814">arXiv:2208.02814</a></p>
 <p class="cite">Robertson, S., Zaragoza, H. (2009). The Probabilistic Relevance Framework: BM25 and Beyond. <a href="https://doi.org/10.1561/1500000019">doi:10.1561/1500000019</a> (baseline B2)</p>
-<p class="cite">Data: <a href="https://github.com/center-for-threat-informed-defense/mappings-explorer">CTID Mappings Explorer</a> (Apache-2.0) · <a href="https://github.com/mitre-attack/attack-stix-data">ATT&amp;CK STIX</a> · <a href="https://github.com/usnistgov/oscal-content">NIST OSCAL 800-53 r5</a>. Run folder: <a href="runs/2026-12-10-c1/README.md">README</a> · <a href="runs/2026-12-10-c1/code/c1.py">code</a> · <a href="runs/2026-12-10-c1/outputs/summary.json">summary.json</a>.</p>
+<p class="cite">Data: <a href="https://github.com/center-for-threat-informed-defense/mappings-explorer">CTID Mappings Explorer</a> (Apache-2.0) · <a href="https://github.com/mitre-attack/attack-stix-data">ATT&amp;CK STIX</a> · <a href="https://github.com/usnistgov/oscal-content">NIST OSCAL 800-53 r5</a>. Run folder: <a href="compliance/runs/2026-12-10-c1/README.md">README</a> · <a href="compliance/runs/2026-12-10-c1/code/c1.py">code</a> · <a href="compliance/runs/2026-12-10-c1/outputs/summary.json">summary.json</a>.</p>
 </div>
 <footer class="pf">Line-by-line compliance track (from 2026-12-10). Public data only: CTID (Apache-2.0), MITRE ATT&amp;CK, NIST OSCAL. No private rows. Research only.</footer>
 </body></html>

@@ -1,0 +1,29 @@
+{
+ "n": 4,
+ "slug": "ppi",
+ "name": "Prediction-powered inference",
+ "field": "statistics (semi-supervised inference)",
+ "role": "Estimate coverage rates",
+ "score": 5,
+ "status": "Scoped",
+ "status_note": "planned for run C3",
+ "title": "What share of our obligations are covered, with an honest interval, from a small audit?",
+ "what": "Combines judge predictions on all items with a small human-labelled audit to give a valid confidence interval for a rate such as “share of requirements covered”.",
+ "verdict": "Audit-grade coverage rates from any judge plus a small gold sample.",
+ "data": "Planned: C1 / C2 scores plus 25–100 gold labels; toy below is simulated.",
+ "one": "A valid confidence interval for the covered share, using judge outputs plus a small audit.",
+ "related": [
+  1,
+  9,
+  5,
+  3
+ ],
+ "why": "Management asks “how much of Regulation X do we cover?”, and a judge’s average prediction is biased, while a small hand-labelled sample is noisy. Angelopoulos et al. (2023) give confidence intervals that stay valid whatever the predictor is, and narrower when the predictor is accurate.",
+ "cites": [
+  [
+   "Angelopoulos, A.N., Bates, S., Fannjiang, C., Jordan, M.I., Zrnic, T. (2023). Prediction-Powered Inference. Science 382.",
+   "https://arxiv.org/abs/2301.09633",
+   "abstract read"
+  ]
+ ]
+}

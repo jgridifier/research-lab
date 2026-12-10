@@ -1,0 +1,29 @@
+{
+ "n": 16,
+ "slug": "psl",
+ "name": "Probabilistic soft logic (hinge-loss MRFs)",
+ "field": "statistical relational learning",
+ "role": "Consistency across the hierarchy",
+ "score": 4,
+ "status": "Scoped",
+ "status_note": "",
+ "title": "Enforce “a requirement is covered only if its sub-requirements are” on noisy scores",
+ "what": "Soft-logic rules become convex hinge penalties; MAP inference finds the most consistent set of truth values near the judge’s raw scores.",
+ "verdict": "Makes judge scores respect the requirement hierarchy and transitivity.",
+ "data": "Planned; toy exact.",
+ "one": "Soft rules over a requirement hierarchy fix inconsistent judge scores through convex optimisation.",
+ "related": [
+  15,
+  2,
+  14,
+  17
+ ],
+ "why": "Judge scores are produced pair by pair and contradict each other: the whole requirement covered at 0.8 while one of its parts is covered at 0.4. Bach et al. (2017) introduce hinge-loss Markov random fields and probabilistic soft logic, which unify three approaches and give a convex inference problem that scales.",
+ "cites": [
+  [
+   "Bach, S.H., Broecheler, M., Huang, B., Getoor, L. (2017). Hinge-Loss Markov Random Fields and Probabilistic Soft Logic. JMLR 18.",
+   "https://arxiv.org/abs/1505.04406",
+   "abstract read"
+  ]
+ ]
+}
