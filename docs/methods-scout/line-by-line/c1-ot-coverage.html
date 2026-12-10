@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C1 · OT + conformal coverage · line-by-line compliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../assets/brief.css">
+<link rel="stylesheet" href="../scout-cards.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<!-- Methods Scout home-screen / PWA tags. Paste into <head> of every methods-scout page.
+     Paths are root-absolute so they resolve under https://jgridifier.github.io/research-lab/. -->
+<link rel="apple-touch-icon" sizes="180x180" href="/research-lab/methods-scout/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/research-lab/methods-scout/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/research-lab/methods-scout/icons/icon-192.png">
+<link rel="manifest" href="/research-lab/methods-scout/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Methods Scout">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0F2A23">
+
+<style>.pz h2{margin-top:2rem}.pz table{border-collapse:collapse;width:100%;font-size:.92rem}.pz th,.pz td{border:1px solid #dadce0;padding:.4rem .55rem;text-align:left;vertical-align:top}.pz th{background:#f1f3f4}.ok{color:#188038;font-weight:600}.no{color:#c5221f;font-weight:600}.pz img{max-width:100%}</style></head><body>
+<header class="topbar"><a class="brand" href="../index.html">Methods scout</a>
+<span><a href="../index.html">Queue</a> · <a href="index.html">Line-by-line</a> · <a href="../archive.html">Archive</a></span></header>
+<div class="pz">
+<p class="crumb"><a href="index.html">← Line-by-line</a> · Compliance</p>
+<div class="chips"><span class="chip q">Compliance</span><span class="chip st-done">★ Ran: passes 7/7</span><span class="date">Run 2026-12-10</span></div>
+<section class="hero" style="padding-top:.5rem"><p class="kicker">Partial / unbalanced optimal transport + conformal risk control</p>
+<h1>Is this requirement covered, and which controls cover it?</h1>
+<p class="lede">We treat a crosswalk as a transport problem. Requirements send "coverage mass" to controls, and broad controls can absorb more of it. Mass that goes unmatched is a gap. A conformal layer turns the scores into a short list of covering controls with a guaranteed miss rate. Run C1 tests this on 5,263 expert links between MITRE ATT&amp;CK techniques and NIST 800-53 controls.</p></section>
+
+<h2>1 · Why these papers</h2>
+<p>Coverage is many-to-many and partial. One requirement needs several controls, a broad control covers many requirements, and some requirements are covered by nothing. Hungarian one-to-one matching, the usual crosswalk tool, cannot express any of that. <b>Unbalanced/partial OT</b> (Chizat et al. 2018; Chapel et al. 2020) can, through soft marginals and unmatched mass. <b>Conformal risk control</b> (Angelopoulos et al. 2022) adds the guarantee a compliance reviewer actually needs: "this list misses at most α of the true covering controls, on average".</p>
+
+<h2>2 · What the original work found</h2>
+<ul><li><b>Chizat et al.:</b> KL-relaxed marginals keep Sinkhorn-style scaling algorithms fast and stable while letting mass be created or destroyed, which suits measures with different totals.</li>
+<li><b>Chapel et al.:</b> partial OT, which transports only a fraction s of the mass, solves positive-unlabelled learning. The untransported mass identifies the items with no counterpart. That is our "gap".</li>
+<li><b>Angelopoulos et al.:</b> for any monotone bounded loss (here, per-requirement false-negative rate), the threshold from a calibration set controls the expected loss at level α, distribution-free. The limitations: the guarantee is marginal, and it needs exchangeable data.</li></ul>
+
+<h2>3 · Core math</h2>
+$$T^\star=\arg\min_{T\ge 0}\ \langle C,T\rangle-\varepsilon H(T)+\tau\,\mathrm{KL}(T\mathbf 1\,\|\,a)+\tau\,\mathrm{KL}(T^\top\mathbf 1\,\|\,b),\qquad C_{ij}=1-\cos(\text{tfidf}_i,\text{tfidf}_j)$$
+<p>The row mass a<sub>i</sub> is the mean number of controls per requirement. The column mass b<sub>j</sub> ∝ how often control j covers training requirements: its <i>breadth</i>. That learned marginal is the secret sauce. The score P<sub>ij</sub> = T<sub>ij</sub>/a<sub>i</sub> is isotonic-calibrated, and the coverage set is {j : p̂<sub>ij</sub> ≥ λ̂}, with</p>
+$$\hat\lambda=\sup\Big\{\lambda:\ \tfrac{n}{n+1}\,\widehat{\mathrm{FNR}}_{\text{cal}}(\lambda)+\tfrac{1}{n+1}\le\alpha\Big\},\quad \alpha=0.20.$$
+
+<h2>4 · What we did</h2>
+<ul><li><b>Data:</b> CTID Mappings Explorer (ATT&amp;CK 16.1 ↔ NIST 800-53 r5, Apache-2.0): 469 techniques, 109 controls, 5,263 "mitigates" links (base rate 10.4%). Text comes from ATT&amp;CK STIX descriptions and the 800-53 OSCAL statement + guidance. The experts' mapping comments are never used.</li>
+<li><b>Leakage control:</b> grouped 50/50 technique split (sub-techniques stay with their parent) over 5 seeds. TF-IDF, the breadth prior, ε/τ, calibration and the conformal threshold are all learned on the fit half only. Pre-registered first (<a href="runs/2026-12-10-c1/PREREG.md">PREREG.md</a>).</li>
+<li><b>Baselines:</b> B1 TF-IDF cosine threshold (with the same CRC), B2 BM25 + Hungarian, B3 popularity prior, B4 cosine × prior. <b>Nulls:</b> N1 shuffled labels, N2 shuffled text.</li></ul>
+<p><img src="runs/2026-12-10-c1/figures/c1_results.png" alt="C1 results"></p>
+
+<h2>5 · How we know whether it worked</h2>
+<table><tr><th>Criterion</th><th>Threshold</th><th>Result</th></tr>
+<tr><td>C1 AUPRC beats best baseline by 0.02</td><td>≥ 0.515</td><td class="ok">0.523 ✓ (narrow)</td></tr>
+<tr><td>C2 Recall@10 beats cosine by 0.05</td><td>≥ 0.233</td><td class="ok">0.490 ✓</td></tr>
+<tr><td>C3 conformal miss rate</td><td>≤ 0.22</td><td class="ok">0.219 ✓ (narrow; per seed 0.18–0.28)</td></tr>
+<tr><td>C4 coverage-set size ≤ 0.9 × cosine</td><td>≤ 71.3</td><td class="ok">20.1 vs 79.2 ✓</td></tr>
+<tr><td>C5 shuffled-label null</td><td>≤ 0.515</td><td class="ok">0.484 ✓</td></tr>
+<tr><td>C6 shuffled-text gain over prior</td><td>≤ 0.01</td><td class="ok">−0.013 ✓</td></tr>
+<tr><td>C7 runtime (5 seeds)</td><td>&lt; 120 s</td><td class="ok">2.5 s ✓</td></tr></table>
+<p><b>Verdict: passes as registered. Read it soberly.</b></p>
+<ul><li>TF-IDF text alone is weak (AUPRC 0.17); knowing which controls are broad already gets 0.50. OT's value is in <i>combining</i> the two (it beats the naive product, 0.489).</li>
+<li>The practically important number: at the same 20% target miss rate, the review list shrinks from <b>79 to 20 controls</b> per requirement.</li>
+<li>Gap detection (exploratory) does <span class="no">not</span> work yet: AUROC 0.52 on CTID's non-mappable techniques.</li></ul>
+<div class="sauce"><p><b>Next:</b> replace TF-IDF with a calibrated NLI / cross-encoder judge fused via Dawid–Skene (run C2 on ContractNLI); group-conditional CRC per control family; PPI coverage-rate estimates (C3). <b>Secret sauce for a library (<code>coverot</code>):</b> a learned-marginal unbalanced Sinkhorn plus a CRC threshold scan in Rust. It already runs in milliseconds per split in numpy.</p></div>
+
+<h2>6 · Citations</h2>
+<p class="cite">Chizat, L., Peyré, G., Schmitzer, B., Vialard, F.-X. (2018). Scaling algorithms for unbalanced optimal transport problems. <i>Mathematics of Computation</i> 87. <a href="https://arxiv.org/abs/1607.05816">arXiv:1607.05816</a></p>
+<p class="cite">Chapel, L., Alaya, M.Z., Gasso, G. (2020). Partial Optimal Transport with Applications on Positive-Unlabeled Learning. <i>NeurIPS</i>. <a href="https://arxiv.org/abs/2002.08276">arXiv:2002.08276</a></p>
+<p class="cite">Angelopoulos, A.N., Bates, S., Fisch, A., Lei, L., Schuster, T. (2022). Conformal Risk Control. <a href="https://arxiv.org/abs/2208.02814">arXiv:2208.02814</a></p>
+<p class="cite">Robertson, S., Zaragoza, H. (2009). The Probabilistic Relevance Framework: BM25 and Beyond. <a href="https://doi.org/10.1561/1500000019">doi:10.1561/1500000019</a> (baseline B2)</p>
+<p class="cite">Data: <a href="https://github.com/center-for-threat-informed-defense/mappings-explorer">CTID Mappings Explorer</a> (Apache-2.0) · <a href="https://github.com/mitre-attack/attack-stix-data">ATT&amp;CK STIX</a> · <a href="https://github.com/usnistgov/oscal-content">NIST OSCAL 800-53 r5</a>. Run folder: <a href="runs/2026-12-10-c1/README.md">README</a> · <a href="runs/2026-12-10-c1/code/c1.py">code</a> · <a href="runs/2026-12-10-c1/outputs/summary.json">summary.json</a>.</p>
+</div>
+<footer class="pf">Line-by-line compliance track (from 2026-12-10). Public data only: CTID (Apache-2.0), MITRE ATT&amp;CK, NIST OSCAL. No private rows. Research only.</footer>
+</body></html>
