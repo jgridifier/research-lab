@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C2 · Judge-agnostic fusion, calibration, conformal and PPI · line-by-line compliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../assets/brief.css">
+<link rel="stylesheet" href="../scout-cards.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<!-- Methods Scout home-screen / PWA tags. Paste into <head> of every methods-scout page.
+     Paths are root-absolute so they resolve under https://jgridifier.github.io/research-lab/. -->
+<link rel="apple-touch-icon" sizes="180x180" href="/research-lab/methods-scout/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/research-lab/methods-scout/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/research-lab/methods-scout/icons/icon-192.png">
+<link rel="manifest" href="/research-lab/methods-scout/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Methods Scout">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0F2A23">
+
+<style>.pz h2{margin-top:2rem}.pz table{border-collapse:collapse;width:100%;font-size:.92rem}.pz th,.pz td{border:1px solid #dadce0;padding:.4rem .55rem;text-align:left;vertical-align:top}.pz th{background:#f1f3f4}.ok{color:#188038;font-weight:600}.no{color:#c5221f;font-weight:600}.pz img{max-width:100%}</style></head><body>
+<header class="topbar"><a class="brand" href="../index.html">Methods scout</a>
+<span><a href="../index.html">Queue</a> · <a href="index.html">Line-by-line</a> · <a href="../archive.html">Archive</a></span></header>
+<div class="pz">
+<p class="crumb"><a href="index.html">← Line-by-line</a> · Compliance</p>
+<div class="chips"><span class="chip q">Compliance</span><span class="chip st-done">Ran: real judges 4/8 · simulation 4/4</span><span class="date">Run 2026-12-10</span></div>
+<section class="hero" style="padding-top:.5rem"><p class="kicker">Bayesian Dawid–Skene + calibration + conformal sets + prediction-powered inference</p>
+<h1>Does clause A support hypothesis B? A statistics layer for any judge</h1>
+<p class="lede">An LLM, an NLI model, a keyword rule and a human reviewer are all "judges" that say entailed / contradicted / not mentioned. This layer takes their verdicts through one interface and adds what none of them gives on its own: a per-judge error profile, a calibrated fused probability, answer sets with a guaranteed miss rate, and a valid confidence interval on "share of obligations supported" from a small human audit. Run C2 tests it on ContractNLI (123 test NDAs × 17 hypotheses) with real open judges plus simulated judges of known quality.</p></section>
+
+<h2>1 · Why these papers</h2>
+<p>An LLM judge on its own gives a verdict and an unreliable confidence. Compliance work needs three more things: how often each judge is wrong and in which direction, a stated error rate, and a defensible number for the whole portfolio ("what share of clauses is supported?"). <b>Dawid &amp; Skene (1979)</b> gives the error profiles, <b>calibration</b> (Guo et al. 2017) makes confidences honest, <b>split conformal prediction</b> (Sadinle et al. 2019; Angelopoulos &amp; Bates 2021) and <b>selective classification</b> (Geifman &amp; El-Yaniv 2017) give stated error rates, and <b>prediction-powered inference</b> (Angelopoulos et al., <i>Science</i> 2023) turns many cheap judge verdicts plus a small gold audit into a valid interval. None of these care what the judge is, which is why the layer is judge-agnostic.</p>
+
+<h2>2 · What the original work found</h2>
+<ul>
+<li><b>Dawid &amp; Skene:</b> with several fallible raters and no gold labels, EM jointly estimates each rater's confusion matrix and each item's true class, assuming raters err independently given the truth. The independence assumption is the known weak spot.</li>
+<li><b>Guo et al.:</b> modern neural classifiers are overconfident; a single temperature parameter fixes most of it.</li>
+<li><b>Sadinle et al. / Angelopoulos &amp; Bates:</b> keep every label whose calibrated probability clears a threshold set on held-out data, and the set contains the truth with probability ≥ 1 − α, for any model, if the data are exchangeable.</li>
+<li><b>Angelopoulos et al. (PPI):</b> average the model's predictions over all items, then correct the bias with the gold audit. The interval stays valid however bad the model is, and narrows as the model improves. PPI++ (Angelopoulos, Duchi &amp; Zrnic 2023) tunes how much to trust the model.</li>
+<li><b>ContractNLI</b> (Koreeda &amp; Manning 2021): 607 NDAs, 17 fixed hypotheses, three labels with evidence spans; they report that negation and cross-clause reasoning make it hard for span-level NLI.</li></ul>
+
+<h2>3 · Core math</h2>
+<p>Judge j says label \(l_j\) for an item whose true label is y. With confusion matrices \(\theta_j[y,l]\) and a per-hypothesis class prior \(\pi_h\):</p>
+$$p(y\mid l_1,\dots,l_J)\ \propto\ \pi_h(y)\prod_{j}\theta_j[y,l_j],\qquad \theta_j[y,\cdot]\sim\mathrm{Dirichlet}(1+\text{dev counts}).$$
+<p>Calibrate the top probability with isotonic regression on dev. Conformal set: \(C(x)=\{y:\ 1-\hat p_y(x)\le \hat q\}\), with \(\hat q\) the \(\lceil(n+1)(1-\alpha)\rceil/n\) quantile of \(1-\hat p_{y_i}(x_i)\) on dev. PPI for the share supported \(\theta=\mathbb E[Y]\), with N judged items and n audited:</p>
+$$\hat\theta_{PP}=\frac1N\sum_{i=1}^N f(x_i)+\frac1n\sum_{k=1}^n\big(Y_k-f(x_k)\big),\qquad \widehat{\mathrm{se}}^2=\frac{\widehat{\mathrm{Var}}(f)}{N}+\frac{\widehat{\mathrm{Var}}(Y-f)}{n}.$$
+
+<h2>4 · What we did on ContractNLI</h2>
+<ul>
+<li><b>Splits:</b> official. Train for thresholds and the prior; dev (1,037 pairs) for every statistics-layer fit; test (2,091 pairs) for evaluation only. Gold evidence spans are never shown to a judge.</li>
+<li><b>Real judges:</b> a small NLI cross-encoder (DeBERTa-v3-xsmall) over the BM25 top-3 clauses; a BM25 + negation-parity rule; the per-hypothesis prior.</li>
+<li><b>Simulated judges:</b> on the real gold labels, judges with set accuracy (0.6–0.8, or one overconfident 0.85 "LLM-slot" judge + weaker ones) and error correlation ρ ∈ {0, 0.3, 0.6}; 24 cells × 100 replicates.</li>
+<li><b>No live LLM.</b> Jared's change at 3:24 PM ET: the layer must work with any judge, so C2 does not call an LLM. The pre-registration was amended before any result (<a href="compliance/runs/2026-12-10-c2/PREREG.md">PREREG + amendment A1</a>).</li>
+<li><b>Nulls:</b> hypotheses judged against the wrong NDA; dev labels shuffled before fitting.</li></ul>
+
+<h2>5 · How we'll know it worked (results)</h2>
+<img src="compliance/runs/2026-12-10-c2/figures/c2_results.png" alt="C2 results: macro-F1 by method, simulated fusion gain vs correlation, PPI width vs audit size">
+<table><tr><th>Criterion</th><th>Result</th><th></th></tr>
+<tr><td>K1 real: fused beats best single judge by ≥ 0.02</td><td>0.619 vs prior 0.617 (+0.002)</td><td class="no">✗</td></tr>
+<tr><td>K1s sim: gain ≥ 0.02 in ≥ 80% of independent-judge cells</td><td>100% (+0.08 to +0.28)</td><td class="ok">✓</td></tr>
+<tr><td>K2 real: calibrated ECE ≤ 0.05 and below raw NLI</td><td>0.045 (raw NLI 0.391)</td><td class="ok">✓</td></tr>
+<tr><td>K2s sim: calibrated fusion beats the overconfident strong judge's ECE</td><td>6/6 cells (≈0.02 vs 0.12)</td><td class="ok">✓</td></tr>
+<tr><td>K3 real: conformal miss rate ≤ 0.12 at α = 0.10</td><td>0.098 (mean set size 1.69)</td><td class="ok">✓</td></tr>
+<tr><td>K3s sim: mean miss rate in [0.08, 0.12]</td><td>0.102</td><td class="ok">✓</td></tr>
+<tr><td>K4 real: abstention error ≤ 0.07 while answering ≥ 30%</td><td>answers only 0.4%</td><td class="no">✗</td></tr>
+<tr><td>K5 real: 90% PPI coverage ≥ 0.87 at n = 50/100/200</td><td>0.91 / 0.90 / 0.93</td><td class="ok">✓</td></tr>
+<tr><td>K5s sim: PPI coverage ≥ 0.87 (strong + weak cells)</td><td>min 0.92</td><td class="ok">✓</td></tr>
+<tr><td>K6 real: PPI width ≤ 0.80 × classical at n = 100</td><td>0.86</td><td class="no">✗</td></tr>
+<tr><td>K7 shuffled-document null collapses to the prior</td><td>0.616 vs prior 0.617</td><td class="ok">✓</td></tr>
+<tr><td>K8 shuffled-label null drops ≥ 0.10</td><td>0.617 (no drop: fusion was already ≈ prior)</td><td class="no">✗</td></tr></table>
+<p><b>Plain reading.</b> The guarantees hold with any judge: miss rates hit their targets and the PPI interval is valid. What failed is judge quality. Today's open judges are weak (macro-F1 ≈ 0.40), so the fused verdict is just "what this hypothesis usually is", and abstention and PPI have little to work with. In simulation, PPI needs 0.32–0.61 of the classical interval width once the judges are decent, which is the regime an LLM judge puts us in.</p>
+<p><b>The warning.</b> With one strong judge plus weaker judges that share errors (ρ = 0.6), independent-judge fusion is <i>worse</i> than the strong judge alone (−0.05 to −0.08 macro-F1 without the hypothesis prior). Several prompts of one LLM are correlated judges. A correlation-aware fusion (e.g. dependency-modelled Dawid–Skene) is the next method to test.</p>
+
+<h2>API sketch: plugging in any judge</h2>
+<p>Everything above runs through one table of judgments. A judge is anything that emits rows; the layer never needs to know what produced them. (Research code today: <a href="compliance/runs/2026-12-10-c2/code/judgefusion.py">judgefusion.py</a>; names below are the intended library surface.)</p>
+<pre><code># 1. Any judge emits rows: (item_id, judge_id, label[, probs])
+rows  = nli_judge(pairs) + rule_judge(pairs) + human_judge(audited_pairs)
+rows += llm_judge(pairs, model="any", prompt=PROMPT)      # optional wrapper, same row format
+
+# 2. Fuse: posterior per item + each judge's confusion matrix (its error profile)
+post, confusion = fuse(rows, gold=dev_gold, prior=per_hypothesis_prior)   # gold=None -> unsupervised Dawid–Skene
+
+# 3. Calibrate, then guarantees
+post   = calibrate(post, dev_post, dev_gold)                 # isotonic / temperature
+sets   = conformal_sets(post, dev_post, dev_gold, alpha=0.10)   # contains truth >= 90% of the time
+answer = abstain(post, dev_post, dev_gold, max_error=0.05)      # answer only when confident enough
+
+# 4. Portfolio number with a valid interval from a small audit
+lo, hi = coverage_interval(f_all=post[:, SUPPORTED], y_audit=audit_gold, f_audit=post_audit[:, SUPPORTED], alpha=0.10)
+
+def llm_judge(pairs, model, prompt):
+    """Thin LLM wrapper: call the model, parse E/C/N (+ probabilities), return rows.
+    The statistics layer treats it like any other judge; its confusion matrix shows its biases."""
+    return [(p.id, f"llm:{model}", parse(call(model, prompt.format(**p)))) for p in pairs]</code></pre>
+
+<h2>Next</h2>
+<ul><li>Stronger open judge (DeBERTa-v3 base/large NLI) rerun: cheap, and tells us whether K1/K4/K6 fail on judge quality alone.</li>
+<li>Correlation-aware fusion for judges that share errors.</li>
+<li>C3: prediction-powered coverage rates + stopping rule for how much to audit.</li></ul>
+
+<h2>6 · Citations</h2>
+<ul class="small">
+<li>Koreeda, Y. &amp; Manning, C. D. (2021). ContractNLI: A dataset for document-level natural language inference for contracts. Findings of EMNLP. <a href="https://aclanthology.org/2021.findings-emnlp.164/">aclanthology.org/2021.findings-emnlp.164</a> · data CC BY 4.0: <a href="https://stanfordnlp.github.io/contract-nli/">stanfordnlp.github.io/contract-nli</a></li>
+<li>Dawid, A. P. &amp; Skene, A. M. (1979). Maximum likelihood estimation of observer error-rates using the EM algorithm. Applied Statistics 28(1). <a href="https://doi.org/10.2307/2346806">doi:10.2307/2346806</a></li>
+<li>Angelopoulos, A. N., Bates, S., Fannjiang, C., Jordan, M. I. &amp; Zrnic, T. (2023). Prediction-powered inference. Science 382. <a href="https://doi.org/10.1126/science.adi6000">doi:10.1126/science.adi6000</a></li>
+<li>Angelopoulos, A. N., Duchi, J. C. &amp; Zrnic, T. (2023). PPI++: Efficient prediction-powered inference. <a href="https://arxiv.org/abs/2311.01453">arXiv:2311.01453</a></li>
+<li>Guo, C., Pleiss, G., Sun, Y. &amp; Weinberger, K. Q. (2017). On calibration of modern neural networks. ICML. <a href="https://arxiv.org/abs/1706.04599">arXiv:1706.04599</a></li>
+<li>Sadinle, M., Lei, J. &amp; Wasserman, L. (2019). Least ambiguous set-valued classifiers with bounded error levels. JASA. <a href="https://arxiv.org/abs/1609.00451">arXiv:1609.00451</a></li>
+<li>Angelopoulos, A. N. &amp; Bates, S. (2021). A gentle introduction to conformal prediction and distribution-free uncertainty quantification. <a href="https://arxiv.org/abs/2107.07511">arXiv:2107.07511</a></li>
+<li>Geifman, Y. &amp; El-Yaniv, R. (2017). Selective classification for deep neural networks. NeurIPS. <a href="https://arxiv.org/abs/1705.08500">arXiv:1705.08500</a></li>
+<li>He, P., Gao, J. &amp; Chen, W. (2021). DeBERTaV3. <a href="https://arxiv.org/abs/2111.09543">arXiv:2111.09543</a> · judge model <a href="https://huggingface.co/cross-encoder/nli-deberta-v3-xsmall">cross-encoder/nli-deberta-v3-xsmall</a> (Apache-2.0)</li></ul>
+<p class="small">Run folder: <a href="compliance/runs/2026-12-10-c2/README.md">README</a> · <a href="compliance/runs/2026-12-10-c2/PREREG.md">PREREG</a> · <a href="compliance/runs/2026-12-10-c2/outputs/summary.json">summary.json</a>. Research only.</p>
+</div>
+<footer class="pf">Line-by-line section. Public data only. Research only.</footer>
+</body></html>
