@@ -586,7 +586,7 @@ def queue_page(cards):
 <h1>Work down the list</h1>
 <p class="lede">Every scouted method in one order. First what is waiting on you, then undecided methods, best first. Tap a row for the drawer; open the research card for the math and how it plays on our data.</p>
 <div class="legend">{legend}</div>
-<div class="navrow"><a class="chip" href="archive.html">Dated editions</a><a class="chip" href="board.html">Board by status</a><a class="chip" href="secret-sauce.html">Secret sauce</a><a class="chip" href="{REPO}/blob/main/docs/methods-scout/QUESTIONS.md">Questions</a><a class="chip" href="{REPO}/blob/main/docs/methods-scout/watchlist.md">Watchlist</a>{prod_nav}</div></section>
+<div class="navrow"><a class="chip" href="archive.html">Dated editions</a><a class="chip" href="board.html">Board by status</a><a class="chip" href="secret-sauce.html">Secret sauce</a><a class="chip" href="line-by-line/index.html">Line-by-line (new)</a><a class="chip" href="{REPO}/blob/main/docs/methods-scout/QUESTIONS.md">Questions</a><a class="chip" href="{REPO}/blob/main/docs/methods-scout/watchlist.md">Watchlist</a>{prod_nav}</div></section>
 {sect("Waiting on you", [qrow(c) for c in waiting])}
 {sect("Undecided, ranked", [qrow(c, i) for i, c in enumerate(todo, 1)], RULE)}
 {sect("Moving", [qrow(c) for c in moving])}
