@@ -1,0 +1,34 @@
+{
+ "n": 14,
+ "slug": "submodular-cover",
+ "name": "Submodular and weighted set cover",
+ "field": "combinatorial optimisation",
+ "role": "Select evidence",
+ "score": 4,
+ "status": "Scoped",
+ "status_note": "",
+ "title": "The smallest set of controls or passages that covers the requirements, with a guarantee on greedy",
+ "what": "Maximises a coverage function that has diminishing returns, by greedy selection that achieves at least (1−1/e) of the optimum.",
+ "verdict": "Chooses which controls to rely on or which passages a judge or reviewer should read.",
+ "data": "Planned; toy simulated.",
+ "one": "Greedy selection of controls or passages under a diminishing-returns coverage objective.",
+ "related": [
+  2,
+  5,
+  1,
+  16
+ ],
+ "why": "Once coverage probabilities exist we face questions such as “which two controls cover the most requirements?” or “which five passages should the judge be shown?”. Nemhauser, Wolsey and Fisher (1978) proved the classical (1−1/e) greedy guarantee for monotone submodular maximisation; Lin and Bilmes (2011) used submodular functions for document summarisation.",
+ "cites": [
+  [
+   "Nemhauser, G.L., Wolsey, L.A., Fisher, M.L. (1978). An analysis of approximations for maximizing submodular set functions I. Math. Programming 14.",
+   "https://doi.org/10.1007/BF01588971",
+   "title and venue verified"
+  ],
+  [
+   "Lin, H., Bilmes, J. (2011). A Class of Submodular Functions for Document Summarization. ACL.",
+   "https://aclanthology.org/P11-1052/",
+   "title and venue verified (page returns 200)"
+  ]
+ ]
+}

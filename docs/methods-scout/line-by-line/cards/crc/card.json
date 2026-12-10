@@ -1,0 +1,29 @@
+{
+ "n": 1,
+ "slug": "crc",
+ "name": "Conformal risk control",
+ "field": "distribution-free statistics (conformal prediction)",
+ "role": "Coverage guarantee",
+ "score": 5,
+ "status": "Run (C1)",
+ "status_note": "C1 passed 7/7; the guarantee held on average (miss rate 0.219 vs target 0.20, per-seed 0.18–0.28).",
+ "title": "How many clauses must we cite so that we miss at most 20% of the true ones?",
+ "what": "Picks a score threshold on a small calibration set so the list of clauses claimed to cover a requirement misses at most a chosen share of the truly covering ones, on average.",
+ "verdict": "Turns any judge score into a covering set with a stated, checkable miss rate.",
+ "data": "Run on CTID ATT&CK ↔ NIST 800-53 (5,263 expert links); toy below is synthetic.",
+ "one": "Any judge’s scores become a covering list with a guaranteed average miss rate.",
+ "related": [
+  2,
+  9,
+  10,
+  11
+ ],
+ "why": "A compliance reviewer does not want “the judge is 87% accurate”; they want “the list of clauses we show you contains at least 80% of the clauses that truly cover this requirement”. Angelopoulos et al. (2022) generalise split conformal prediction from “contains the true label” to any monotone loss, and their own worked examples include bounding the false-negative rate. That is exactly the “is C covered by A” question, and the construction needs nothing from the judge except a score.",
+ "cites": [
+  [
+   "Angelopoulos, A.N., Bates, S., Fisch, A., Lei, L., Schuster, T. (2022). Conformal Risk Control.",
+   "https://arxiv.org/abs/2208.02814",
+   "abstract read"
+  ]
+ ]
+}

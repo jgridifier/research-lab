@@ -1,0 +1,34 @@
+{
+ "n": 15,
+ "slug": "argumentation",
+ "name": "Abstract and bipolar argumentation frameworks",
+ "field": "AI and law (formal argumentation)",
+ "role": "Reason about exceptions",
+ "score": 4,
+ "status": "Scoped",
+ "status_note": "",
+ "title": "“A supports B, unless E attacks A, unless F attacks E”: make the exception chain explicit",
+ "what": "Represents clauses, exceptions and amendments as arguments with attack (and support) relations, then computes which conclusions survive.",
+ "verdict": "Gives a defeasible, auditable verdict where exceptions matter; probabilities on arguments give a probability of acceptance.",
+ "data": "Planned: ContractNLI exception cases; toy exact enumeration.",
+ "one": "Exceptions and supports as a graph; the verdict is what survives attack.",
+ "related": [
+  16,
+  17,
+  7,
+  19
+ ],
+ "why": "“A supports B” is rarely monotone: an exception or an amendment can defeat it, and an exception to the exception can restore it. Dung (1995) gave the standard abstract framework for exactly this kind of reasoning, and Cayrol and Lagasquie-Schiex (2005) add a support relation for bipolar frameworks. ContractNLI reports that “negations by exceptions” are what make contract NLI hard.",
+ "cites": [
+  [
+   "Dung, P.M. (1995). On the acceptability of arguments and its fundamental role in nonmonotonic reasoning, logic programming and n-person games. Artificial Intelligence 77.",
+   "https://doi.org/10.1016/0004-3702(94)00041-X",
+   "title and venue verified"
+  ],
+  [
+   "Cayrol, C., Lagasquie-Schiex, M.-C. (2005). On the Acceptability of Arguments in Bipolar Argumentation Frameworks. ECSQARU, LNCS 3571.",
+   "https://doi.org/10.1007/11518655_33",
+   "title and venue verified"
+  ]
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "n": 2,
+ "slug": "partial-ot",
+ "name": "Partial / unbalanced optimal transport",
+ "field": "applied mathematics (optimal transport)",
+ "role": "Alignment and gap",
+ "score": 5,
+ "status": "Run (C1)",
+ "status_note": "C1 passed 7/7; the learned breadth marginal added about +0.03 AUPRC over a popularity prior.",
+ "title": "Align every requirement to the controls that carry it, and let unmatched mass show the gap",
+ "what": "Soft many-to-many matching of requirements to controls under relaxed mass constraints; mass left unmatched on the requirement side marks a coverage gap.",
+ "verdict": "Makes pairwise judge scores globally consistent and exposes gaps.",
+ "data": "Run on CTID ATT&CK ↔ NIST 800-53; toy below is synthetic.",
+ "one": "Soft many-to-many alignment; unmatched mass is the coverage gap.",
+ "related": [
+  1,
+  9,
+  18,
+  20
+ ],
+ "why": "Coverage is partial and many-to-many: one requirement needs several controls, a broad control serves many requirements, and some requirements have no control. Hungarian one-to-one matching cannot say any of that (in C1 it scored F1 0.016). Chizat et al. (2018) give fast Sinkhorn-style scaling for <i>unbalanced</i> transport, and Chapel et al. (2020) formulate <i>partial</i> transport where only a fraction of the mass moves; the untransported mass is the signal we want.",
+ "cites": [
+  [
+   "Chizat, L., Peyré, G., Schmitzer, B., Vialard, F.-X. (2018). Scaling algorithms for unbalanced optimal transport problems. Math. Comp. 87.",
+   "https://arxiv.org/abs/1607.05816",
+   "abstract read"
+  ],
+  [
+   "Chapel, L., Alaya, M.Z., Gasso, G. (2020). Partial Optimal Transport with Applications on Positive-Unlabeled Learning. NeurIPS.",
+   "https://arxiv.org/abs/2002.08276",
+   "abstract read"
+  ]
+ ]
+}

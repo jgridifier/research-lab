@@ -1,0 +1,29 @@
+{
+ "n": 10,
+ "slug": "selective",
+ "name": "Selective classification (risk–coverage)",
+ "field": "machine learning (reject option)",
+ "role": "Escalate or abstain",
+ "score": 4,
+ "status": "Scoped",
+ "status_note": "planned for run C2",
+ "title": "Auto-decide the easy cases with a guaranteed error rate, escalate the rest",
+ "what": "Chooses a confidence threshold so the error rate among auto-accepted items is bounded with high probability; the rest go to a human.",
+ "verdict": "Decides when any judge may act alone and when a person must look.",
+ "data": "Planned: ContractNLI; toy simulated.",
+ "one": "Pick a threshold so auto-decided items have a bounded error rate; escalate the rest.",
+ "related": [
+  9,
+  1,
+  5,
+  3
+ ],
+ "why": "Geifman and El-Yaniv (2017) construct a selective classifier from a trained network so that a user-set risk level holds with high probability (their example: 2% top-5 error on ImageNet with probability 99.9% at almost 60% coverage). That is the operational question in a compliance workflow: how much can run unattended.",
+ "cites": [
+  [
+   "Geifman, Y., El-Yaniv, R. (2017). Selective Classification for Deep Neural Networks. NeurIPS.",
+   "https://arxiv.org/abs/1705.08500",
+   "abstract read"
+  ]
+ ]
+}

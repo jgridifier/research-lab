@@ -1,0 +1,29 @@
+{
+ "n": 6,
+ "slug": "conformal-factuality",
+ "name": "Conformal factuality (claim back-off)",
+ "field": "conformal prediction × language models",
+ "role": "Claim filter",
+ "score": 4,
+ "status": "Scoped",
+ "status_note": "",
+ "title": "Keep only the sub-claims we can stand behind with 90% probability",
+ "what": "Splits an output into sub-claims, scores each, and drops the lowest-scoring ones until a conformal threshold guarantees all retained claims are correct with high probability.",
+ "verdict": "Makes a verdict or rationale “only as specific as we can justify”.",
+ "data": "Planned: ContractNLI / ObliQA sub-claims; toy simulated.",
+ "one": "Back off to the sub-claims that clear a conformal threshold for correctness.",
+ "related": [
+  1,
+  7,
+  9,
+  10
+ ],
+ "why": "A judge’s statement such as “Section 4 requires AES-256 encryption at rest, annual key rotation and backup coverage” is a bundle of claims. Mohri and Hashimoto (2024) show that conformal prediction for generated text amounts to a back-off: make the statement less specific until a guarantee holds, and report 80–90% correctness guarantees while keeping most of the output on their benchmarks. That is the right shape for “A supports B”: support the parts you can, flag the rest.",
+ "cites": [
+  [
+   "Mohri, C., Hashimoto, T. (2024). Language Models with Conformal Factuality Guarantees. ICML.",
+   "https://arxiv.org/abs/2402.10978",
+   "abstract read"
+  ]
+ ]
+}
