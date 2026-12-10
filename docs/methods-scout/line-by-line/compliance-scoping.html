@@ -1,0 +1,400 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Line-by-line compliance: methods-scout scoping</title><style>body{margin:0;background:#fff;color:#202124;font-family:'Google Sans Text','Roboto',Arial,sans-serif;font-size:17px;line-height:1.7}
+header{background:#f8f9fa;border-bottom:1px solid #dadce0;padding:48px 24px 32px}
+header .in,main{max-width:860px;margin:0 auto}
+.kicker{color:#1a73e8;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+header h1{font-family:'Google Sans',Arial,sans-serif;font-weight:400;font-size:40px;line-height:1.2;margin:8px 0}
+main{padding:24px}
+h1{display:none}h2{font-family:'Google Sans',Arial,sans-serif;font-weight:400;font-size:28px;margin-top:48px;border-top:1px solid #e8eaed;padding-top:24px}
+h3{font-family:'Google Sans',Arial,sans-serif;font-weight:500;font-size:21px;margin-top:32px}
+a{color:#1a73e8;text-decoration:none;word-break:break-word}a:hover{text-decoration:underline}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0;display:block;overflow-x:auto}
+th{background:#f1f3f4;text-align:left;font-weight:500}th,td{border:1px solid #dadce0;padding:8px 10px;vertical-align:top}
+code{background:#f1f3f4;padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:#202124;color:#e8eaed;padding:16px;border-radius:8px;overflow-x:auto}pre code{background:none;color:inherit}
+strong{font-weight:600}hr{border:0}footer{max-width:860px;margin:48px auto;padding:0 24px 48px;color:#5f6368;font-size:14px}</style></head><body>
+<header><div class="in"><div style="font-size:14px;margin-bottom:12px"><a href="index.html">← Line-by-line</a> · <a href="../index.html">Methods scout</a></div><div class="kicker">Methods-scout · Scoping · Dec 10, 2026</div><h1>Line-by-line compliance: does A support B, is C covered by A?</h1>
+<div style="color:#5f6368">Statistics layered on legal-style reasoning: calibration, judge fusion, OT alignment, coverage guarantees and FDR-controlled gaps. Research only.</div></div></header>
+<main><h1>Line-by-line compliance: methods-scout scoping (Dec 10, 2026, re-scope)</h1>
+<p><strong>For:</strong> Jared (jgridifier) · <strong>Author:</strong> Quant · QR · research only.
+<strong>Definition (Jared, 2:38 PM):</strong> line-by-line compliance is an information-structuring and reasoning method. Does A <strong>support</strong> B? Is C <strong>covered</strong> by A? Legal research, made rigorous with statistics.</p>
+<p><strong>Formal object:</strong>
+- A bipartite (or richer) graph between a <em>requirement side</em> R (regulation lines, framework controls, threats, contract obligations) and an <em>evidence side</em> E (policies, controls, clauses, procedures).
+- Each edge carries a judgment, supports / covers / contradicts / silent, with a calibrated probability.
+- A requirement is a <strong>gap</strong> when no evidence covers it with enough confidence.
+- The statistics layer sits on top of any scorer (TF-IDF, NLI, LLM judges, rules) and provides calibration, aggregation, coverage guarantees and FDR control.</p>
+<p><strong>How citations were checked:</strong> fetched on Dec 10, 2026. arXiv titles matched on the abstract page; DOIs were resolved through Crossref with title, venue and year matching. Nothing is cited from memory alone.</p>
+<p>The earlier SEC financial line-item work stays live as a side track: <a href="../w1-data-reconciliation.html">financial line items (side track)</a>.</p>
+<hr />
+<h2>1. Method shortlist (20)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Method</th>
+<th>Home field</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Conformal risk control for "covered" sets</td>
+<td>Distribution-free statistics</td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Partial / unbalanced OT alignment of requirements ↔ controls</td>
+<td>Applied math / OT</td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Dawid–Skene / Bayesian annotator models to fuse judges</td>
+<td>Epidemiology / crowdsourcing</td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Prediction-powered inference for coverage rates</td>
+<td>Statistics</td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Statistical stopping for screening (TAR recall guarantees)</td>
+<td>Systematic reviews / e-discovery</td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Conformal factuality for claim-level support</td>
+<td>Conformal + NLP</td>
+<td>4</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Document-level NLI aggregation (SummaC, ContractNLI spans)</td>
+<td>Summarisation / contracts</td>
+<td>4</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Unified alignment scoring (AlignScore)</td>
+<td>Factual consistency</td>
+<td>3</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Calibration (temperature, isotonic) of NLI/LLM judges</td>
+<td>ML</td>
+<td>4</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Selective classification with a risk–coverage guarantee</td>
+<td>ML</td>
+<td>4</td>
+</tr>
+<tr>
+<td>11</td>
+<td>FDR-controlled gap detection (BH, e-BH)</td>
+<td>Multiple testing</td>
+<td>4</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Item response theory over requirements × judges</td>
+<td>Psychometrics</td>
+<td>4</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Data programming / label models (weak-judge fusion)</td>
+<td>Weak supervision</td>
+<td>3</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Submodular / weighted set cover for minimal control sets</td>
+<td>Combinatorial optimisation</td>
+<td>4</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Abstract and bipolar argumentation frameworks</td>
+<td>AI &amp; law / logic</td>
+<td>4</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Probabilistic soft logic (hinge-loss MRFs) for rule + score fusion</td>
+<td>Statistical relational learning</td>
+<td>4</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Normative / deontic compliance frameworks, LegalRuleML</td>
+<td>AI &amp; law</td>
+<td>3</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Sparse OT rationales for text matching</td>
+<td>NLP / OT</td>
+<td>4</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Shapley attribution of which clause drives a verdict</td>
+<td>XAI / game theory</td>
+<td>3</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Fellegi–Sunter record linkage for control crosswalks</td>
+<td>Census statistics</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<h3>Method cards</h3>
+<p><strong>1. Conformal risk control (CRC).</strong> Angelopoulos, Bates, Fisch, Lei, Schuster (2022). <em>Conformal Risk Control.</em> <a href="https://arxiv.org/abs/2208.02814">https://arxiv.org/abs/2208.02814</a> · [distribution-free statistics]
+- <em>Math:</em> pick λ̂ = inf{λ : (n/(n+1))·R̂<em>n(λ) + B/(n+1) ≤ α} for a monotone loss L_i(λ) ∈ [0, B]. Then E[L</em>{n+1}(λ̂)] ≤ α.
+- <em>Compliance:</em> the predicted "covering controls" set for a requirement misses on average ≤ α of the truly covering items (a false-negative-rate guarantee). The same works for "supporting clauses".
+- <em>Sauce:</em> the threshold scan is O(n log n). Group-conditional CRC (per regulation family) is a cheap extension.
+- <em>Risks:</em> exchangeability between calibration and new requirements; the guarantee is marginal, not per requirement.</p>
+<p><strong>2. Partial / unbalanced optimal transport.</strong> Chapel, Alaya, Gasso (2020). <em>Partial Optimal Transport with Applications on Positive-Unlabeled Learning.</em> NeurIPS. <a href="https://arxiv.org/abs/2002.08276">https://arxiv.org/abs/2002.08276</a> · Chizat, Peyré, Schmitzer, Vialard (2018). <em>Scaling algorithms for unbalanced optimal transport problems.</em> <a href="https://arxiv.org/abs/1607.05816">https://arxiv.org/abs/1607.05816</a> · [OT]
+- <em>Math:</em> min_T ⟨C, T⟩ − εH(T) + τ·KL(T1‖a) + τ·KL(Tᵀ1‖b), or the partial version with total mass s ≤ min(‖a‖, ‖b‖).
+- <em>Compliance:</em> soft many-to-many alignment of requirements to controls. The <strong>unmatched mass</strong> on the requirement side is the coverage gap; the column marginals encode how broad each control is.
+- <em>Sauce:</em> Sinkhorn scaling, GPU/Rust friendly. Learned marginals (control "breadth" priors) are the edge, and C1 below shows they matter. Fused-GW is the step up when both sides have hierarchy.
+- <em>Risks:</em> ε/τ need tuning, and the alignment is transductive (it depends on the batch).</p>
+<p><strong>3. Dawid–Skene and Bayesian annotation models.</strong> Dawid, Skene (1979). <em>Maximum likelihood estimation of observer error-rates using the EM algorithm.</em> Applied Statistics 28(1). <a href="https://doi.org/10.2307/2346806">https://doi.org/10.2307/2346806</a> · Passonneau, Carpenter (2014). <em>The Benefits of a Model of Annotation.</em> TACL. <a href="https://doi.org/10.1162/tacl_a_00185">https://doi.org/10.1162/tacl_a_00185</a> · [epidemiology / crowdsourcing]
+- <em>Math:</em> each judge k has a confusion matrix π^(k). EM alternates between the posterior over the true label z_i ∝ ρ_z Π_k π^(k)_{z, y_ik} and re-estimating π and ρ.
+- <em>Compliance:</em> fuse an LLM judge, an NLI model, keyword rules and a human spot-check into one calibrated verdict per edge, with each judge's measured error rates as a by-product.
+- <em>Sauce:</em> EM over sparse judge × item matrices is linear in the labels. A hierarchical-Bayes version shares strength across regulation families.
+- <em>Risks:</em> conditional independence between judges fails when LLM judges share training data; add a correlation term or use a few gold labels.</p>
+<p><strong>4. Prediction-powered inference (PPI).</strong> Angelopoulos, Bates, Fannjiang, Jordan, Zrnic (2023). <em>Prediction-Powered Inference.</em> Science 382. <a href="https://arxiv.org/abs/2301.09633">https://arxiv.org/abs/2301.09633</a> · [statistics]
+- <em>Math:</em> θ̂_PP = mean of f(X) over N unlabeled items − mean of (f(X) − Y) over n labeled items, with valid CIs from the "rectifier".
+- <em>Compliance:</em> "What share of the obligations in Regulation X does our policy cover?" Model judgments on all items plus a small human-labelled audit give a valid confidence interval: audit-grade coverage rates.
+- <em>Sauce:</em> closed form, works with any judge.
+- <em>Risks:</em> the labelled sample must be random.</p>
+<p><strong>5. Statistical stopping for screening.</strong> Callaghan, Müller-Hansen (2020). <em>Statistical stopping criteria for automated screening in systematic reviews.</em> Systematic Reviews 9. <a href="https://doi.org/10.1186/s13643-020-01521-4">https://doi.org/10.1186/s13643-020-01521-4</a> · Cormack, Grossman (2016). <em>Engineering Quality and Reliability in Technology-Assisted Review.</em> SIGIR. <a href="https://doi.org/10.1145/2911451.2911510">https://doi.org/10.1145/2911451.2911510</a> · [systematic reviews / e-discovery]
+- <em>Math:</em> during ranked review, a hypergeometric test of H₀: "recall &lt; target" on the unscreened remainder. Stop when p &lt; α.
+- <em>Compliance:</em> while a human reviews ranked candidate evidence for a requirement, it tells them when they can stop with a stated recall guarantee, so "we found all supporting clauses" becomes testable.
+- <em>Sauce:</em> O(1) updates per screened item.
+- <em>Risks:</em> ranking drift; it assumes random sampling in the tail.</p>
+<p><strong>6. Conformal factuality.</strong> Mohri, Hashimoto (2024). <em>Language Models with Conformal Factuality Guarantees.</em> ICML. <a href="https://arxiv.org/abs/2402.10978">https://arxiv.org/abs/2402.10978</a> · [conformal + NLP]
+- <em>Math:</em> split a statement into sub-claims, score each, and back off by dropping low-score claims until a conformal threshold guarantees P(all retained claims supported) ≥ 1 − α.
+- <em>Compliance:</em> for "A supports B", it keeps only the sub-claims of B with a guaranteed support level and returns the rest as "unsupported".
+- <em>Sauce:</em> claim decomposition can be rule-based for regulatory text (enumerated items).
+- <em>Risks:</em> decomposition quality.</p>
+<p><strong>7. Document-level NLI aggregation.</strong> Laban, Schnabel, Bennett, Hearst (2022). <em>SummaC: Re-Visiting NLI-based Models for Inconsistency Detection in Summarization.</em> TACL. <a href="https://arxiv.org/abs/2111.09525">https://arxiv.org/abs/2111.09525</a> · Koreeda, Manning (2021). <em>ContractNLI.</em> Findings of EMNLP. <a href="https://arxiv.org/abs/2110.01799">https://arxiv.org/abs/2110.01799</a> · [summarisation / contracts]
+- <em>Math:</em> an NLI matrix over (evidence sentence × claim sentence), aggregated by max per claim and then pooled, or a learned 1-D convolution over score histograms (SummaC-Conv).
+- <em>Compliance:</em> support across long policies without one giant prompt, plus evidence-span rationales.
+- <em>Sauce:</em> sentence-level NLI is cacheable and batchable; the max-pool runs as a sparse matrix operation.
+- <em>Risks:</em> the NLI model needs CPU/GPU budget, and is miscalibrated off-domain (see #9).</p>
+<p><strong>8. AlignScore.</strong> Zha, Yang, Li, Hu (2023). <em>AlignScore: Evaluating Factual Consistency with a Unified Alignment Function.</em> ACL. <a href="https://arxiv.org/abs/2305.16739">https://arxiv.org/abs/2305.16739</a> · [factual consistency]
+- A unified alignment model trained on many tasks, used as one judge in the fusion of #3. <em>Risks:</em> neural and opaque, so only use it under the calibration layer.</p>
+<p><strong>9. Calibration of judges.</strong> Guo, Pleiss, Sun, Weinberger (2017). <em>On Calibration of Modern Neural Networks.</em> ICML. <a href="https://arxiv.org/abs/1706.04599">https://arxiv.org/abs/1706.04599</a> · Desai, Durrett (2020). <em>Calibration of Pre-trained Transformers.</em> EMNLP. <a href="https://arxiv.org/abs/2003.07892">https://arxiv.org/abs/2003.07892</a>
+- <em>Math:</em> temperature scaling softmax(z/T), or isotonic regression on a held-out set. Reports ECE.
+- <em>Compliance:</em> makes "0.8 covered" mean 80%, which every downstream guarantee needs.
+- <em>Risks:</em> calibration shifts across regulation families.</p>
+<p><strong>10. Selective classification.</strong> Geifman, El-Yaniv (2017). <em>Selective Classification for Deep Neural Networks.</em> NeurIPS. <a href="https://arxiv.org/abs/1705.08500">https://arxiv.org/abs/1705.08500</a> · [ML]
+- <em>Math:</em> choose a confidence threshold so that the risk on accepted items is ≤ r<em> with probability 1 − δ (binomial tail bound).
+- </em>Compliance:<em> auto-decide the easy support/coverage edges with a guaranteed error rate and route the rest to a lawyer. The accepted share is the efficiency metric.
+- </em>Risks:* a needs a decent calibration-set size per family.</p>
+<p><strong>11. FDR-controlled gap detection.</strong> Benjamini, Hochberg (1995). JRSS B. <a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x">https://doi.org/10.1111/j.2517-6161.1995.tb02031.x</a> · Wang, Ramdas (2022). <em>False discovery rate control with e-values.</em> JRSS B. <a href="https://arxiv.org/abs/2009.02824">https://arxiv.org/abs/2009.02824</a> · Bates et al. (2023) conformal p-values. <a href="https://arxiv.org/abs/2104.08279">https://arxiv.org/abs/2104.08279</a>
+- <em>Compliance:</em> per-requirement "no coverage" p-values (or e-values that stay valid under arbitrary dependence) yield a gap list with FDR ≤ q.
+- <em>Sauce:</em> e-BH composes across judges and sessions (anytime-valid).
+- <em>Risks:</em> power is low when the scores barely separate (C1's E1 shows exactly this).</p>
+<p><strong>12. Item response theory.</strong> Lalor, Wu, Yu (2016). <em>Building an Evaluation Scale using Item Response Theory.</em> EMNLP. <a href="https://arxiv.org/abs/1605.08889">https://arxiv.org/abs/1605.08889</a> · Polo et al. (2024). <em>tinyBenchmarks.</em> ICML. <a href="https://arxiv.org/abs/2402.14992">https://arxiv.org/abs/2402.14992</a> · [psychometrics]
+- <em>Math:</em> P(judge k correct on item i) = σ(a_i(θ_k − b_i)), with item difficulty b_i and discrimination a_i.
+- <em>Compliance:</em> finds which requirements are intrinsically ambiguous (high b, low a) and which judges are strong, and chooses a small gold set that ranks judges reliably.
+- <em>Risks:</em> needs several judges over the same items.</p>
+<p><strong>13. Data programming.</strong> Ratner, De Sa, Wu, Selsam, Ré (2016). <em>Data Programming.</em> NeurIPS. <a href="https://arxiv.org/abs/1605.07723">https://arxiv.org/abs/1605.07723</a>
+- A generative label model over many labelling functions (regexes, keyword rules, crosswalk lookups) produces probabilistic labels. It is a transparent alternative to fine-tuning.</p>
+<p><strong>14. Submodular / weighted set cover.</strong> Nemhauser, Wolsey, Fisher (1978). Math. Programming 14. <a href="https://doi.org/10.1007/BF01588971">https://doi.org/10.1007/BF01588971</a> · Lin, Bilmes (2011). <em>A Class of Submodular Functions for Document Summarization.</em> ACL. <a href="https://aclanthology.org/P11-1052/">https://aclanthology.org/P11-1052/</a>
+- <em>Math:</em> maximise F(S) = Σ_r min(Σ_{c∈S} p_rc, 1) − λ·cost(S). Greedy achieves (1 − 1/e) of the optimum.
+- <em>Compliance:</em> the smallest control or policy set that covers a regulation with calibrated probability, and the marginal value of each control.
+- <em>Sauce:</em> lazy greedy plus sparse p.
+- <em>Risks:</em> the greedy objective needs calibrated inputs.</p>
+<p><strong>15. Argumentation frameworks.</strong> Dung (1995). <em>On the acceptability of arguments…</em> Artificial Intelligence 77. <a href="https://doi.org/10.1016/0004-3702(94)00041-X">https://doi.org/10.1016/0004-3702(94)00041-X</a> · Cayrol, Lagasquie-Schiex (2005). <em>On the Acceptability of Arguments in Bipolar Argumentation Frameworks.</em> ECSQARU (LNCS 3571). <a href="https://doi.org/10.1007/11518655_33">https://doi.org/10.1007/11518655_33</a> · [AI &amp; law]
+- <em>Math:</em> AF = (Args, attacks). Grounded, preferred and stable extensions; bipolar AFs add a support relation.
+- <em>Compliance:</em> "clause A supports obligation B, exception E attacks A" becomes an explicit graph. The verdict is the acceptability of B, and probabilities on the edges give a probabilistic AF.
+- <em>Sauce:</em> the grounded extension is computable in polynomial time, and an SAT encoding handles preferred semantics.
+- <em>Risks:</em> building the graph from text is the bottleneck.</p>
+<p><strong>16. Probabilistic soft logic.</strong> Bach, Broecheler, Huang, Getoor (2017). <em>Hinge-Loss Markov Random Fields and Probabilistic Soft Logic.</em> JMLR 18. <a href="https://arxiv.org/abs/1505.04406">https://arxiv.org/abs/1505.04406</a>
+- <em>Math:</em> weighted first-order rules relaxed to hinge losses, giving convex MAP inference.
+- <em>Compliance:</em> combines "if control covers sub-requirement and sub-requirement part-of requirement then covers requirement" with noisy text scores, so transitivity and exclusivity are enforced globally.
+- <em>Sauce:</em> ADMM over a sparse rule graph.</p>
+<p><strong>17. Normative compliance frameworks.</strong> Hashmi, Governatori, Wynn (2016). <em>Normative requirements for regulatory compliance: An abstract formal framework.</em> Information Systems Frontiers 18. <a href="https://doi.org/10.1007/s10796-015-9558-1">https://doi.org/10.1007/s10796-015-9558-1</a> · Athan et al. (2013). <em>OASIS LegalRuleML.</em> ICAIL. <a href="https://doi.org/10.1145/2514601.2514603">https://doi.org/10.1145/2514601.2514603</a>
+- A typology of obligations (achievement / maintenance / punctual; preemptive; perdurant) under defeasible deontic logic.
+- <em>Compliance:</em> tells us which kind of "covered" applies. A maintenance obligation needs continuous evidence; a punctual one needs a single act.
+- <em>Risks:</em> encoding effort.</p>
+<p><strong>18. Sparse OT rationales.</strong> Swanson, Yu, Lei (2020). <em>Rationalizing Text Matching: Learning Sparse Alignments via Optimal Transport.</em> ACL. <a href="https://arxiv.org/abs/2005.13111">https://arxiv.org/abs/2005.13111</a>
+- Constrained OT produces sparse, human-readable alignments between the sentences of two texts. These are rationales for why control text covers a requirement.</p>
+<p><strong>19. Shapley attribution of clauses.</strong> Lundberg, Lee (2017). <em>A Unified Approach to Interpreting Model Predictions.</em> NeurIPS. <a href="https://arxiv.org/abs/1705.07874">https://arxiv.org/abs/1705.07874</a>
+- <em>Math:</em> φ_i = Σ_S |S|!(n−|S|−1)!/n! · [v(S∪{i}) − v(S)] over clauses.
+- <em>Compliance:</em> which clauses drive the "supported" verdict. It pairs with #15: Shapley over arguments.
+- <em>Sauce:</em> with max-pool aggregators (#7), exact Shapley has a closed form via sorting.</p>
+<p><strong>20. Fellegi–Sunter linkage for crosswalks.</strong> Fellegi, Sunter (1969). JASA 64. <a href="https://doi.org/10.1080/01621459.1969.10501049">https://doi.org/10.1080/01621459.1969.10501049</a>
+- An m/u-likelihood match weight on agreement patterns (shared keywords, family codes, cited references). It is a transparent crosswalk scorer that combines naturally with #2.</p>
+<p><strong>Analogue benchmarks borrowed from other fields:</strong> FEVER (Thorne et al. 2018, <a href="https://arxiv.org/abs/1803.05355">https://arxiv.org/abs/1803.05355</a>), SciFact (Wadden et al. 2020, <a href="https://arxiv.org/abs/2004.14974">https://arxiv.org/abs/2004.14974</a>), Evidence Inference (Lehman et al. 2019, <a href="https://arxiv.org/abs/1904.01606">https://arxiv.org/abs/1904.01606</a>). For LLM-judge reliability: Fu et al. (2023) <a href="https://arxiv.org/abs/2311.00681">https://arxiv.org/abs/2311.00681</a>.</p>
+<hr />
+<h2>2. Datasets with "covers / supports" ground truth</h2>
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>URL</th>
+<th>Licence (checked Dec 10)</th>
+<th>Size</th>
+<th>Ground truth</th>
+<th>Fit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CTID Mappings Explorer: ATT&amp;CK ↔ NIST 800-53 r5</strong> (also CIS, cloud, VERIS)</td>
+<td><a href="https://github.com/center-for-threat-informed-defense/mappings-explorer">https://github.com/center-for-threat-informed-defense/mappings-explorer</a> · <a href="https://ctid.mitre.org/projects/mappings-explorer/">https://ctid.mitre.org/projects/mappings-explorer/</a></td>
+<td><strong>Apache-2.0</strong></td>
+<td>ATT&amp;CK 16.1: 5,314 "mitigates" links, 470 techniques × 109 controls, 96 non-mappable</td>
+<td>Expert "control mitigates technique" links, with comments</td>
+<td><strong>Primary #1</strong> (C1 ran on it)</td>
+</tr>
+<tr>
+<td>NIST SP 800-53 r5 OSCAL catalog</td>
+<td><a href="https://github.com/usnistgov/oscal-content">https://github.com/usnistgov/oscal-content</a></td>
+<td>US government work (repo SPDX: NOASSERTION)</td>
+<td>~1,000 controls + enhancements</td>
+<td>Evidence-side text</td>
+<td>Required companion</td>
+</tr>
+<tr>
+<td>MITRE ATT&amp;CK STIX</td>
+<td><a href="https://github.com/mitre-attack/attack-stix-data">https://github.com/mitre-attack/attack-stix-data</a></td>
+<td>ATT&amp;CK terms of use (repo SPDX: NOASSERTION)</td>
+<td>Enterprise 16.1 = 46 MB</td>
+<td>Requirement-side text</td>
+<td>Required companion</td>
+</tr>
+<tr>
+<td><strong>ContractNLI</strong></td>
+<td><a href="https://github.com/stanfordnlp/contract-nli">https://github.com/stanfordnlp/contract-nli</a></td>
+<td><strong>CC BY 4.0</strong></td>
+<td>607 NDAs × 17 hypotheses</td>
+<td>Entailed / contradicted / not-mentioned + evidence spans</td>
+<td><strong>Primary #2</strong> (support, with spans)</td>
+</tr>
+<tr>
+<td>CUAD</td>
+<td><a href="https://huggingface.co/datasets/theatticusproject/cuad-qa">https://huggingface.co/datasets/theatticusproject/cuad-qa</a> · <a href="https://arxiv.org/abs/2103.06268">https://arxiv.org/abs/2103.06268</a></td>
+<td><strong>CC BY 4.0</strong></td>
+<td>510 contracts, 41 clause types</td>
+<td>Clause-presence spans</td>
+<td>Coverage: "does contract contain clause X"</td>
+</tr>
+<tr>
+<td>LEDGAR (in LexGLUE)</td>
+<td><a href="https://huggingface.co/datasets/coastalcph/lex_glue">https://huggingface.co/datasets/coastalcph/lex_glue</a></td>
+<td><strong>CC BY 4.0</strong> (HF tag)</td>
+<td>~80k provisions, 100 labels</td>
+<td>Provision → category</td>
+<td>Taxonomy mapping</td>
+</tr>
+<tr>
+<td>LegalBench</td>
+<td><a href="https://huggingface.co/datasets/nguha/legalbench">https://huggingface.co/datasets/nguha/legalbench</a> · <a href="https://arxiv.org/abs/2308.11462">https://arxiv.org/abs/2308.11462</a></td>
+<td>CC BY 4.0 (HF tag; individual tasks vary)</td>
+<td>162 tasks</td>
+<td>Rule-application / entailment tasks</td>
+<td>Judge-calibration subsets</td>
+</tr>
+<tr>
+<td>ObliQA (RegNLP / RIRAG)</td>
+<td><a href="https://huggingface.co/datasets/RegNLP/ObliQA">https://huggingface.co/datasets/RegNLP/ObliQA</a> · <a href="https://arxiv.org/abs/2409.05677">https://arxiv.org/abs/2409.05677</a></td>
+<td><strong>Apache-2.0</strong> (HF tag)</td>
+<td>~27k QA over ADGM regulations</td>
+<td>Question → obligation passages</td>
+<td>Regulatory retrieval and support</td>
+</tr>
+<tr>
+<td>SciFact</td>
+<td><a href="https://huggingface.co/datasets/allenai/scifact">https://huggingface.co/datasets/allenai/scifact</a></td>
+<td><strong>CC BY-NC 2.0</strong> (non-commercial)</td>
+<td>1.4k claims</td>
+<td>Supports / refutes + rationales</td>
+<td>Analogue; NC licence, research only</td>
+</tr>
+<tr>
+<td>FEVER</td>
+<td><a href="https://huggingface.co/datasets/fever/fever">https://huggingface.co/datasets/fever/fever</a></td>
+<td>CC BY-SA 3.0 <strong>and GPL-3.0 tags</strong> on HF</td>
+<td>185k claims</td>
+<td>Supported / refuted / NEI</td>
+<td><strong>GPL tag, so benchmark only and not used now</strong>, per Jared's no-GPL decision</td>
+</tr>
+<tr>
+<td>NIST OLIR (800-53 ↔ ISO 27001, CSF 2.0 informative references)</td>
+<td><a href="https://csrc.nist.gov/projects/olir">https://csrc.nist.gov/projects/olir</a></td>
+<td>US government</td>
+<td>Many crosswalks</td>
+<td>Expert crosswalk relationships</td>
+<td><strong>Fetch got a 503 today.</strong> ISO 27001 text is copyrighted, so only the ISO titles are usable</td>
+</tr>
+<tr>
+<td>Secure Controls Framework</td>
+<td><a href="https://securecontrolsframework.com/">https://securecontrolsframework.com/</a></td>
+<td>Not checked (download behind a form)</td>
+<td>1,000+ controls × 100+ frameworks</td>
+<td>Crosswalk links</td>
+<td>Candidate; check licence first</td>
+</tr>
+<tr>
+<td>CIS Controls (and mappings)</td>
+<td><a href="https://www.cisecurity.org/controls">https://www.cisecurity.org/controls</a></td>
+<td>Not checked; CIS terms (historically non-commercial)</td>
+<td>18 controls / 153 safeguards</td>
+<td>Mappings to other frameworks</td>
+<td>Candidate; check licence</td>
+</tr>
+<tr>
+<td>COLIEE statute entailment</td>
+<td>(site URL tried, 404)</td>
+<td>Registration / memorandum required</td>
+<td>Yearly</td>
+<td>Statute → query entailment</td>
+<td>Needs a sign-up; not verified</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommended primaries:</strong>
+1. <strong>CTID ATT&amp;CK ↔ 800-53</strong> for coverage: fully open text and labels, Apache-2.0, many-to-many, and an exact "covered by" semantics.
+2. <strong>ContractNLI</strong> for support: CC BY 4.0, three-way labels plus evidence spans, the closest public analogue to "does clause A support obligation B".</p>
+<p><strong>GPL note:</strong> FEVER carries a GPL-3.0 tag on HF, so it is excluded for now. FinDKG (GPL) from the old scope is also excluded.</p>
+<hr />
+<h2>3. First wave (three pre-registrable runs)</h2>
+<p><strong>C1 (ran today):</strong> partial/unbalanced OT with a learned control-breadth prior, isotonic calibration and conformal risk control. Data: CTID ATT&amp;CK 16.1 ↔ 800-53 r5. Baselines: TF-IDF cosine threshold, BM25 + Hungarian, popularity prior, cosine × prior. Nulls: shuffled labels, shuffled text. See <code>runs/2026-12-10-c1/</code>.</p>
+<p><strong>C2 (next): calibrated judge fusion on ContractNLI.</strong>
+- Judges: TF-IDF/BM25 span retrieval + a small NLI cross-encoder (CPU) + keyword rules + (optionally) an LLM judge.
+- Fusion: Dawid–Skene (#3) with temperature/isotonic calibration (#9); selective classification (#10) at risk ≤ 5%.
+- Baselines: each judge alone and a majority vote.
+- Nulls: shuffled hypothesis ↔ document pairs.
+- Success: fused ECE ≤ 0.05, and at a 5% risk level it auto-decides at least 10 points more pairs than the best single judge.</p>
+<p><strong>C3: PPI coverage-rate estimate plus a stopping-rule audit.</strong>
+- Using C1/C2 scores, estimate "share of requirements covered" with PPI (#4) from n ∈ {25, 50, 100} gold labels. Simulate ranked human review with the Callaghan–Müller-Hansen stopping rule (#5).
+- Baselines: labelled-only CI; a fixed "screen top-k" rule.
+- Success: PPI CIs keep ≥ 90% coverage and are ≥ 30% narrower; the stopping rule achieves ≥ 95% recall in ≥ 95% of simulations with fewer items screened than top-k.</p>
+<h2>4. Library candidates (if the runs win)</h2>
+<ul>
+<li><code>coverot</code>: unbalanced/partial OT plus breadth priors plus CRC sets in a Rust Sinkhorn kernel.</li>
+<li><code>judgefuse</code>: Dawid–Skene / IRT / calibration / selective classification for any judge stack.</li>
+<li><code>auditstats</code>: PPI coverage rates, e-BH gap lists and screening stopping rules.</li>
+</ul>
+<h2>5. Questions for Jared (preferences only)</h2>
+<ol>
+<li>Which domain should come first after the security-framework proxy: contracts (ContractNLI), financial regulation text (ObliQA-style), or your internal policies (needs private data, kept off GitHub)?</li>
+<li>Can LLM judges be used as one input to the fusion, given that the statistics layer stays transparent? Or should we stay non-LLM for now?</li>
+</ol></main><footer>Quant · QR · research scoping for Jared (jgridifier). Citations verified by fetch / Crossref on Dec 10, 2026.</footer></body></html>
