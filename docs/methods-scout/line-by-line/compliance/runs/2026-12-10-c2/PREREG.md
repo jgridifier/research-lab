@@ -50,3 +50,27 @@ Unsupervised DS vs BDS; STACK; J1 temperature-scaled ECE; Mondrian (class-condit
 
 ## Deviations policy
 Any post-hoc change is logged in README.md with the original-spec numbers kept.
+
+---
+
+## Amendment A1 (2026-12-10, 3:30 PM ET), before any C2 result was computed
+**Why:** Jared changed the brief at 3:24 PM ET: the statistics layer must be **judge-agnostic** (it takes labels or scores from *any* judge — LLM, NLI model, rules or humans — through one interface) and C2 should **not** put a live LLM at the centre. The live LLM judge (J1) is dropped. About 53 headless Codex CLI calls had already run on dev NDAs to collect J1 outputs; they were stopped, are **not used in any result**, and are not committed. Nothing was scored against gold.
+
+**What replaces J1:**
+- **Real judges:** J2 NLI, J3 lexical/rule, J4 hypothesis prior, exactly as specified above.
+- **Simulated judges (stress test).** Truth = the real ContractNLI gold labels (dev for fitting, test for evaluation), so class balance and per-hypothesis structure are real. A simulated judge j has accuracy a_j (errors spread evenly over the two wrong classes) and emits a label plus a probability vector. Correlation: on each pair, with probability ρ a judge copies a *shared* draw (one draw per pair, shared by all correlated judges, same accuracy); otherwise it draws independently. "Overconfident" judges report p = 0.97 on their label; "honest" judges report their true accuracy. Grid: K ∈ {3, 5} judges; a ∈ {0.6, 0.7, 0.8} (all judges equal) plus a "strong + weak" mix (one 0.85 overconfident "LLM-slot" judge + K−1 judges at 0.65); ρ ∈ {0, 0.3, 0.6}; 100 replicates per cell, seed 20261210.
+- Baseline "LLM alone" becomes **best single judge** (by dev macro-F1). On real judges this is NLI, lexical or prior, whichever wins on dev; in simulation it is the strongest simulated judge.
+
+**Amended criteria (replace K1–K8; real = real judges J2–J4 on test; sim = simulation grid on test):**
+- **K1 real fusion:** macro-F1(BDS) ≥ macro-F1(best single real judge) + 0.02 and the doc-clustered bootstrap 95% lower bound of the gain > 0.
+- **K1s sim fusion:** in the ρ = 0 cells, mean macro-F1 gain of BDS over the best single judge ≥ 0.02 in ≥ 80% of cells. (ρ > 0 cells are reported as the failure-mode map, no threshold; we expect the gain to shrink as ρ rises.)
+- **K2 calibration:** real: ECE(BDS-cal) ≤ 0.05 and < ECE(raw NLI probabilities). sim: in the "strong + weak" cells, ECE(BDS-cal) < ECE(raw overconfident strong judge) in all cells.
+- **K3 conformal:** real test miscoverage ≤ 0.12 at α = 0.10 with mean set size ≤ 1.5 (set size condition is reported but not required if no judge is strong; see note); sim: mean miscoverage across all cells within [0.08, 0.12].
+- **K4 selective:** real test selective error ≤ 0.07 with answer rate ≥ 30%.
+- **K5 PPI coverage:** real: 90% PPI coverage ≥ 0.87 at n = 50, 100, 200. sim: ≥ 0.87 in every "strong + weak" cell at n = 100.
+- **K6 PPI efficiency:** real: mean width(PPI) ≤ 0.80 × classical at n = 100. (sim widths reported, no threshold.)
+- **K7 N1 shuffled documents:** real BDS macro-F1 on shuffled docs ≤ macro-F1(J4 prior alone) + 0.05.
+- **K8 N2 shuffled labels:** real BDS macro-F1 with permuted dev labels ≤ macro-F1(BDS) − 0.10.
+Note on K3: the set-size bound of 1.5 was registered with a strong LLM judge in mind; without one it is reported only. The answer-rate floor in K4 is lowered from 50% to 30% for the same reason. Both relaxations are made **before** any result.
+
+**Judge-agnostic interface (what the code exposes):** `fuse(judgments, gold=None, prior=None) → posterior, per-judge confusion`, where `judgments` is a table of (item, judge, label[, score]); `calibrate`, `conformal_sets`, `abstain`, and `coverage_interval(pred_scores_all, audit_labels, audit_pred) → PPI interval`. Any judge (an LLM wrapper included) plugs in by emitting rows of that table.
