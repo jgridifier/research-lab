@@ -1,0 +1,34 @@
+{
+ "n": 21,
+ "slug": "kernel-two-sample",
+ "name": "Interpretable kernel two-sample tests (MMD witness, ME test)",
+ "field": "machine learning (kernel methods, distribution testing)",
+ "role": "Find uncovered themes",
+ "score": 4,
+ "status": "Scoped",
+ "status_note": "planned for the US–EU comparison",
+ "title": "Which themes does one rulebook cover that the other does not?",
+ "what": "Tests whether two sets of provision embeddings come from the same distribution, and points to the regions of embedding space where they differ most.",
+ "verdict": "A corpus-level gap finder with a stated test level that names the themes, not just a p-value.",
+ "data": "Planned: US and EU provision embeddings; toy below is a 1-D hand example.",
+ "one": "A p-value for “these two rulebooks cover the same ground”, plus the themes where they do not.",
+ "related": [
+  2,
+  11,
+  22,
+  4
+ ],
+ "why": "Pairwise matching asks “what is this clause’s counterpart?” and misses whole themes that one side never addresses. Gretton et al. (2012) give a kernel test of whether two samples share a distribution, with a witness function whose peaks are where one sample has mass the other lacks. Jitkrittum et al. (2016) choose a few test locations to maximise power, so the test itself returns the places where the distributions differ.",
+ "cites": [
+  [
+   "Gretton, A., Borgwardt, K.M., Rasch, M.J., Schölkopf, B., Smola, A. (2012). A Kernel Two-Sample Test. JMLR 13, 723–773.",
+   "https://jmlr.org/papers/v13/gretton12a.html",
+   "abstract read"
+  ],
+  [
+   "Jitkrittum, W., Szabó, Z., Chwialkowski, K., Gretton, A. (2016). Interpretable Distribution Features with Maximum Testing Power. NeurIPS 29.",
+   "https://proceedings.neurips.cc/paper/2016/hash/0a09c8844ba8f0936c20bd791130d6b6-Abstract.html",
+   "abstract read"
+  ]
+ ]
+}

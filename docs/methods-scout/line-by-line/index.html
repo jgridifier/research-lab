@@ -26,12 +26,13 @@
 <p class="lede">Does A support B? Is C covered by A? We bring legal-research-style reasoning together with statistics: calibrated judges, fusion of several judges, optimal-transport alignment of requirements to controls, coverage sets with guaranteed miss rates, and FDR-controlled gap lists. Same scout loop as always: pre-register, run nulls and baselines, then turn winners into fast libraries.</p></section>
 <h2>Start here</h2>
 <ul>
+<li><a href="us-eu.html"><b>US–EU regulation comparison</b></a>: what makes each of the ten core methods exotic, proposed secret sauce with kill tests, a ranking, and one shared Rust package with an agent skill (2026-12-11, plans only).</li>
 <li><a href="compliance-scoping.html"><b>Compliance scoping</b></a>: 20 paper-backed methods (conformal risk control, partial OT, Dawid–Skene, prediction-powered inference, systematic-review stopping rules, argumentation frameworks, …), datasets with real "covers/supports" labels, and a first wave of 3 runs.</li>
 <li><a href="c1-ot-coverage.html"><b>C1 research card: OT + conformal coverage, ATT&amp;CK → NIST 800-53</b></a> (run 2026-12-10; passes 7/7, two narrowly).</li>
 <li><a href="compliance/runs/2026-12-10-c1/README.md">C1 run folder</a> (<a href="compliance/runs/2026-12-10-c1/PREREG.md">PREREG</a>, <a href="compliance/runs/2026-12-10-c1/code/c1.py">code</a>, <a href="compliance/runs/2026-12-10-c1/outputs/summary.json">summary.json</a>)</li>
 </ul>
 <!--METHODS-GRID-->
-<h2 id="methods">Methods (20)</h2>
+<h2 id="methods">Methods (22)</h2>
 <p>Each method is judge-agnostic: it takes outputs from <em>any</em> judge (an LLM, an NLI model, rules or humans) and adds calibration, fusion, coverage guarantees, stopping rules or rationales around it. An LLM is one example, not a requirement; users can wrap the package with LLM helpers later. Each page covers why the paper, what it found, the math, a worked example with a judge, the secret-sauce angle, how we would know it worked, and verified citations. Score is the scoping score (1–5). Status: <span class="ok">Run</span> = used in a pre-registered run; Scoped = not yet run.</p>
 <table><thead><tr><th>#</th><th>Method</th><th>Home field</th><th>Role in the pipeline</th><th>Score</th><th>Status</th></tr></thead><tbody>
 <tr><td>1</td><td><a href="m/crc.html">Conformal risk control</a></td><td>distribution-free statistics (conformal prediction)</td><td>Coverage guarantee</td><td>5</td><td><span class="ok">Run (C1)</span></td></tr>
@@ -54,8 +55,10 @@
 <tr><td>18</td><td><a href="m/sparse-ot-rationales.html">Sparse optimal-transport rationales</a></td><td>NLP interpretability (optimal transport)</td><td>Verifiable rationales</td><td>4</td><td>Scoped</td></tr>
 <tr><td>19</td><td><a href="m/shapley-clauses.html">Shapley attribution of clauses</a></td><td>explainable AI (cooperative game theory)</td><td>Attribute the verdict</td><td>3</td><td>Scoped</td></tr>
 <tr><td>20</td><td><a href="m/fellegi-sunter.html">Fellegi–Sunter record linkage for crosswalks</a></td><td>census statistics (record linkage)</td><td>Candidate linking</td><td>3</td><td>Scoped</td></tr>
+<tr><td>21</td><td><a href="m/kernel-two-sample.html">Interpretable kernel two-sample tests (MMD witness, ME test)</a></td><td>machine learning (kernel methods, distribution testing)</td><td>Find uncovered themes</td><td>4</td><td>Scoped</td></tr>
+<tr><td>22</td><td><a href="m/srfgw-structure.html">Semi-relaxed fused Gromov–Wasserstein over cross-references</a></td><td>applied mathematics (optimal transport on graphs)</td><td>Structure-aware alignment</td><td>3</td><td>Scoped</td></tr>
 </tbody></table>
-<p class="small">Pipeline order, roughly: calibrate (9) → fuse judges (3, 13, 8, 12) → align and cover (2, 1, 14, 20, 7) → test claims and structure (6, 15, 16, 17) → gap list and review budget (11, 10, 5) → report rates (4) → explain (18, 19). Scoping memo: <a href="compliance-scoping.html">compliance-scoping.html</a>.</p>
+<p class="small">Pipeline order, roughly: calibrate (9) → fuse judges (3, 13, 8, 12) → screen for missing themes (21) → align and cover (2, 22, 1, 14, 20, 7) → test claims and structure (6, 15, 16, 17) → gap list and review budget (11, 10, 5) → report rates (4) → explain (18, 19). Scoping memo: <a href="compliance-scoping.html">compliance-scoping.html</a>.</p>
 <!--/METHODS-GRID-->
 <h2>Wave 1</h2>
 <table><tr><th>Run</th><th>Method × data</th><th>Status</th></tr>
