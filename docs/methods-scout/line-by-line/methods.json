@@ -198,5 +198,25 @@
   "score": 3,
   "status": "Scoped",
   "one": "A transparent match-weight scorer for candidate crosswalk links, estimated without labels."
+ },
+ {
+  "n": 21,
+  "slug": "kernel-two-sample",
+  "name": "Interpretable kernel two-sample tests (MMD witness, ME test)",
+  "field": "machine learning (kernel methods, distribution testing)",
+  "role": "Find uncovered themes",
+  "score": 4,
+  "status": "Scoped",
+  "one": "A p-value for “these two rulebooks cover the same ground”, plus the themes where they do not."
+ },
+ {
+  "n": 22,
+  "slug": "srfgw-structure",
+  "name": "Semi-relaxed fused Gromov–Wasserstein over cross-references",
+  "field": "applied mathematics (optimal transport on graphs)",
+  "role": "Structure-aware alignment",
+  "score": 3,
+  "status": "Scoped",
+  "one": "Text plus citation structure aligns provisions where wording alone is ambiguous."
  }
 ]

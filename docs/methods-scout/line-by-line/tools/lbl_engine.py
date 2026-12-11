@@ -38,9 +38,9 @@ def ul(items): return '<ul>' + ''.join(f'<li>{i}</li>' for i in items) + '</ul>'
 
 def author():
     sys.path.insert(0, str(HERE))
-    mods = [__import__(m) for m in ('lbl_content_a', 'lbl_content_b', 'lbl_content_c')]
+    mods = [__import__(m) for m in ('lbl_content_a', 'lbl_content_b', 'lbl_content_c', 'lbl_content_d')]
     allm = [m for mod in mods for m in mod.M]
-    assert len(allm) == 20, len(allm)
+    assert len(allm) == 22, len(allm)
     for m in allm:
         d = CARDS / m['slug']; d.mkdir(parents=True, exist_ok=True)
         g = lambda k: sub(m[k]) if isinstance(m[k], str) else m[k]
@@ -91,7 +91,7 @@ def build():
         rel = ' · '.join(f'<a href="{x["slug"]}.html">#{x["n"]} {e(x["name"])}</a>' for x in [y for y in cards if y['n'] in c['related']])
         cites = ''.join(f'<li>{x[0]} <a href="{x[1]}">link</a></li>' for x in c['cites'])
         page = f'''{head.replace('@@TITLE@@', e(c["name"]) + ' · line-by-line compliance method')}
-<p class="crumb"><a href="../index.html">← Line-by-line compliance</a> · <a href="../index.html#methods">All 20 methods</a></p>
+<p class="crumb"><a href="../index.html">← Line-by-line compliance</a> · <a href="../index.html#methods">All {len(cards)} methods</a></p>
 <div class="chips"><span class="chip q">Method #{c["n"]}</span><span class="chip {stcls}">{e(c["status"])}</span><span class="chip v-int">Score {c["score"]}/5</span><span class="chip">{e(c["role"])}</span></div>
 <section class="hero" style="padding-top:.5rem"><p class="kicker">{e(c["name"])} · from {e(c["field"])}</p><h1>{e(c["title"])}</h1></section>
 <div class="sum">

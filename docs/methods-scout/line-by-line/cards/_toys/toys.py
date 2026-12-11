@@ -211,4 +211,31 @@ pairs = {'A': dict(kw=1, fam=1, ref=1), 'B': dict(kw=1, fam=0, ref=0), 'C': dict
 T['fs'] = dict(m=m_, u=u_, agree_w={k: R(math.log2(m_[k] / u_[k]), 2) for k in m_}, disagree_w={k: R(math.log2((1 - m_[k]) / (1 - u_[k])), 2) for k in m_},
                weights={k: R(w_(o), 2) for k, o in pairs.items()}, pairs=pairs)
 
+
+# ---- 21. kernel two-sample test (MMD) with witness: which theme does one side cover alone?
+xs = np.array([0.10, 0.20, 0.30, 0.40, 0.50]); ys_ = np.array([0.15, 0.25, 0.35, 2.00, 2.10]); bw = 0.5
+kf = lambda a, b: np.exp(-(a[:, None] - b[None, :]) ** 2 / (2 * bw ** 2))
+def mmd2(a, b): return kf(a, a).mean() + kf(b, b).mean() - 2 * kf(a, b).mean()
+obs = mmd2(xs, ys_); pool = np.concatenate([xs, ys_]); null = []
+for idx in itertools.combinations(range(10), 5):
+    msk = np.zeros(10, bool); msk[list(idx)] = True; null.append(mmd2(pool[msk], pool[~msk]))
+null = np.array(null); grid21 = np.round(np.arange(0.0, 2.51, 0.25), 2)
+wit = kf(grid21, ys_).mean(1) - kf(grid21, xs).mean(1)
+T['mmd'] = dict(us=xs.tolist(), eu=ys_.tolist(), bw=bw, mmd2=R(obs, 4), n_perm=len(null), p=R((null >= obs - 1e-12).mean(), 4),
+                rank=int((null >= obs - 1e-12).sum()), grid=grid21.tolist(), witness=np.round(wit, 3).tolist(),
+                peak_at=float(grid21[int(np.argmax(wit))]), trough_at=float(grid21[int(np.argmin(wit))]))
+
+# ---- 22. fused Gromov-Wasserstein (hard assignments): structure breaks a text tie
+Mt = np.array([[0.10, 0.80, 0.80], [0.80, 0.30, 0.30], [0.80, 0.30, 0.30]])  # text cost EU i -> US j
+C1 = np.array([[0, 1, 0], [1, 0, 0], [0, 0, 0]], float)  # EU: E2 cites E1, E3 standalone
+C2 = np.array([[0, 1, 0], [1, 0, 0], [0, 0, 0]], float)  # US: U2 cites U1, U3 standalone
+a22 = 0.5; res22 = {}
+for perm in itertools.permutations(range(3)):
+    txt = sum(Mt[i, perm[i]] for i in range(3)) / 3
+    st = sum((C1[i, k] - C2[perm[i], perm[k]]) ** 2 for i in range(3) for k in range(3)) / 9
+    res22[''.join(f'U{j + 1}' for j in perm)] = dict(text=R(txt), structure=R(st), fused=R((1 - a22) * txt + a22 * st))
+best_txt = min(v['text'] for v in res22.values())
+T['fgw'] = dict(M=Mt.tolist(), alpha=a22, perms=res22, text_ties=[k for k, v in res22.items() if v['text'] == best_txt],
+                fused_best=min(res22, key=lambda k: res22[k]['fused']))
+
 print(json.dumps(T, indent=1, default=str))

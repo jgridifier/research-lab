@@ -1,0 +1,39 @@
+{
+ "n": 22,
+ "slug": "srfgw-structure",
+ "name": "Semi-relaxed fused Gromov–Wasserstein over cross-references",
+ "field": "applied mathematics (optimal transport on graphs)",
+ "role": "Structure-aware alignment",
+ "score": 3,
+ "status": "Scoped",
+ "status_note": "planned for the US–EU comparison",
+ "title": "Align two rulebooks by what they say and how their provisions cite each other",
+ "what": "Finds a soft alignment between two graphs of provisions that balances text similarity against agreement in cross-reference and definition structure.",
+ "verdict": "Breaks ties that text similarity cannot, and lets one provision map to several.",
+ "data": "Planned: provision graphs from eCFR structure (US) and ELI links (EU); toy below is exact.",
+ "one": "Text plus citation structure aligns provisions where wording alone is ambiguous.",
+ "related": [
+  2,
+  21,
+  18,
+  16
+ ],
+ "why": "Regulation is a graph: provisions cite definitions, exemptions and other provisions. Two clauses with similar wording can play different roles, and two clauses with different wording can sit in the same place in the structure. Vayer et al. (2019) fuse a feature cost with a Gromov–Wasserstein structure cost; Vincent-Cuaz et al. (2022) relax one marginal so a source node may map to several targets, which suits one-to-many provisions.",
+ "cites": [
+  [
+   "Vayer, T., Courty, N., Tavenard, R., Chapel, L., Flamary, R. (2019). Optimal Transport for Structured Data with Application on Graphs. ICML, PMLR 97:6275–6284.",
+   "https://proceedings.mlr.press/v97/titouan19a.html",
+   "abstract read"
+  ],
+  [
+   "Vincent-Cuaz, C., Flamary, R., Corneli, M., Vayer, T., Courty, N. (2022). Semi-relaxed Gromov-Wasserstein Divergence and Applications on Graphs. ICLR.",
+   "https://arxiv.org/abs/2110.02753",
+   "abstract read"
+  ],
+  [
+   "POT: Python Optimal Transport, ot.gromov module (fused, partial, semi-relaxed solvers).",
+   "https://pythonot.github.io/gen_modules/ot.gromov.html",
+   "page fetched (200)"
+  ]
+ ]
+}

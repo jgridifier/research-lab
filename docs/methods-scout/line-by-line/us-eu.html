@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>US–EU regulation comparison: methods, secret sauce and a shared package · methods scout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../assets/brief.css">
+<link rel="stylesheet" href="../scout-cards.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<!-- Methods Scout home-screen / PWA tags. Paste into <head> of every methods-scout page.
+     Paths are root-absolute so they resolve under https://jgridifier.github.io/research-lab/. -->
+<link rel="apple-touch-icon" sizes="180x180" href="/research-lab/methods-scout/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/research-lab/methods-scout/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/research-lab/methods-scout/icons/icon-192.png">
+<link rel="manifest" href="/research-lab/methods-scout/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Methods Scout">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0F2A23">
+
+<style>.pz h2{margin-top:2rem}.pz table{border-collapse:collapse;width:100%;font-size:.92rem}.pz th,.pz td{border:1px solid #dadce0;padding:.4rem .55rem;text-align:left;vertical-align:top}.pz th{background:#f1f3f4}.ok{color:#188038;font-weight:600}.no{color:#c5221f;font-weight:600}.pz img{max-width:100%}.prop{background:#fef7e0;border-left:3px solid #f9ab00;padding:.5rem .8rem;margin:1rem 0}.pz td code,.pz li code{font-size:.85em}</style></head><body>
+<header class="topbar"><a class="brand" href="../index.html">Methods scout</a>
+<span><a href="../index.html">Queue</a> · <a href="index.html">Line-by-line</a> · <a href="../archive.html">Archive</a></span></header>
+<div class="pz">
+<p class="crumb"><a href="index.html">← Line-by-line compliance</a> · <a href="index.html#methods">All 22 methods</a></p>
+<section class="hero"><p class="kicker">Methods scout · line-by-line · 2026-12-11</p>
+<h1>US–EU regulation comparison: what makes each method exotic, our secret sauce, and one shared package</h1>
+<p class="lede">The job: for every provision in a US rulebook and an EU rulebook, say whether the other side has a counterpart (equivalent, narrower, broader) or a hole, and back that with a stated error rate. Ten methods do the statistical work. Eight already had scout cards; two are new today. Every sauce below is a <b>proposal, not a validated result</b>, and each has a test that would kill it.</p></section>
+
+<h2>How this differs from the requirement-to-control work</h2>
+<ul>
+<li><b>Both sides are rulebooks.</b> A hole can sit on either side, so every test runs in both directions.</li>
+<li><b>Public weak labels exist.</b> Equivalence and comparability determinations say, element by element, where one regime’s rules were found comparable to another’s. They are coarse (element level, not provision level) but free.</li>
+<li><b>Shared ontologies exist.</b> EuroVoc and FIBO give concept tags on both sides, which serve as strata for conformal and multiple-testing steps and as blocking for alignment.</li>
+<li><b>Text changes over time.</b> eCFR and ELI give point-in-time versions, so a comparison is made at one date.</li>
+</ul>
+
+<h2>The ten methods and what makes each exotic</h2>
+<table><thead><tr><th>#</th><th>Method</th><th>Scout card</th><th>Home field</th><th>What makes it exotic (against the standard approach)</th></tr></thead><tbody>
+<tr><td>4</td><td>Prediction-powered inference</td><td><a href="m/ppi.html">ppi</a></td><td>statistics (semi-supervised inference)</td><td>Reports the share of provisions that match or are gaps with a valid confidence interval, using thousands of agent labels and a few hundred human labels. The standard is to report the agent’s own rate, which carries its bias, or a human-only rate with a wide interval.</td></tr>
+<tr><td>1</td><td>Conformal prediction sets with abstention</td><td><a href="m/crc.html">crc</a> (run in C1)</td><td>distribution-free statistics</td><td>Returns a set of candidate counterparts that contains the right one with a stated probability, and abstains when the set is too large. The standard is top-k by similarity, with no miss-rate guarantee.</td></tr>
+<tr><td>11</td><td>Conformal p-values with Benjamini–Hochberg for gaps</td><td><a href="m/fdr-gaps.html">fdr-gaps</a></td><td>multiple testing</td><td>Gives each “no counterpart” claim a p-value against calibrated matched pairs, then controls the share of false gaps in the list. The standard is a similarity cutoff with an unknown false-gap rate.</td></tr>
+<tr><td>10</td><td>Learn then Test / selective classification</td><td><a href="m/selective.html">selective</a></td><td>machine learning (reject option)</td><td>Picks the auto-accept threshold with a finite-sample guarantee that error among accepted calls stays under a chosen level. The standard tunes a threshold on a dev set with no guarantee.</td></tr>
+<tr><td>7, 9</td><td>Calibrated two-way NLI entailment</td><td><a href="m/nli-aggregation.html">nli-aggregation</a> and <a href="m/calibration.html">calibration</a></td><td>NLP (natural language inference) and ML calibration</td><td>Tests entailment in both directions, so a pair becomes equivalent, narrower, broader, overlapping or unrelated, with calibrated probabilities. The standard is one cosine similarity score.</td></tr>
+<tr><td>6</td><td>Conformal factuality</td><td><a href="m/conformal-factuality.html">conformal-factuality</a></td><td>conformal prediction × language models</td><td>Drops sub-claims from an agent’s written mapping until the remaining claims are all correct with a stated probability. The standard is to trust or reject the whole summary.</td></tr>
+<tr><td>3</td><td>Dawid–Skene agreement</td><td><a href="m/dawid-skene.html">dawid-skene</a></td><td>epidemiology and crowdsourcing</td><td>Estimates each agent’s error rates without gold labels and weights their votes by them. The standard is majority vote.</td></tr>
+<tr><td>2</td><td>Partial optimal transport with a permutation null</td><td><a href="m/partial-ot.html">partial-ot</a> (run in C1)</td><td>applied mathematics</td><td>Moves only part of each rulebook’s mass, so untransported mass is the gap, and tests it against shuffled pairings. The standard is one best match per provision.</td></tr>
+<tr><td>21</td><td>Interpretable kernel two-sample tests</td><td><a href="m/kernel-two-sample.html">kernel-two-sample</a> (new)</td><td>machine learning (kernel methods)</td><td>Tests whether two rulebooks cover the same ground as distributions and returns where they differ. The standard only scores pairs, so a theme no pair raises is never seen.</td></tr>
+<tr><td>22</td><td>Semi-relaxed fused Gromov–Wasserstein</td><td><a href="m/srfgw-structure.html">srfgw-structure</a> (new)</td><td>applied mathematics (OT on graphs)</td><td>Aligns by wording and by how provisions cite definitions and each other, and allows one-to-many maps. The standard matches each clause on its own.</td></tr>
+</tbody></table>
+<p class="small"># is the method number on the <a href="index.html#methods">line-by-line list</a>; the ten here are the ones an agent calls to back a mapping or a gap. Two-way NLI combines methods 7 and 9.</p>
+
+<h2>Secret sauce: proposals and kill tests</h2>
+<p class="prop">Plans only. Nothing below has been run. Prior work has not been searched for the proposed extensions, so novelty is unchecked.</p>
+<table><thead><tr><th>#</th><th>Method</th><th>Proposed sauce</th><th>Kill test (drop it if this happens)</th></tr></thead><tbody>
+<tr><td>4</td><td>Prediction-powered inference</td><td><b>Determination-anchored, stratified PPI.</b> Use published equivalence determinations as free public labels, stratify by ontology concept (EuroVoc or FIBO tag), and tune the PPI weight per stratum so a weak agent in one area cannot widen every interval.</td><td>Interval coverage below 93% at a 95% target in simulation, or intervals no narrower than human-only at 200 labels.</td></tr>
+<tr><td>1</td><td>Conformal prediction sets with abstention</td><td><b>Two-way sets with asymmetry flags.</b> Calibrate US→EU and EU→US separately, within each concept stratum. A pair that is in one direction’s set but not the other is flagged as a likely partial equivalence (one rule is narrower).</td><td>Asymmetry flags are no more common among elements a determination found not comparable than among random pairs.</td></tr>
+<tr><td>11</td><td>Conformal p-values with Benjamini–Hochberg for gaps</td><td><b>Two-sided, weighted gap ledger.</b> Run on both rulebooks, with weighted BH (or e-BH) where the weights come from the kernel two-sample witness (#21), so themes that look thin on one side get more power.</td><td>Realised false-gap share above the target on labelled elements, or no power gain over unweighted BH.</td></tr>
+<tr><td>10</td><td>Learn then Test / selective classification</td><td><b>Waterfall LTT.</b> Choose all thresholds of the agent waterfall (cheap model, strong model, human) jointly, testing the grid of threshold tuples so the guarantee holds end to end, not stage by stage.</td><td>End-to-end error above the target in more than δ of resamples, or no review cost saved against a single-stage threshold.</td></tr>
+<tr><td>7, 9</td><td>Calibrated two-way NLI entailment</td><td><b>Deontic-aware two-way NLI.</b> Align the obligation type (must, may, must not, exempt) and the actor first, then run NLI only within matching types; fit one temperature per direction and per regulation family.</td><td>Calibration error no lower than a single temperature, or narrower/broader accuracy on a synthetic scope-narrowing set no better than cosine.</td></tr>
+<tr><td>6</td><td>Conformal factuality</td><td><b>Citation-anchored back-off.</b> Score each sub-claim partly by whether the provision it cites exists in the point-in-time text (eCFR, ELI), so verifiable claims are kept first.</td><td>At the same share of claims kept, no gain in correctness over score-only back-off.</td></tr>
+<tr><td>3</td><td>Dawid–Skene agreement</td><td><b>Jurisdiction-specific, gold-anchored fusion.</b> Let each agent’s confusion matrix differ by which side the text is from, and fix part of the fit with determination labels.</td><td>Fused accuracy no better than majority vote on simulated correlated agents.</td></tr>
+<tr><td>2</td><td>Partial optimal transport with a permutation null</td><td><b>Ontology-masked cost with learned breadth marginals.</b> Forbid transport across unrelated concept branches and set each provision’s mass by how many concepts it touches.</td><td>Untransported mass no more concentrated in known non-comparable elements than in the rest.</td></tr>
+<tr><td>21</td><td>Interpretable kernel two-sample tests</td><td><b>Ontology-stratified, two-sided witness.</b> One test per shared concept, BH across concepts, with positive and negative witness peaks reported separately.</td><td>Witness peaks no closer to known gap provisions than random provisions are.</td></tr>
+<tr><td>22</td><td>Semi-relaxed fused Gromov–Wasserstein</td><td><b>Typed, point-in-time citation graphs.</b> Weight edges by type (defines, exempts, obliges) and build both graphs at the comparison date.</td><td>No accuracy gain over text-only partial OT on two different US–EU pairs.</td></tr>
+</tbody></table>
+
+<h2>Ranking of the sauce ideas</h2>
+<ol>
+<li><b>Two-way conformal sets with asymmetry flags (#1).</b> Answers “similar or hole?” directly, adds a narrower/broader signal at almost no cost, and builds on C1, which passed 7/7.</li>
+<li><b>Waterfall LTT (#10).</b> Matches how the agents already work: one guarantee for the whole waterfall rather than one per stage.</li>
+<li><b>Determination-anchored, stratified PPI (#4).</b> Turns free public labels into reportable match and gap rates with intervals.</li>
+<li><b>Ontology-stratified two-sided witness feeding weighted BH (#21 → #11).</b> The only piece that finds whole missing themes, not just unmatched clauses.</li>
+<li><b>Deontic-aware two-way NLI (#7, #9).</b> Likely the biggest accuracy gain, but depends on reliable obligation typing.</li>
+</ol>
+<p class="small">Lower for now: typed citation graphs (#22, depends on graph quality), jurisdiction-specific Dawid–Skene (#3), citation-anchored back-off (#6), ontology-masked partial OT (#2).</p>
+
+<h2>One shared package: Rust core, Python bindings, agent skill</h2>
+<p>Working name <code>lblkit</code>. It folds the three library ideas already on the scoping page (<code>coverot</code>, <code>judgefuse</code>, <code>auditstats</code>) into one Rust workspace, so every agent calls the same functions and gets the same result shape.</p>
+<h3>Modules</h3>
+<table><thead><tr><th>Crate</th><th>What it holds</th><th>Methods</th></tr></thead><tbody>
+<tr><td><code>lbl-core</code></td><td>Typed provisions, pairs, scores and strata; seeded permutation engine; calibration splits</td><td>all</td></tr>
+<tr><td><code>lbl-conformal</code></td><td>Split and Mondrian conformal sets, conformal p-values, Learn then Test, claim back-off</td><td>1, 6, 10, 11</td></tr>
+<tr><td><code>lbl-multtest</code></td><td>BH, weighted BH, e-BH</td><td>11, 21</td></tr>
+<tr><td><code>lbl-ppi</code></td><td>PPI and power-tuned PPI for means and proportions, stratified</td><td>4</td></tr>
+<tr><td><code>lbl-fuse</code></td><td>Dawid–Skene EM, temperature and isotonic calibration</td><td>3, 7, 9</td></tr>
+<tr><td><code>lbl-ot</code></td><td>Sinkhorn, partial and unbalanced OT, sparse semi-relaxed fused GW</td><td>2, 22</td></tr>
+<tr><td><code>lbl-kernel</code></td><td>MMD, witness, ME test, blocked permutations</td><td>21</td></tr>
+<tr><td><code>lbl-py</code></td><td>PyO3 bindings; Polars and Arrow in and out</td><td>all</td></tr>
+</tbody></table>
+<h3>What an agent gets back</h3>
+<ul>
+<li><b>Per pair:</b> a verdict (equivalent, narrower, broader, gap or abstain), the candidate set, a p-value, the target error level and the number of calibration examples.</li>
+<li><b>Per rulebook:</b> a gap list with its false-gap rate, match and gap shares with intervals, and themes thinner on one side with witness locations.</li>
+<li><b>Always:</b> a diagnostics block (assumptions checked, stratum sizes, warnings when a stratum is too small) and the result of a built-in null test, so a result without its guarantee is never returned.</li>
+</ul>
+<h3>Finish line</h3>
+<ul>
+<li>Typed Python API with result objects, matching the Rust types.</li>
+<li><code>AGENTS.md</code> and <code>llms.txt</code> at the root, plus a skill card that says which function answers which question, how to word a result with its guarantee, and when to abstain.</li>
+<li>Diagnostics and null tests inside every public function.</li>
+<li>Benchmarks against the Python references (POT, crowd-kit, ppi_py, MAPIE) for parity first, then speed, published with the <a href="../library-site-template/index.html">library site template</a>.</li>
+</ul>
+<h3>Build order</h3>
+<ol>
+<li><code>lbl-core</code>, <code>lbl-conformal</code>, <code>lbl-multtest</code> and the skill card: most agent calls need these.</li>
+<li><code>lbl-ppi</code>: reportable rates.</li>
+<li><code>lbl-fuse</code>: calibration and agent fusion.</li>
+<li><code>lbl-ot</code>: port the C1 alignment code, then add semi-relaxed fused GW.</li>
+<li><code>lbl-kernel</code>: theme-level gap screen.</li>
+</ol>
+<p class="small">Each step ships only after a parity test against its Python reference and a passing null test.</p>
+
+<h2>Ground truth for the first runs</h2>
+<ul>
+<li><a href="https://www.cftc.gov/LawRegulation/FederalRegister/FinalRules/2017-22616.html">CFTC comparability determination for the EU, margin for uncleared swaps</a> (82 FR 48394, Oct 18, 2017): element-level findings of comparable and not comparable.</li>
+<li><a href="https://fpf.org/2018/12/07/new-guide-compares-privacy-laws-in-eu-and-california/">FPF and DataGuidance guide comparing GDPR and CCPA</a> (Dec 7, 2018): topic-level comparison.</li>
+</ul>
+
+<h2>Public sources</h2>
+<ul>
+<li><a href="https://www.ecfr.gov/reader-aids/ecfr-developer-resources">eCFR developer resources</a> (point-in-time US text)</li>
+<li><a href="https://op.europa.eu/en/web/eu-vocabularies/eli">European Legislation Identifier (ELI)</a> and the <a href="https://publications.europa.eu/webapi/rdf/sparql">Publications Office SPARQL endpoint</a></li>
+<li><a href="https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/eurovoc">EuroVoc</a>, <a href="https://github.com/edmcouncil/fibo">FIBO</a>, <a href="https://github.com/RinkeHoekstra/lkif-core">LKIF Core</a></li>
+<li>Learn then Test: <a href="https://arxiv.org/abs/2110.01052">Angelopoulos et al., arXiv 2110.01052</a>. PPI: <a href="https://arxiv.org/abs/2301.09633">Angelopoulos et al., arXiv 2301.09633</a>. Conformal factuality: <a href="https://proceedings.mlr.press/v235/mohri24a.html">Mohri and Hashimoto, ICML 2024</a>. Other citations are on each scout card.</li>
+</ul>
+</div>
+<footer class="pf">Line-by-line section. Public data only. No private rows. Research only. Plans only on this page.</footer>
+</body></html>
