@@ -42,7 +42,7 @@ A longer checklist is in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 | [Statement Forecast](docs/tracks/statement-forecast/index.html) | Non-embedding methods for joint multi-item forecasting of bank holding company statements on the FR Y-9C panel |
 | [Y-9C / Yahoo Bank Panel](docs/tracks/y9c-panel/index.html) | FR Y-9C pipeline and [next-quarter NII forecast results](docs/tracks/y9c-panel/results/index.html); historical Yahoo notes |
 | [DFM × Sinkhorn](docs/tracks/dfm-sinkhorn/index.html) | Literature at the intersection of dynamic factor models and Sinkhorn / entropic OT as observation loss |
-| [lblkit](tools/lblkit/README.md) | Python package for line-by-line document comparison: mapping gap audits, meaning-aware redlines, recovery plan comparison |
+| [lblkit](https://github.com/jgridifier/lblkit) | Python package for line-by-line document comparison: mapping gap audits, meaning-aware redlines, recovery plan comparison. Moved to its own repo; install it as a package |
 
 Each track has:
 - An **overview** page (`index.html`)
