@@ -1,0 +1,38 @@
+{
+ "n": 25,
+ "slug": "solver-counterexamples",
+ "name": "Default-logic formalization with solver counterexamples and model counting",
+ "field": "programming languages and formal methods (rules as code)",
+ "role": "Concrete gap and gap size",
+ "score": 3,
+ "status": "Scoped",
+ "status_note": "proposed Dec 11, 2026; not run",
+ "title": "Which fact pattern falls through the mapping, and how much of the space does it cover?",
+ "what": "Writes both sides of a mapped rule as small programs with explicit exceptions, asks a solver for a fact pattern where they decide differently, and estimates how many such patterns exist with approximate model counting. The same check works on any pair of corpora a company maps: code to policy, policy to regulation, or one regulation to another.",
+ "verdict": "Replaces “covered: 0.82” with a concrete case that falls through, and a gap size with an error bar.",
+ "data": "Planned: a 10-clause margin rule in both regimes, drafted by an LLM and checked by a lawyer. Toy below counts exactly.",
+ "one": "“A non-dealer above the threshold facing an EU counterparty is caught by the EU rule and not the US rule.”",
+ "related": [
+  15,
+  17,
+  24
+ ],
+ "why": "A mapping can say a rule is covered while one corner case slips through, and similarity scores cannot point to that corner. Merigoux, Chataing and Protzenko (2021) built Catala on prioritized default logic with an explicit exception keyword. Chakraborty, Meel and Vardi (2013) count models within a stated tolerance and confidence by hashing. Vernie and Grabmair (2026) use SAT to compare two formalizations of one EU provision; checking an existing cross-corpus mapping with counting is our proposal. The kill test is formalization cost.",
+ "cites": [
+  [
+   "Merigoux, D., Chataing, N., Protzenko, J. (2021). Catala: A Programming Language for the Law. ICFP (PACMPL).",
+   "https://arxiv.org/pdf/2103.03198",
+   "paper read"
+  ],
+  [
+   "Chakraborty, S., Meel, K.S., Vardi, M.Y. (2013). A Scalable Approximate Model Counter. CP.",
+   "https://arxiv.org/pdf/1306.5726",
+   "paper read"
+  ],
+  [
+   "Vernie, Grabmair (2026). By Their Fruits You Will Know Them: Comparing Formalizations of Law by the Decisions They Encode. arXiv 2605.25186.",
+   "https://arxiv.org/abs/2605.25186",
+   "abstract read"
+  ]
+ ]
+}

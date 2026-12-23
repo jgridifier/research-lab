@@ -1,0 +1,33 @@
+{
+ "n": 23,
+ "slug": "hohfeld-correlatives",
+ "name": "Hohfeldian clause nodes (correlative join)",
+ "field": "AI and law (jurisprudence, legal knowledge representation)",
+ "role": "Node schema",
+ "score": 4,
+ "status": "Scoped",
+ "status_note": "proposed Dec 11, 2026; not run",
+ "title": "Is a clause covered by one that states the same relation from the other party’s side?",
+ "what": "Stores each clause as bearer, counterparty, one of Hohfeld’s eight jural relations, action, condition and exception, and treats two clauses as covering each other when they state the same relation or its correlative. The same check works on any pair of corpora a company maps: code to policy, policy to regulation, or one regulation to another.",
+ "verdict": "Turns false gaps in an existing mapping into matches: a US duty and an EU right can be the same relation seen from opposite ends.",
+ "data": "Planned: 50 clauses from the CFTC EU margin comparability determination, double-labelled. Toy below is exact.",
+ "one": "“Dealer must post” and “counterparty is entitled to receive” become the same edge, so neither shows up as a gap.",
+ "related": [
+  17,
+  15,
+  25
+ ],
+ "why": "Rulebooks, policies and controls often address the same obligation from opposite ends, so text similarity calls them different and the mapping shows a hole that is not there. Hohfeld (1913) set out eight jural relations in correlative pairs (right and duty, privilege and no-right, power and liability, immunity and disability) and opposite pairs. LegalRuleML Core 1.0, an OASIS Standard since 2021, gives a markup home for such nodes. Using the correlative pair as the join key across corpora is our proposal; the kill test is inter-annotator kappa below 0.6 on 50 clauses.",
+ "cites": [
+  [
+   "Hohfeld, W.N. (1913). Some Fundamental Legal Conceptions as Applied in Judicial Reasoning. Yale Law Journal 23.",
+   "https://openyls.law.yale.edu/entities/publication/bc452662-31cb-4fdc-b094-acdff4ea6bb6",
+   "scan read"
+  ],
+  [
+   "OASIS (2021). LegalRuleML Core Specification Version 1.0, OASIS Standard.",
+   "https://www.oasis-open.org/?p=7649",
+   "announcement read"
+  ]
+ ]
+}

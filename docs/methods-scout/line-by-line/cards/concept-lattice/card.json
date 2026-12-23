@@ -1,0 +1,33 @@
+{
+ "n": 27,
+ "slug": "concept-lattice",
+ "name": "Formal concept analysis for combination gaps",
+ "field": "order theory and data analysis (formal concept analysis)",
+ "role": "Exact combination gaps",
+ "score": 4,
+ "status": "Scoped",
+ "status_note": "proposed Dec 11, 2026; not run",
+ "title": "Which combinations of actor, duty, action and condition does the other corpus never address together?",
+ "what": "Builds the lattice of closed attribute sets over a clause-by-attribute table and reports concepts whose clauses all come from one side: combinations the other side never covers in a single clause. The same check works on any pair of corpora a company maps: code to policy, policy to regulation, or one regulation to another.",
+ "verdict": "Finds gaps that are missing combinations, which nearest-neighbour coverage checks pass over.",
+ "data": "Synthetic sketch (Dec 11): of 308 uncovered combinations, a Jaccard-threshold rule found 17%; the lattice finds all of them by construction once attributes are extracted. Toy below is exact.",
+ "one": "“Fund, must, report, cross-border” is uncovered even though every pair of those attributes appears together somewhere in the other corpus.",
+ "related": [
+  2,
+  11,
+  21
+ ],
+ "why": "A clause can have a close neighbour on the other side and still be uncovered, because no single clause there carries its full set of attributes. A mapping built by nearest match marks it covered. Ganter and Wille (1999) give the mathematics of concept lattices: every closed set of attributes and the clauses that share it. The only legal use found is retrieval and browsing (Mimouni et al., 2015). Using one-sided concepts as a gap list over an existing mapping is our proposal. The kill test is extraction noise and lattice size.",
+ "cites": [
+  [
+   "Ganter, B., Wille, R. (1999). Formal Concept Analysis: Mathematical Foundations. Springer.",
+   "https://link.springer.com/doi/10.1007/978-3-642-59830-2",
+   "landing page read"
+  ],
+  [
+   "Mimouni, N., Nazarenko, A., Salotti, S. (2015). A Conceptual Approach for Relational IR: Application to Legal Collections. ICFCA, LNCS 9113.",
+   "https://link.springer.com/doi/10.1007/978-3-319-19545-2_19",
+   "abstract read"
+  ]
+ ]
+}

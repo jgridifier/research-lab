@@ -38,9 +38,9 @@ def ul(items): return '<ul>' + ''.join(f'<li>{i}</li>' for i in items) + '</ul>'
 
 def author():
     sys.path.insert(0, str(HERE))
-    mods = [__import__(m) for m in ('lbl_content_a', 'lbl_content_b', 'lbl_content_c', 'lbl_content_d')]
+    mods = [__import__(m) for m in ('lbl_content_a', 'lbl_content_b', 'lbl_content_c', 'lbl_content_d', 'lbl_content_e')]
     allm = [m for mod in mods for m in mod.M]
-    assert len(allm) == 22, len(allm)
+    assert len(allm) == 27, len(allm)
     for m in allm:
         d = CARDS / m['slug']; d.mkdir(parents=True, exist_ok=True)
         g = lambda k: sub(m[k]) if isinstance(m[k], str) else m[k]
@@ -94,7 +94,7 @@ def build():
 <p class="crumb"><a href="../index.html">← Line-by-line compliance</a> · <a href="../index.html#methods">All {len(cards)} methods</a></p>
 <div class="chips"><span class="chip q">Method #{c["n"]}</span><span class="chip {stcls}">{e(c["status"])}</span><span class="chip v-int">Score {c["score"]}/5</span><span class="chip">{e(c["role"])}</span></div>
 <section class="hero" style="padding-top:.5rem"><p class="kicker">{e(c["name"])} · from {e(c["field"])}</p><h1>{e(c["title"])}</h1></section>
-<div class="sum">
+{((d / 'visual.html').read_text() + chr(10)) if (d / 'visual.html').exists() else ''}<div class="sum">
 <div class="row"><span class="k">What it is</span><span class="v">{c["what"]}</span></div>
 <div class="row"><span class="k">Role</span><span class="v"><b>{e(c["role"])}.</b> {c["verdict"]} <i>Takes outputs from any judge (LLM, NLI, rules, humans); an LLM is one example.</i></span></div>
 <div class="row"><span class="k">Status</span><span class="v">{e(c["status"])}{(' · ' + c["status_note"]) if c.get("status_note") else ''}</span></div>

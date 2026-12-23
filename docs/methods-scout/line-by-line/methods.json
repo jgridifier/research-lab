@@ -218,5 +218,55 @@
   "score": 3,
   "status": "Scoped",
   "one": "Text plus citation structure aligns provisions where wording alone is ambiguous."
+ },
+ {
+  "n": 23,
+  "slug": "hohfeld-correlatives",
+  "name": "Hohfeldian clause nodes (correlative join)",
+  "field": "AI and law (jurisprudence, legal knowledge representation)",
+  "role": "Node schema",
+  "score": 4,
+  "status": "Scoped",
+  "one": "“Dealer must post” and “counterparty is entitled to receive” become the same edge, so neither shows up as a gap."
+ },
+ {
+  "n": 24,
+  "slug": "natural-logic",
+  "name": "Natural logic with seven entailment relations",
+  "field": "computational semantics (natural logic)",
+  "role": "Directional coverage with proof",
+  "score": 4,
+  "status": "Scoped",
+  "one": "“Mapped, but only partly: the policy covers a narrower scope than the regulation, because of this one edit.”"
+ },
+ {
+  "n": 25,
+  "slug": "solver-counterexamples",
+  "name": "Default-logic formalization with solver counterexamples and model counting",
+  "field": "programming languages and formal methods (rules as code)",
+  "role": "Concrete gap and gap size",
+  "score": 3,
+  "status": "Scoped",
+  "one": "“A non-dealer above the threshold facing an EU counterparty is caught by the EU rule and not the US rule.”"
+ },
+ {
+  "n": 26,
+  "slug": "permutation-sync",
+  "name": "Permutation synchronization across many corpora",
+  "field": "computer vision and machine learning (multi-way matching)",
+  "role": "Audit an existing mapping",
+  "score": 4,
+  "status": "Scoped",
+  "one": "If regulation maps to policy, policy to procedure, and procedure to code, the direct regulation-to-code map should agree; when it does not, one link is wrong."
+ },
+ {
+  "n": 27,
+  "slug": "concept-lattice",
+  "name": "Formal concept analysis for combination gaps",
+  "field": "order theory and data analysis (formal concept analysis)",
+  "role": "Exact combination gaps",
+  "score": 4,
+  "status": "Scoped",
+  "one": "“Fund, must, report, cross-border” is uncovered even though every pair of those attributes appears together somewhere in the other corpus."
  }
 ]
