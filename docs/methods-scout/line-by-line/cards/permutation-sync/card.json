@@ -1,0 +1,33 @@
+{
+ "n": 26,
+ "slug": "permutation-sync",
+ "name": "Permutation synchronization across many corpora",
+ "field": "computer vision and machine learning (multi-way matching)",
+ "role": "Audit an existing mapping",
+ "score": 4,
+ "status": "Scoped",
+ "status_note": "proposed Dec 11, 2026; not run",
+ "title": "Which links in an existing mapping break when you go round a cycle of corpora?",
+ "what": "Takes existing pairwise mappings among several corpora and finds the mappings that agree around every cycle, using the leading eigenvectors of one block matrix; links that disagree are flagged. The same check works on any pair of corpora a company maps: code to policy, policy to regulation, or one regulation to another.",
+ "verdict": "A wrong link in a mostly mapped estate shows up as a broken cycle, and the cycles also suggest the right link.",
+ "data": "Synthetic sketch (Dec 11): at 27% pairwise error, 8 corpora gave 0.3% error after sync; with 4 corpora at 28% error it only fell to 25%. Toy below is exact.",
+ "one": "If regulation maps to policy, policy to procedure, and procedure to code, the direct regulation-to-code map should agree; when it does not, one link is wrong.",
+ "related": [
+  2,
+  22,
+  16
+ ],
+ "why": "Companies keep several mappings that should be consistent: regulation to policy, policy to procedure, procedure to code, and often a direct regulation to control map. Each was built separately, so their errors never check each other. Pachauri, Kondor and Singh (2013) relax multi-way matching to an eigenvector problem whose answer satisfies cycle consistency. Chen, Guibas and Huang (2014) handle partial matches, where some clauses have no partner, with the convex MatchLift program. Real mapping errors are correlated, so the kill test asks for a one-third error cut on real mappings.",
+ "cites": [
+  [
+   "Pachauri, D., Kondor, R., Singh, V. (2013). Solving the multi-way matching problem by permutation synchronization. NIPS 26.",
+   "https://proceedings.neurips.cc/paper/2013/hash/3df1d4b96d8976ff5986393e8767f5b2-Abstract.html",
+   "paper read"
+  ],
+  [
+   "Chen, Y., Guibas, L., Huang, Q. (2014). Near-Optimal Joint Object Matching via Convex Relaxation. ICML, PMLR 32.",
+   "https://proceedings.mlr.press/v32/chend14.html",
+   "abstract read"
+  ]
+ ]
+}

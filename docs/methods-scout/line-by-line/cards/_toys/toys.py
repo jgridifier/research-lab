@@ -238,4 +238,85 @@ best_txt = min(v['text'] for v in res22.values())
 T['fgw'] = dict(M=Mt.tolist(), alpha=a22, perms=res22, text_ties=[k for k, v in res22.items() if v['text'] == best_txt],
                 fused_best=min(res22, key=lambda k: res22[k]['fused']))
 
+# ---- 23. Hohfeldian correlative join: same relation, opposite ends
+CORREL = {'duty': 'right', 'right': 'duty', 'privilege': 'no-right', 'no-right': 'privilege',
+          'power': 'liability', 'liability': 'power', 'immunity': 'disability', 'disability': 'immunity'}
+us23 = [('U1', 'dealer', 'counterparty', 'duty', 'post margin'), ('U2', 'dealer', 'regulator', 'duty', 'report trades'),
+        ('U3', 'counterparty', 'dealer', 'privilege', 'post margin')]
+eu23 = [('E1', 'counterparty', 'dealer', 'right', 'post margin'), ('E2', 'dealer', 'regulator', 'duty', 'report trades'),
+        ('E3', 'dealer', 'counterparty', 'no-right', 'post margin')]
+def hjoin(u, x):  # same relation from the same bearer, or the correlative from the other party
+    same = (u[1], u[2], u[3], u[4]) == (x[1], x[2], x[3], x[4])
+    corr = (u[1], u[2], u[4]) == (x[2], x[1], x[4]) and CORREL[u[3]] == x[3]
+    return 'same' if same else ('correlative' if corr else None)
+T['hohfeld'] = dict(joins=[[u[0], x[0], hjoin(u, x)] for u in us23 for x in eu23 if hjoin(u, x)],
+                    plain_joins=[[u[0], x[0]] for u in us23 for x in eu23 if hjoin(u, x) == 'same'])
+
+# ---- 24. natural logic: join table computed from set semantics (brute force over a 4-element universe)
+U24 = range(4); SUBS = [frozenset(s) for r in range(1, 4) for s in itertools.combinations(U24, r)]
+def nrel(x, y):
+    full = frozenset(U24)
+    if x == y: return '≡'
+    if x < y: return '⊏'
+    if x > y: return '⊐'
+    if not (x & y): return '^' if (x | y) == full else '|'
+    return '‿' if (x | y) == full else '#'
+RELS = ['≡', '⊏', '⊐', '^', '|', '‿', '#']
+JOIN = {}
+for x in SUBS:
+    for y in SUBS:
+        for z in SUBS:
+            JOIN.setdefault((nrel(x, y), nrel(y, z)), set()).add(nrel(x, z))
+def jn(a, b): return ''.join(r for r in RELS if r in JOIN[(a, b)])
+edits24 = [['scope: all uncleared swaps → uncleared swaps with financial end users', '⊐'],
+           ['actor: swap dealer → swap dealer', '≡'], ['deadline: within 1 business day → within 1 business day', '≡']]
+acc = '≡'
+for _, r in edits24: acc = jn(acc, r)
+T['natlog'] = dict(edits=edits24, verdict=acc, j_fwd_fwd=jn('⊏', '⊏'), j_fwd_rev=jn('⊏', '⊐'), j_neg_neg=jn('^', '^'),
+                   j_alt_neg=jn('|', '^'), j_fwd_alt=jn('⊏', '|'))
+
+# ---- 25. two rules as Boolean functions: exact count of fact patterns where they disagree
+F25 = ['dealer', 'above_threshold', 'eu_counterparty', 'cleared']
+def us25(f): return f['dealer'] and f['above_threshold'] and not f['cleared']
+def eu25(f): return f['above_threshold'] and not f['cleared'] and f['eu_counterparty']
+dis25 = []
+for bits in itertools.product([False, True], repeat=4):
+    f = dict(zip(F25, bits))
+    if us25(f) != eu25(f): dis25.append({k: int(v) for k, v in f.items()} | {'us': int(us25(f)), 'eu': int(eu25(f))})
+T['solver'] = dict(facts=F25, n_patterns=16, n_disagree=len(dis25), share=R(len(dis25) / 16, 4), first=dis25[0],
+                   us_only=sum(1 for d in dis25 if d['us']), eu_only=sum(1 for d in dis25 if d['eu']))
+
+# ---- 26. permutation synchronization: four corpora (regulation, policy, procedure, code), three clauses each;
+#      five pairwise maps agree, the regulation->code map swaps clauses 2 and 3; the cycles outvote it
+from scipy.optimize import linear_sum_assignment as _lsa
+def pm(p):
+    M = np.zeros((3, 3)); M[p, range(3)] = 1; return M  # column a -> row p[a]
+C26 = ['regulation', 'policy', 'procedure', 'code']
+E26 = {(i, j): pm([0, 1, 2]) for i in range(4) for j in range(i + 1, 4)}
+E26[(0, 3)] = pm([0, 2, 1])  # the one wrong existing map
+W26 = np.eye(12)
+for (i, j), P in E26.items():
+    W26[j*3:(j+1)*3, i*3:(i+1)*3] = P; W26[i*3:(i+1)*3, j*3:(j+1)*3] = P.T
+vals26, vecs26 = np.linalg.eigh(W26); U26 = vecs26[:, -3:]
+def _sync(i, j):
+    S = U26[j*3:(j+1)*3] @ U26[i*3:(i+1)*3].T; r, c = _lsa(-S)
+    return [int(r[list(c).index(a)]) for a in range(3)]
+fixed = _sync(0, 3)
+flagged = [f"{C26[i]}->{C26[j]}" for (i, j), P in E26.items()
+           if [int(np.argmax(P[:, a])) for a in range(3)] != _sync(i, j)]
+bad_cycles = sum(1 for k in range(1, 3) if not np.allclose(E26[(k, 3)] @ E26[(0, k)], E26[(0, 3)]))
+T['sync'] = dict(corpora=C26, noisy_reg_code=[0, 2, 1], synced_reg_code=fixed, flagged=flagged,
+                 eig_top=[R(v, 3) for v in vals26[::-1][:4]], n_maps=len(E26),
+                 bad_cycles_through_reg_code=bad_cycles, n_cycles_through_reg_code=2)
+
+# ---- 27. concept-lattice gap vs nearest neighbour
+A27 = ['fund', 'dealer', 'must', 'report', 'cross-border']
+eu27 = {'E1': {'fund', 'must', 'report', 'cross-border'}, 'E2': {'dealer', 'must', 'report'}}
+us27 = {'U1': {'fund', 'must', 'report'}, 'U2': {'dealer', 'must', 'report', 'cross-border'}, 'U3': {'fund', 'cross-border', 'must'}}
+def jac(a, b): return len(a & b) / len(a | b)
+T['fca'] = dict(eu={k: sorted(v) for k, v in eu27.items()}, us={k: sorted(v) for k, v in us27.items()},
+                nn={k: R(max(jac(v, u) for u in us27.values()), 2) for k, v in eu27.items()},
+                covered={k: [n for n, u in us27.items() if v <= u] for k, v in eu27.items()},
+                pairs_covered=all(any({a, b} <= u for u in us27.values()) for a, b in itertools.combinations(sorted(eu27['E1']), 2)))
+
 print(json.dumps(T, indent=1, default=str))

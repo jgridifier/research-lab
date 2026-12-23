@@ -1933,5 +1933,147 @@
    "U1U3U2"
   ],
   "fused_best": "U1U2U3"
+ },
+ "hohfeld": {
+  "joins": [
+   [
+    "U1",
+    "E1",
+    "correlative"
+   ],
+   [
+    "U2",
+    "E2",
+    "same"
+   ],
+   [
+    "U3",
+    "E3",
+    "correlative"
+   ]
+  ],
+  "plain_joins": [
+   [
+    "U2",
+    "E2"
+   ]
+  ]
+ },
+ "natlog": {
+  "edits": [
+   [
+    "scope: all uncleared swaps \u2192 uncleared swaps with financial end users",
+    "\u2290"
+   ],
+   [
+    "actor: swap dealer \u2192 swap dealer",
+    "\u2261"
+   ],
+   [
+    "deadline: within 1 business day \u2192 within 1 business day",
+    "\u2261"
+   ]
+  ],
+  "verdict": "\u2290",
+  "j_fwd_fwd": "\u228f",
+  "j_fwd_rev": "\u2261\u228f\u2290|#",
+  "j_neg_neg": "\u2261",
+  "j_alt_neg": "\u228f",
+  "j_fwd_alt": "|"
+ },
+ "solver": {
+  "facts": [
+   "dealer",
+   "above_threshold",
+   "eu_counterparty",
+   "cleared"
+  ],
+  "n_patterns": 16,
+  "n_disagree": 2,
+  "share": 0.125,
+  "first": {
+   "dealer": 0,
+   "above_threshold": 1,
+   "eu_counterparty": 1,
+   "cleared": 0,
+   "us": 0,
+   "eu": 1
+  },
+  "us_only": 1,
+  "eu_only": 1
+ },
+ "sync": {
+  "corpora": [
+   "regulation",
+   "policy",
+   "procedure",
+   "code"
+  ],
+  "noisy_reg_code": [
+   0,
+   2,
+   1
+  ],
+  "synced_reg_code": [
+   0,
+   1,
+   2
+  ],
+  "flagged": [
+   "regulation->code"
+  ],
+  "eig_top": [
+   4.0,
+   4.0,
+   3.236,
+   2.0
+  ],
+  "n_maps": 6,
+  "bad_cycles_through_reg_code": 2,
+  "n_cycles_through_reg_code": 2
+ },
+ "fca": {
+  "eu": {
+   "E1": [
+    "cross-border",
+    "fund",
+    "must",
+    "report"
+   ],
+   "E2": [
+    "dealer",
+    "must",
+    "report"
+   ]
+  },
+  "us": {
+   "U1": [
+    "fund",
+    "must",
+    "report"
+   ],
+   "U2": [
+    "cross-border",
+    "dealer",
+    "must",
+    "report"
+   ],
+   "U3": [
+    "cross-border",
+    "fund",
+    "must"
+   ]
+  },
+  "nn": {
+   "E1": 0.75,
+   "E2": 0.75
+  },
+  "covered": {
+   "E1": [],
+   "E2": [
+    "U2"
+   ]
+  },
+  "pairs_covered": true
  }
 }

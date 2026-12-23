@@ -1,0 +1,33 @@
+{
+ "n": 24,
+ "slug": "natural-logic",
+ "name": "Natural logic with seven entailment relations",
+ "field": "computational semantics (natural logic)",
+ "role": "Directional coverage with proof",
+ "score": 4,
+ "status": "Scoped",
+ "status_note": "proposed Dec 11, 2026; not run",
+ "title": "Is a mapped pair full coverage, partial coverage, or a conflict, and which edit decides it?",
+ "what": "Breaks the difference between two mapped clauses into small edits, tags each with one of seven relations, and composes them with a fixed join table into one verdict. The same check works on any pair of corpora a company maps: code to policy, policy to regulation, or one regulation to another.",
+ "verdict": "Grades an existing mapping: full, narrower, broader, conflicting or unrelated, with an edit-by-edit proof a reviewer can check.",
+ "data": "Planned: CFTC element pairs; compare with a direct LLM verdict on the stricter-or-looser call. Toy join table computed exactly.",
+ "one": "“Mapped, but only partly: the policy covers a narrower scope than the regulation, because of this one edit.”",
+ "related": [
+  7,
+  9,
+  23
+ ],
+ "why": "Most mapped pairs are not exact matches, and a yes or no coverage flag hides which way they differ. Two-way NLI gives four combinations and cannot tell alternation (both cannot hold) from cover (both can hold). MacCartney and Manning (2009) extend natural logic to seven basic relations with a complete join table and projection through context, reaching 70% accuracy and 89% precision on FraCaS. Angeli and Manning (2014) scaled it in NaturalLI, whose code was last updated in 2018. No use in regulation or policy mapping was found; an LLM can propose the edits while composition stays deterministic.",
+ "cites": [
+  [
+   "MacCartney, B., Manning, C.D. (2009). An extended model of natural logic. IWCS-8.",
+   "https://aclanthology.org/W09-3714/",
+   "paper read"
+  ],
+  [
+   "Angeli, G., Manning, C.D. (2014). NaturalLI: Natural Logic Inference for Common Sense Reasoning. EMNLP.",
+   "https://aclanthology.org/D14-1059/",
+   "abstract read"
+  ]
+ ]
+}
